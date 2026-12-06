@@ -20,5 +20,8 @@
     { "pattern": "www.progresstracker-app.com", "custom_domain": true }
   ],
   "workers_dev": true,
-  "preview_urls": true
+  "preview_urls": true,
+  // Settings for `npx wrangler preview`. Previews inherit nothing but assets and
+  // the compatibility date, and this static site needs nothing more, so it's empty.
+  "previews": {}
 }

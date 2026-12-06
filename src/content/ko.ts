@@ -110,7 +110,7 @@ const content: SiteContent = {
         title: '주기적으로 초기화되는 목표',
         body: '반복되는 목표라면 트래커가 알아서 새로 시작하고, 지난 기간은 모두 기록에 남아요.',
         points: ['매일, 매주, 매월, 분기, 매년 초기화', '한 주나 한 달이 시작되는 날 선택', '지난 기간은 기록에 보관'],
-        screen: 'list',
+        screen: 'habits',
       },
     ],
     moreTitle: '이 밖에도',
@@ -281,6 +281,7 @@ const content: SiteContent = {
     debt: '추세 차트와 기록이 있는 빚 갚기 트래커',
     'quick-actions': '프로그레스 트래커의 빠른 동작',
     widgets: 'iPhone 홈 화면의 프로그레스 위젯',
+    habits: '매일 새로 시작되는 물 마시기 목표',
   },
 
   labels: {

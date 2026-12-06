@@ -111,7 +111,7 @@ const content: SiteContent = {
         title: '定期的にリセットされる目標',
         body: '繰り返す目標なら、トラッカーが自動でゼロからスタートし、過去の期間はすべて履歴に残ります。',
         points: ['毎日・毎週・毎月・四半期・毎年のリセット', '週や月の始まりの日を選択可能', '過去の期間は履歴に保存'],
-        screen: 'list',
+        screen: 'habits',
       },
     ],
     moreTitle: 'ほかにも',
@@ -282,6 +282,7 @@ const content: SiteContent = {
     debt: '借金返済のトラッカーと、そのトレンドグラフと履歴',
     'quick-actions': 'プログレスのトラッカーのクイックアクション',
     widgets: 'iPhoneのホーム画面に置いたプログレスのウィジェット',
+    habits: '毎日リセットされる水分補給の目標',
   },
 
   labels: {

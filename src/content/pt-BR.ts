@@ -112,7 +112,7 @@ const content: SiteContent = {
         title: 'Metas que reiniciam',
         body: 'Para metas que se repetem, o rastreador recomeça sozinho e guarda cada período anterior no histórico.',
         points: ['Reinício diário, semanal, mensal, trimestral ou anual', 'Escolha o dia em que sua semana ou seu mês começa', 'Os períodos anteriores ficam no histórico'],
-        screen: 'list',
+        screen: 'habits',
       },
     ],
     moreTitle: 'E tem mais',
@@ -283,6 +283,7 @@ const content: SiteContent = {
     debt: 'Um rastreador de quitação de dívida, com gráfico de tendência e histórico',
     'quick-actions': 'As ações rápidas de um rastreador no Progresso',
     widgets: 'Widgets do Progresso na Tela de Início do iPhone',
+    habits: 'Uma meta diária de água que recomeça todo dia',
   },
 
   labels: {

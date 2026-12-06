@@ -14,7 +14,7 @@ const goal = screen === 'forecast' ? s.savings : s.debt;
 const bar = goal.tracker;
 const c = goal.chart;
 ---
-{(screen === 'list' || screen === 'quick-actions' || screen === 'widgets') && (
+{(screen === 'list' || screen === 'quick-actions' || screen === 'widgets' || screen === 'habits') && (
   <TrackerList trackers={s.list.slice(0, 5)} label={demo.listLabel} title={UI[locale].appName} />
 )}
 {(screen === 'forecast' || screen === 'due-date' || screen === 'debt') && (

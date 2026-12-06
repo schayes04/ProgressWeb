@@ -112,7 +112,7 @@ const content: SiteContent = {
         title: '自动重置的目标',
         body: '对于重复的目标，追踪项目会自动重新开始，并在历史记录中保留每个过往周期。',
         points: ['每日、每周、每月、每季度或每年重置', '自选每周或每月的起始日', '过往周期保留在历史记录中'],
-        screen: 'list',
+        screen: 'habits',
       },
     ],
     moreTitle: '还有更多',
@@ -283,6 +283,7 @@ const content: SiteContent = {
     debt: '还债追踪项目，以及它的趋势图表和历史记录',
     'quick-actions': '“进度”中追踪项目的快捷操作',
     widgets: 'iPhone 主屏幕上的“进度”小组件',
+    habits: '每天重新开始的喝水目标',
   },
 
   labels: {

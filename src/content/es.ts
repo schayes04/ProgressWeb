@@ -110,7 +110,7 @@ const content: SiteContent = {
         title: 'Objetivos que se reinician',
         body: 'Para los objetivos que se repiten, un seguimiento puede volver a empezar solo y guardar cada periodo anterior en su historial.',
         points: ['Reinicios diarios, semanales, mensuales, trimestrales o anuales', 'Elige qué día empieza tu semana o tu mes', 'Los periodos anteriores se quedan en el historial'],
-        screen: 'list',
+        screen: 'habits',
       },
     ],
     moreTitle: 'Y aún hay más',
@@ -281,6 +281,7 @@ const content: SiteContent = {
     debt: 'Un seguimiento para pagar una deuda con su gráfico de tendencia e historial',
     'quick-actions': 'Acciones rápidas de un seguimiento en Progreso',
     widgets: 'Widgets de Progreso en la pantalla de inicio del iPhone',
+    habits: 'Un objetivo diario de agua que empieza de cero cada día',
   },
 
   labels: {

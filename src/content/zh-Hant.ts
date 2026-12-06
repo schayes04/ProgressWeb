@@ -112,7 +112,7 @@ const content: SiteContent = {
         title: '自動重置的目標',
         body: '對於重複的目標，追蹤項目會自動重新開始，並在歷史紀錄中保留每個過去的週期。',
         points: ['每日、每週、每月、每季或每年重置', '自選每週或每月的起始日', '過去的週期保留在歷史紀錄中'],
-        screen: 'list',
+        screen: 'habits',
       },
     ],
     moreTitle: '還有更多',
@@ -283,6 +283,7 @@ const content: SiteContent = {
     debt: '還卡債的追蹤項目，以及它的趨勢圖表和歷史紀錄',
     'quick-actions': '「進度」中追蹤項目的快速動作',
     widgets: 'iPhone 主畫面上的「進度」小工具',
+    habits: '每天重新開始的喝水目標',
   },
 
   labels: {

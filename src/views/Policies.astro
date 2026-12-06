@@ -1,0 +1,26 @@
+---
+import PageHead from '../components/PageHead.astro';
+import RichText from '../components/RichText.astro';
+import type { Locale } from '../i18n/locales';
+import policies from '../content/policies';
+import { contentFor } from '../content';
+import { pathFor } from '../i18n/routes';
+import { UI } from '../i18n/ui';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const p = policies;
+const c = contentFor(locale);
+---
+<PageHead locale={locale} title={p.h1} crumbs={[{ name: UI[locale].footer.policies, path: pathFor('policies', locale) }]} />
+<section class="section">
+  <div class="container legal">
+    {p.docs.map((d) => (
+      <article id={d.id}>
+        <h2>{d.title}</h2>
+        <p class="updated">{c.labels.lastUpdated}: {d.updated}</p>
+        {d.sections.map((s) => <><h3>{s.title}</h3>{s.body.map((t) => <p><RichText text={t} /></p>)}</>)}
+      </article>
+    ))}
+  </div>
+</section>

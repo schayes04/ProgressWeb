@@ -1,0 +1,27 @@
+// Cloudflare Workers config. The site is static assets only: no Worker script runs.
+// Workers Builds runs `npm run build`, then `npx wrangler deploy` for main and
+// `npx wrangler preview` for other branches (a preview URL on workers.dev).
+// public/_headers and public/_redirects apply as they did on Pages.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "progress-web",
+  "compatibility_date": "2026-12-06",
+  "assets": {
+    "directory": "./dist",
+    // /features redirects to /features/, matching Astro's trailingSlash: 'always'.
+    "html_handling": "auto-trailing-slash",
+    // Unknown paths get dist/404.html with a 404 status.
+    "not_found_handling": "404-page"
+  },
+  // Production domains. Cloudflare creates their DNS records and certificates on
+  // deploy; a hostname that still has other DNS records fails the deploy.
+  "routes": [
+    { "pattern": "progresstracker-app.com", "custom_domain": true },
+    { "pattern": "www.progresstracker-app.com", "custom_domain": true }
+  ],
+  "workers_dev": true,
+  "preview_urls": true,
+  // Settings for `npx wrangler preview`. Previews inherit nothing but assets and
+  // the compatibility date, and this static site needs nothing more, so it's empty.
+  "previews": {}
+}

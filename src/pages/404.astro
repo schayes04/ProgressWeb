@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import { DEFAULT_LOCALE, LOCALES } from '../i18n/locales';
+import { pathFor } from '../i18n/routes';
+import { UI } from '../i18n/ui';
+const ui = UI[DEFAULT_LOCALE];
+---
+<Base locale={DEFAULT_LOCALE} title={`${ui.notFound.title} | Progress`} description={ui.notFound.body} noindex>
+  <section class="dark page-head">
+    <div class="container">
+      <h1>{ui.notFound.title}</h1>
+      <p class="lead">{ui.notFound.body}</p>
+      <div class="cta-row"><a class="btn btn-light" href="/">{ui.notFound.home}</a></div>
+      <ul class="home-langs">
+        {LOCALES.slice(1).map((l) => <li><a href={pathFor('home', l.code)} hreflang={l.hreflang[0]} lang={l.htmlLang}>{l.name}</a></li>)}
+      </ul>
+    </div>
+  </section>
+</Base>

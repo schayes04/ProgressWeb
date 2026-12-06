@@ -1,0 +1,79 @@
+---
+import AppStoreButton from '../components/AppStoreButton.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Faq from '../components/Faq.astro';
+import Screen from '../components/Screen.astro';
+import { pathFor } from '../i18n/routes';
+import { UI } from '../i18n/ui';
+import type { Locale } from '../i18n/locales';
+import type { SiteContent } from '../content/types';
+
+interface Props { locale: Locale; c: SiteContent }
+const { locale, c } = Astro.props;
+const h = c.home;
+const ui = UI[locale];
+---
+<section class="dark hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">{ui.platforms}</p>
+      <h1>{h.heroBefore}<em>{h.heroAccent}</em>{h.heroAfter}</h1>
+      <p class="lead">{h.intro}</p>
+      <div class="cta-row"><AppStoreButton locale={locale} /></div>
+      <ul class="hero-facts">{h.facts.map((f) => <li>{f}</li>)}</ul>
+    </div>
+    <div class="hero-shot">
+      <Screen screen="list" locale={locale} width={320} eager />
+    </div>
+  </div>
+</section>
+
+<section class="section soft after-hero">
+  <div class="container split">
+    <div>
+      <p class="kicker">{h.newKicker}</p>
+      <h2>{h.newTitle}</h2>
+      <p class="prose">{h.newBody}</p>
+      <div class="points two">{h.newPoints.map((p) => <div><h3>{p.title}</h3><p>{p.body}</p></div>)}</div>
+      <p class="more-link"><a href={pathFor('whats-new', locale)}>{h.newLink} →</a></p>
+    </div>
+    <div class="shot"><Screen screen="forecast" locale={locale} width={320} /></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2>{h.trackTitle}</h2>
+    <p class="sub">{h.trackIntro}</p>
+    <ul class="cards">{h.trackItems.map((t) => <li class="card"><strong>{t.title}</strong><span>{t.body}</span></li>)}</ul>
+  </div>
+</section>
+
+<section class="section soft">
+  <div class="container split reverse">
+    <div class="shot"><Screen screen="widgets" locale={locale} width={300} /></div>
+    <div>
+      <p class="kicker">{h.widgetsKicker}</p>
+      <h2>{h.widgetsTitle}</h2>
+      <p class="prose">{h.widgetsBody}</p>
+      <ul class="dots">{h.widgetsPoints.map((p) => <li>{p}</li>)}</ul>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2>{h.moreTitle}</h2>
+    <div class="points">{h.more.map((p) => <div><h3>{p.title}</h3><p>{p.body}</p></div>)}</div>
+    <p class="more-link"><a href={pathFor('features', locale)}>{c.labels.readMore} →</a></p>
+  </div>
+</section>
+
+<section class="section soft">
+  <div class="container narrow">
+    <h2>{h.faqTitle}</h2>
+    <Faq items={h.faq} />
+  </div>
+</section>
+
+<CtaBand locale={locale} title={h.ctaTitle} body={h.ctaBody} />

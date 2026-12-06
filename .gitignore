@@ -3,3 +3,6 @@ dist/
 .astro/
 .DS_Store
 .env*
+
+# Wrangler local state
+.wrangler/

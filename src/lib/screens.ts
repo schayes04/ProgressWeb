@@ -5,8 +5,8 @@
 // A screen nobody has captured yet returns undefined, and the page draws a
 // sample tracker instead.
 //
-// For now `en` holds the 8.x press kit captures (list, quick-actions, widgets);
-// the 9.0 captures from the app's screenshot demo replace them.
+// The captures come from the app's screenshot demo, through AppMarketing's
+// apps/progress/raw/<lang>/iphone-6.3/: run scripts/import-screens.mjs.
 import type { ImageMetadata } from 'astro';
 import type { Locale } from '../i18n/locales';
 import type { ScreenKey } from '../content/types';

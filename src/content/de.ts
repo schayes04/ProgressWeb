@@ -110,7 +110,7 @@ const content: SiteContent = {
         title: 'Wiederkehrende Ziele',
         body: 'Für Ziele, die sich wiederholen, setzt sich ein Tracker von selbst zurück und behält jeden vergangenen Zeitraum im Verlauf.',
         points: ['Tägliche, wöchentliche, monatliche, vierteljährliche oder jährliche Zurücksetzung', 'Du bestimmst, an welchem Tag deine Woche oder dein Monat beginnt', 'Vergangene Zeiträume bleiben im Verlauf'],
-        screen: 'list',
+        screen: 'habits',
       },
     ],
     moreTitle: 'Und noch mehr',
@@ -281,6 +281,7 @@ const content: SiteContent = {
     debt: 'Ein Tracker zum Schuldenabbau mit Trend-Diagramm und Verlauf',
     'quick-actions': 'Schnellaktionen bei einem Tracker in Fortschritt',
     widgets: 'Widgets von Fortschritt auf dem Home-Bildschirm des iPhone',
+    habits: 'Ein tägliches Wasserziel, das jeden Tag neu beginnt',
   },
 
   labels: {

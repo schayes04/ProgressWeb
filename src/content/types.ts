@@ -17,7 +17,7 @@ export interface Point { title: string; body: string }
  * (`-CaptureScreen` in ScreenshotDemo.swift); widgets comes from the same
  * capture run. A screen without a capture falls back to a drawn tracker.
  */
-export type ScreenKey = 'list' | 'forecast' | 'due-date' | 'debt' | 'quick-actions' | 'widgets';
+export type ScreenKey = 'list' | 'forecast' | 'due-date' | 'debt' | 'quick-actions' | 'widgets' | 'habits';
 
 /**
  * Words for the sample trackers drawn on the page. Names match the app's

@@ -111,7 +111,7 @@ const content: SiteContent = {
         title: 'Objectifs périodiques',
         body: 'Pour les objectifs qui reviennent, un suivi peut repartir de zéro tout seul et garder chaque période passée dans son historique.',
         points: ['Réinitialisation quotidienne, hebdomadaire, mensuelle, trimestrielle ou annuelle', 'Choisissez le jour où commence votre semaine ou votre mois', 'Les périodes passées restent dans l’historique'],
-        screen: 'list',
+        screen: 'habits',
       },
     ],
     moreTitle: 'Et ce n’est pas tout',
@@ -282,6 +282,7 @@ const content: SiteContent = {
     debt: 'Un suivi de remboursement de dette, avec son graphique de tendance et son historique',
     'quick-actions': 'Les actions rapides d’un suivi dans Progrès',
     widgets: 'Des widgets Progrès sur l’écran d’accueil de l’iPhone',
+    habits: 'Un objectif d’eau quotidien qui repart de zéro chaque jour',
   },
 
   labels: {

@@ -33,7 +33,13 @@ All 15 locales are published. A locale is published once its copy is registered 
 
 ## Screenshots
 
-Each screen in `src/content/types.ts` (`ScreenKey`) is looked up in the page's locale folder, then its base language, then `en`. A screen with no capture anywhere is drawn instead, using the app's screenshot demo trackers in the page's language. To add captures, halve the iPhone 6.3" demo screenshots to 603 × 1311 and save them as `src/assets/screens/<locale>/<screen>.png` (`en` for US English).
+Each screen in `src/content/types.ts` (`ScreenKey`) is looked up in the page's locale folder, then its base language, then `en`. A screen with no capture anywhere is drawn instead, using the app's screenshot demo trackers in the page's language. The captures come from the app's screenshot demo in AppMarketing. To bring in new ones, run
+
+```sh
+node scripts/import-screens.mjs ~/Developer/AppMarketing/apps/progress/raw
+```
+
+It halves each iPhone 6.3" capture to 603 × 1311 and saves it as `src/assets/screens/<locale>/<screen>.png` (`en` for US English). The capture names it reads are listed at the top of the script.
 
 ## Rules for the copy
 

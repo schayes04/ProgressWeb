@@ -111,7 +111,7 @@ const content: SiteContent = {
         title: 'Goals that reset',
         body: 'For targets that repeat, a tracker can start fresh on its own and keep every past period in its history.',
         points: ['Daily, weekly, monthly, quarterly or yearly resets', 'Pick the day your week or month starts', 'Past periods stay in your history'],
-        screen: 'list',
+        screen: 'habits',
       },
     ],
     moreTitle: 'And there’s more',
@@ -278,10 +278,11 @@ const content: SiteContent = {
   screenAlt: {
     list: 'The Progress tracker list with savings, reading, running and weight goals',
     forecast: 'A savings goal in Progress with its forecast and finish date',
-    'due-date': 'A reading goal with a due date and the pages needed each day',
+    'due-date': 'A reading goal with its due date and the pace needed to finish on time',
     debt: 'A debt payoff tracker with its trend chart and history',
     'quick-actions': 'Quick actions on a tracker in Progress',
     widgets: 'Progress widgets on the iPhone Home Screen',
+    habits: 'A daily water tracker that starts fresh every day',
   },
 
   labels: {

@@ -41,6 +41,10 @@ node scripts/import-screens.mjs ~/Developer/AppMarketing/apps/progress/raw
 
 It halves each iPhone 6.3" capture to 603 × 1311 and saves it as `src/assets/screens/<locale>/<screen>.png` (`en` for US English). The capture names it reads are listed at the top of the script.
 
+Link previews (`public/og/<locale>.png`, 1200 × 630) show each locale's home headline beside its tracker list. Redraw them after a build whenever either changes: `node scripts/og-images.mjs` (it needs Playwright installed globally).
+
+The press kit (`public/press/Progress_Press_Kit.zip`) holds a one-page fact sheet, the app icon, a banner, the App Store header art, the English iPhone captures and the English 9.0 App Store images for iPhone, iPad and Mac, without the ratings frame. Keep it under 25 MiB, Cloudflare's limit for a single static file, and keep prices and free-versus-Premium out of it, as on the site.
+
 ## Rules for the copy
 
 - Never label features as free or Premium, and never print prices.

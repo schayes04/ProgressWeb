@@ -45,4 +45,4 @@ Each screen in `src/content/types.ts` (`ScreenKey`) is looked up in the page's l
 
 The `progress-web` Worker is connected to this repo through Workers Builds. Every push runs `npm run build`; `main` then deploys with `npx wrangler deploy`, and other branches get a preview URL from `npx wrangler preview`. `wrangler.jsonc` holds the settings: the `dist` directory, trailing-slash and 404 handling, and both custom domains, whose DNS records Cloudflare manages. `public/_headers` marks every `workers.dev` hostname noindex, and the `www` to apex redirect is a zone Redirect Rule.
 
-To check a build locally the way Cloudflare serves it, run `npm run build` and then `npx wrangler dev`.
+To check a build locally the way Cloudflare serves it, with the headers, redirects and 404 page, run `npm run build` and then `npm run preview`.

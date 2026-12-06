@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build && node scripts/check-seo.mjs",
-    "preview": "astro preview",
+    "preview": "wrangler dev",
     "check:seo": "node scripts/check-seo.mjs"
   },
   "dependencies": {

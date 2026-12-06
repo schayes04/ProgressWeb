@@ -17,15 +17,13 @@ const content: SiteContent = {
     heroAfter: '',
     intro: 'Hit the goals you set this year. Progress tracks anything you can count, from savings and books to miles and workouts, and shows how far you’ve come at a glance.',
     facts: ['Home Screen and Lock Screen widgets', 'Syncs with iCloud', 'In 10 languages'],
-    newKicker: 'New in Progress 9',
-    newTitle: 'Know if you’re on track, every day',
-    newBody: 'Give a goal a due date and Progress works out how much you need each day. Log as you go, and see whether you’re ahead or behind and when you’ll finish.',
-    newPoints: [
+    forecastKicker: 'Forecasts and due dates',
+    forecastTitle: 'Know if you’re on track, every day',
+    forecastBody: 'Give a goal a due date and Progress works out how much you need each day. Log as you go, and see whether you’re ahead or behind and when you’ll finish.',
+    forecastPoints: [
       { title: 'Goal forecasts', body: 'See your pace, whether you’re ahead or behind, and the day you’ll reach your target.' },
       { title: 'Due dates and daily pace', body: 'Know exactly how much to do today to finish on time.' },
-      { title: 'A new tracker page', body: 'Your trends and full history in one place, by day, week, month, year or all time.' },
     ],
-    newLink: 'See what’s new in Progress 9',
     trackTitle: 'Track anything you can count',
     trackIntro: 'Money, time, distance, weight, books, pages, glasses of water, steps or a unit you name yourself. If you can count it, Progress can track it.',
     trackItems: [
@@ -72,28 +70,25 @@ const content: SiteContent = {
       description: 'Goal forecasts, due dates with a daily pace, trend charts, widgets, quick actions, reminders and iCloud sync. Here’s everything Progress can do.',
     },
     h1: 'Everything Progress can do',
-    intro: 'Progress tracks anything you can count and shows how far you’ve come. Here’s every feature, starting with what’s new in Progress 9.',
+    intro: 'Progress tracks anything you can count and shows how far you’ve come. Here’s every feature, from goal forecasts to widgets.',
     sections: [
       {
         title: 'Goal forecasts',
         body: 'Progress works out your pace from the entries you log, then shows whether you’re ahead or behind and the day you’ll reach your target.',
         points: ['Your recent pace, per day or per week', 'How many days ahead or behind you are', 'A finish date that updates every time you log'],
         screen: 'forecast',
-        isNew: true,
       },
       {
         title: 'Due dates and daily pace',
         body: 'Give a goal a due date and Progress shows exactly how much you need each day to finish on time.',
         points: ['A start date and a due date for any goal', 'The daily pace right on your tracker list', 'Move the date and the pace updates'],
         screen: 'due-date',
-        isNew: true,
       },
       {
         title: 'Trends and history',
-        body: 'The redesigned tracker page puts your progress, your trends and every entry in one place.',
+        body: 'The tracker page puts your progress, your trends and every entry in one place.',
         points: ['Charts by day, week, month, year or all time', 'Every entry, with its note, ready to edit', 'Resets marked on the chart'],
         screen: 'debt',
-        isNew: true,
       },
       {
         title: 'Quick actions',
@@ -125,40 +120,6 @@ const content: SiteContent = {
       { title: 'Share your progress', body: 'Share a card of any tracker’s progress, with a chart if you like.' },
       { title: 'Import and export', body: 'Save your trackers to a file and bring them back on any device.' },
     ],
-  },
-
-  whatsNew: {
-    meta: {
-      title: 'What’s New in Progress 9: Goal Forecasts & Due Dates',
-      description: 'Progress 9 is our biggest update yet: goal forecasts, due dates with a daily pace, a redesigned tracker page, and nine new languages.',
-    },
-    h1: 'What’s new in Progress 9',
-    intro: 'Progress 9 is our biggest update yet. It answers the question every goal comes with: am I going to make it?',
-    versionLine: 'Version 9.0 for iPhone, iPad and Mac',
-    items: [
-      {
-        title: 'Goal forecasts',
-        body: 'See your pace, whether you’re on track, and the day you’ll finish. The forecast updates every time you log, so you always know where you stand.',
-        points: ['Your recent pace, per day or per week', 'Days ahead of or behind schedule', 'The date you’ll reach your target'],
-        screen: 'forecast',
-      },
-      {
-        title: 'Due dates',
-        body: 'Give any goal a due date and Progress works out how much you need each day to finish on time.',
-        points: ['Set a start date and a due date', 'See today’s pace on the tracker list', 'Works for goals that count up or down'],
-        screen: 'due-date',
-      },
-      {
-        title: 'A redesigned tracker page',
-        body: 'Your progress, trends and full history now live on one page, with charts by day, week, month, year or all time.',
-        points: ['Trends at the top, history below', 'Edit any entry and its note', 'Resets marked on the chart'],
-        screen: 'debt',
-      },
-    ],
-    languagesTitle: 'Progress speaks your language',
-    languagesBody: 'Progress is now in German, French, Spanish, Portuguese, Russian, Japanese, Korean and Chinese, as well as English. So is this website.',
-    alsoTitle: 'Also in this update',
-    also: ['Bug fixes and performance improvements'],
   },
 
   support: {
@@ -286,7 +247,6 @@ const content: SiteContent = {
   },
 
   labels: {
-    newInVersion: 'New in 9',
     readMore: 'All features',
     lastUpdated: 'Last updated',
     version: 'Version',

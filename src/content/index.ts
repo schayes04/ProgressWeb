@@ -48,7 +48,6 @@ export const metaFor = (content: SiteContent, key: PageKey): Meta => {
   switch (key) {
     case 'home': return content.home.meta;
     case 'features': return content.features.meta;
-    case 'whats-new': return content.whatsNew.meta;
     case 'support': return content.support.meta;
     case 'press': return content.press.meta;
     case 'policies': return policies.meta;

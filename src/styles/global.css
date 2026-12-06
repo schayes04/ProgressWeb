@@ -170,7 +170,6 @@ ul.cards { list-style: none; padding: 0; }
 li.card:hover { transform: none; border-color: var(--line); }
 .more-link { margin-top: 28px; font-weight: 600; }
 .container.narrow > * { max-width: 760px; }
-.badge-new { display: inline-block; margin-bottom: 14px; padding: 4px 12px; border-radius: 999px; background: #E3F0FE; color: #0753A6; font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
 .version-line { margin-top: 18px; color: var(--on-dark-quiet); font-size: 15px; }
 .langs { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; padding: 0; margin: 24px 0 0; }
 .langs li { padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px; background: #fff; font-weight: 600; }

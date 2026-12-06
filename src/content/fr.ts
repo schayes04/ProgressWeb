@@ -16,21 +16,19 @@ const content: SiteContent = {
     heroAccent: 'le jour où vous les atteindrez',
     heroAfter: '',
     intro: 'Cette année, atteignez les objectifs que vous vous êtes fixés. Progrès suit tout ce qui se compte, de l’épargne aux livres lus, des kilomètres aux séances de sport, et vous montre d’un coup d’œil le chemin parcouru.',
-    facts: ['Widgets sur l’écran d’accueil et l’écran verrouillé', 'Synchronisé avec iCloud', 'En 10 langues'],
-    newKicker: 'Nouveau dans Progrès 9',
-    newTitle: 'Sachez chaque jour si vous êtes dans les temps',
-    newBody: 'Donnez une date limite à un objectif : Progrès calcule ce qu’il vous faut chaque jour. Enregistrez vos entrées au fur et à mesure, et voyez si vous êtes en avance ou en retard, et quand vous aurez terminé.',
-    newPoints: [
+    facts: ['Widgets sur l’écran d’accueil et l’écran verrouillé', 'Synchronisation avec iCloud', 'En 10 langues'],
+    forecastKicker: 'Prévisions et dates limites',
+    forecastTitle: 'Sachez chaque jour si vous êtes dans les temps',
+    forecastBody: 'Donnez une date limite à un objectif : Progrès calcule combien en faire chaque jour. Enregistrez au fur et à mesure pour voir si vous êtes en avance ou en retard, et quand vous aurez terminé.',
+    forecastPoints: [
       { title: 'Prévisions d’objectifs', body: 'Votre rythme, votre avance ou votre retard, et le jour où vous atteindrez votre objectif.' },
       { title: 'Date limite et rythme quotidien', body: 'Sachez exactement combien en faire aujourd’hui pour finir à temps.' },
-      { title: 'Une nouvelle page de suivi', body: 'Vos tendances et tout votre historique au même endroit, par jour, semaine, mois, année ou depuis le début.' },
     ],
-    newLink: 'Toutes les nouveautés de Progrès 9',
     trackTitle: 'Suivez tout ce qui se compte',
     trackIntro: 'Argent, temps, distance, poids, livres, pages, verres d’eau, pas ou une unité de votre choix. Si ça se compte, Progrès peut le suivre.',
     trackItems: [
       { title: 'Épargne', body: 'Remplir sa tirelire, se constituer une épargne de précaution ou financer un voyage' },
-      { title: 'Dette', body: 'Rembourser sa carte avant la date de votre choix' },
+      { title: 'Dette', body: 'Rembourser sa carte de crédit à la date de son choix' },
       { title: 'Lecture', body: 'Lire 24 livres cette année, ou 20 pages par jour' },
       { title: 'Course et sport', body: 'Courir 800 kilomètres ou faire du sport trois fois par semaine' },
       { title: 'Eau', body: 'Boire 8 verres par jour, en repartant de zéro chaque matin' },
@@ -40,7 +38,7 @@ const content: SiteContent = {
     ],
     widgetsKicker: 'Widgets et actions rapides',
     widgetsTitle: 'Enregistrez vos progrès d’un toucher',
-    widgetsBody: 'Placez vos suivis sur l’écran d’accueil ou l’écran verrouillé et mettez-les à jour directement depuis le widget. Dans l’app, les actions rapides ajoutent, retirent ou terminent d’un simple toucher.',
+    widgetsBody: 'Placez vos suivis sur l’écran d’accueil ou l’écran verrouillé et mettez-les à jour directement depuis le widget. Dans l’app, les actions rapides ajoutent ou retirent une quantité, ou terminent l’objectif, d’un simple toucher.',
     widgetsPoints: [
       'Des widgets pour l’écran d’accueil, l’écran verrouillé et le bureau du Mac',
       'Deux actions rapides par suivi, comme +1 livre ou +100 €',
@@ -58,8 +56,8 @@ const content: SiteContent = {
     faqTitle: 'Questions',
     faq: [
       { q: 'Que puis-je suivre avec Progrès ?', a: 'Tout ce qui se compte : l’argent épargné ou remboursé, les livres ou les pages lus, les kilomètres courus, les séances de sport, les verres d’eau, votre poids, vos heures de pratique ou une unité que vous nommez vous-même. Chaque suivi a une valeur actuelle et une valeur cible, et peut avoir une date limite ou se réinitialiser chaque jour, semaine, mois, trimestre ou année.' },
-      { q: 'Comment fonctionnent les prévisions d’objectifs ?', a: 'Progrès calcule votre rythme récent à partir de vos entrées. Il vous montre ainsi si vous êtes en avance ou en retard, et le jour où vous atteindrez votre objectif si vous continuez ainsi. Si l’objectif a une date limite, il vous indique aussi combien en faire chaque jour pour finir à temps.' },
-      { q: 'Progrès fonctionne-t-il sur iPad et Mac ?', a: 'Oui. Progrès fonctionne sur iPhone et iPad avec iOS 17 ou ultérieur, et sur Mac avec macOS 14 Sonoma ou ultérieur. Vos suivis se synchronisent entre eux grâce à iCloud.' },
+      { q: 'Comment fonctionnent les prévisions d’objectifs ?', a: 'Progrès calcule votre rythme récent à partir de vos entrées. Il vous montre ainsi si vous êtes en avance ou en retard, et le jour où vous atteindrez votre objectif si vous gardez ce rythme. Si l’objectif a une date limite, il vous indique aussi combien en faire chaque jour pour finir à temps.' },
+      { q: 'Progrès fonctionne-t-il sur iPad et Mac ?', a: 'Oui. Progrès fonctionne sur iPhone et iPad avec iOS 17 ou version ultérieure, et sur Mac avec macOS 14 Sonoma ou version ultérieure. Vos suivis se synchronisent entre vos appareils grâce à iCloud.' },
       { q: 'Dans quelles langues l’app est-elle disponible ?', a: 'En français, anglais, allemand, espagnol, portugais, russe, japonais, coréen, et chinois simplifié et traditionnel.' },
     ],
     ctaTitle: 'Commencez à suivre vos objectifs',
@@ -72,39 +70,36 @@ const content: SiteContent = {
       description: 'Prévisions d’objectifs, date limite et rythme quotidien, graphiques, widgets, actions rapides, rappels et synchronisation iCloud : tout ce que fait Progrès.',
     },
     h1: 'Tout ce que fait Progrès',
-    intro: 'Progrès suit tout ce qui se compte et vous montre le chemin parcouru. Voici toutes ses fonctionnalités, à commencer par les nouveautés de Progrès 9.',
+    intro: 'Progrès suit tout ce qui se compte et vous montre le chemin parcouru. Voici toutes ses fonctionnalités, des prévisions d’objectifs aux widgets.',
     sections: [
       {
         title: 'Prévisions d’objectifs',
         body: 'Progrès calcule votre rythme à partir de vos entrées, puis vous montre si vous êtes en avance ou en retard, et le jour où vous atteindrez votre objectif.',
-        points: ['Votre rythme récent, par jour ou par semaine', 'Votre avance ou votre retard, en jours', 'Une date d’arrivée mise à jour à chaque entrée'],
+        points: ['Votre rythme récent, par jour ou par semaine', 'Votre avance ou votre retard, en jours', 'Une date de fin prévue, mise à jour à chaque entrée'],
         screen: 'forecast',
-        isNew: true,
       },
       {
         title: 'Date limite et rythme quotidien',
         body: 'Donnez une date limite à un objectif : Progrès vous montre exactement combien en faire chaque jour pour finir à temps.',
         points: ['Une date de début et une date limite pour n’importe quel objectif', 'Le rythme quotidien directement dans votre liste de suivis', 'Déplacez la date, le rythme suit'],
         screen: 'due-date',
-        isNew: true,
       },
       {
         title: 'Tendances et historique',
-        body: 'La page de suivi repensée réunit vos progrès, vos tendances et toutes vos entrées au même endroit.',
+        body: 'La page du suivi réunit vos progrès, vos tendances et toutes vos entrées au même endroit.',
         points: ['Des graphiques par jour, semaine, mois, année ou depuis le début', 'Chaque entrée, avec sa note, prête à être modifiée', 'Les réinitialisations repérées sur le graphique'],
         screen: 'debt',
-        isNew: true,
       },
       {
         title: 'Actions rapides',
-        body: 'Chaque suivi a deux actions rapides qui ajoutent, retirent ou terminent d’un toucher. Enregistrer ne prend que quelques secondes.',
-        points: ['Ajoutez ou retirez une quantité fixe, ou saisissez-en une', 'Terminez un objectif d’un toucher', 'Touchez longuement un suivi sur iPhone et iPad, ou faites un clic droit sur Mac'],
+        body: 'Chaque suivi a deux actions rapides qui ajoutent ou retirent une quantité, ou terminent l’objectif, d’un simple toucher. Enregistrer ne prend que quelques secondes.',
+        points: ['Ajoutez ou retirez une quantité fixe, ou saisissez la vôtre', 'Terminez un objectif d’un toucher', 'Touchez de manière prolongée un suivi sur iPhone et iPad, ou faites un clic droit dessus sur Mac'],
         screen: 'quick-actions',
       },
       {
         title: 'Widgets',
         body: 'Retrouvez vos suivis sur l’écran d’accueil, l’écran verrouillé et le bureau du Mac, et enregistrez vos progrès directement depuis le widget.',
-        points: ['Des barres ou des graphiques, pour un ou plusieurs suivis', 'Des actions rapides dans le widget', 'Des widgets pour l’écran verrouillé, pour voir où vous en êtes d’un coup d’œil'],
+        points: ['Des barres de progression ou des graphiques, pour un ou plusieurs suivis', 'Des actions rapides dans le widget', 'Des widgets pour l’écran verrouillé, pour voir où vous en êtes d’un coup d’œil'],
         screen: 'widgets',
       },
       {
@@ -118,47 +113,13 @@ const content: SiteContent = {
     more: [
       { title: 'Unités sur mesure', body: 'Devises, temps, poids, distance, livres, pages, verres, pas, ou une unité que vous nommez vous-même.' },
       { title: 'Rappels', body: 'Un petit rappel pour enregistrer vos progrès, chaque jour, chaque semaine ou les jours qui vous conviennent.' },
-      { title: 'Siri et Raccourcis', body: 'Augmentez, diminuez ou définissez un suivi, ou consultez sa progression, sans ouvrir l’app.' },
+      { title: 'Siri et Raccourcis', body: 'Augmentez, diminuez ou définissez la valeur d’un suivi, ou consultez sa progression, sans ouvrir l’app.' },
       { title: 'Catégories et archives', body: 'Rangez vos suivis par catégorie et archivez ceux que vous avez terminés.' },
       { title: 'À votre image', body: 'Des couleurs pour chaque suivi, un thème clair ou sombre et l’icône d’app de votre choix.' },
       { title: 'iPhone, iPad et Mac', body: 'Vos suivis restent synchronisés sur tous vos appareils grâce à iCloud.' },
       { title: 'Partagez vos progrès', body: 'Partagez une carte de la progression de n’importe quel suivi, avec un graphique si vous le souhaitez.' },
       { title: 'Import et export', body: 'Enregistrez vos suivis dans un fichier et récupérez-les sur n’importe quel appareil.' },
     ],
-  },
-
-  whatsNew: {
-    meta: {
-      title: 'Nouveautés de Progrès 9 : prévisions et date limite',
-      description: 'Progrès 9 est notre plus grosse mise à jour : prévisions d’objectifs, date limite et rythme quotidien, nouvelle page de suivi, et l’app en français.',
-    },
-    h1: 'Les nouveautés de Progrès 9',
-    intro: 'Progrès 9 est notre mise à jour la plus importante à ce jour. Elle répond à la question que pose chaque objectif : est-ce que je vais y arriver ?',
-    versionLine: 'Version 9.0 pour iPhone, iPad et Mac',
-    items: [
-      {
-        title: 'Prévisions d’objectifs',
-        body: 'Votre rythme, si vous êtes dans les temps et le jour où vous aurez terminé. La prévision se met à jour à chaque entrée, pour que vous sachiez toujours où vous en êtes.',
-        points: ['Votre rythme récent, par jour ou par semaine', 'Votre avance ou votre retard, en jours', 'Le jour où vous atteindrez votre objectif'],
-        screen: 'forecast',
-      },
-      {
-        title: 'Dates limites',
-        body: 'Donnez une date limite à n’importe quel objectif et Progrès calcule combien en faire chaque jour pour finir à temps.',
-        points: ['Choisissez une date de début et une date limite', 'Le rythme du jour dans votre liste de suivis', 'Pour les objectifs qui montent comme pour ceux qui descendent'],
-        screen: 'due-date',
-      },
-      {
-        title: 'Une page de suivi repensée',
-        body: 'Vos progrès, vos tendances et tout votre historique sont désormais sur une seule page, avec des graphiques par jour, semaine, mois, année ou depuis le début.',
-        points: ['Les tendances en haut, l’historique en dessous', 'Modifiez n’importe quelle entrée et sa note', 'Les réinitialisations repérées sur le graphique'],
-        screen: 'debt',
-      },
-    ],
-    languagesTitle: 'Progrès parle désormais français',
-    languagesBody: 'Progrès est désormais en français, mais aussi en allemand, espagnol, portugais, russe, japonais, coréen et chinois. Ce site aussi.',
-    alsoTitle: 'Également dans cette version',
-    also: ['Corrections de bugs et améliorations des performances'],
   },
 
   support: {
@@ -174,11 +135,11 @@ const content: SiteContent = {
         id: 'premiers-pas',
         title: 'Premiers pas',
         faq: [
-          { q: 'Comment ajouter un suivi ?', a: 'Touchez + dans l’onglet Progrès. Donnez au suivi un nom, une unité, une valeur actuelle et une valeur cible. Vous pouvez aussi ajouter une date limite, une réinitialisation, des actions rapides, une catégorie et des couleurs.' },
-          { q: 'Comment enregistrer mes progrès ?', a: 'Touchez un suivi pour l’ouvrir et ajoutez une entrée qui augmente, diminue ou définit sa valeur. Pour aller plus vite, touchez longuement un suivi (ou faites un clic droit sur Mac) pour utiliser ses actions rapides, ou passez par un widget.' },
+          { q: 'Comment ajouter un suivi ?', a: 'Touchez + dans l’onglet Progrès. Donnez au suivi un nom, une unité, une valeur actuelle et une valeur cible. Vous pouvez aussi ajouter une date limite, une réinitialisation périodique, des actions rapides, une catégorie et des couleurs.' },
+          { q: 'Comment enregistrer mes progrès ?', a: 'Touchez un suivi pour l’ouvrir et ajoutez une entrée qui augmente, diminue ou définit sa valeur. Pour aller plus vite, touchez de manière prolongée un suivi (ou faites un clic droit dessus sur Mac) pour utiliser ses actions rapides, ou passez par un widget.' },
           { q: 'Un objectif peut-il diminuer au lieu d’augmenter ?', a: 'Oui. Choisissez une valeur cible inférieure à la valeur initiale, comme pour un poids à perdre ou une dette à rembourser, et Progrès suit la baisse.' },
           { q: 'Comment ranger mes suivis par catégorie ?', a: 'Modifiez un suivi et choisissez une catégorie, ou créez vos catégories dans les Réglages. Pour alléger votre liste, archivez les suivis terminés : ils restent dans les archives avec leur historique.' },
-          { q: 'Sur quels appareils Progrès fonctionne-t-il ?', a: 'Sur iPhone et iPad avec iOS 17 ou ultérieur, et sur Mac avec macOS 14 Sonoma ou ultérieur.' },
+          { q: 'Sur quels appareils Progrès fonctionne-t-il ?', a: 'Sur iPhone et iPad avec iOS 17 ou version ultérieure, et sur Mac avec macOS 14 Sonoma ou version ultérieure.' },
         ],
       },
       {
@@ -187,7 +148,7 @@ const content: SiteContent = {
         faq: [
           { q: 'Comment fixer une date limite ?', a: 'Modifiez le suivi et, dans Échéance, choisissez une date de début et une date limite. Progrès vous montre alors combien en faire chaque jour pour finir à temps.' },
           { q: 'Comment le rythme quotidien est-il calculé ?', a: 'Progrès divise ce qu’il vous reste pour atteindre la valeur cible par le nombre de jours jusqu’à la date limite. Pour un objectif qui se réinitialise, il compte les jours jusqu’à la prochaine réinitialisation.' },
-          { q: 'Pourquoi je ne vois pas encore de prévision ?', a: 'Pour calculer votre rythme, une prévision a besoin d’une valeur cible et d’entrées sur au moins trois jours différents. Continuez à enregistrer et elle apparaîtra sur la page du suivi.' },
+          { q: 'Pourquoi n’ai-je pas encore de prévision ?', a: 'Pour calculer votre rythme, une prévision a besoin d’une valeur cible et d’entrées sur au moins trois jours différents. Continuez à enregistrer et elle apparaîtra sur la page du suivi.' },
           { q: 'Que se passe-t-il quand un suivi se réinitialise ?', a: 'Le jour de la réinitialisation, le suivi revient à sa valeur initiale et commence une nouvelle période. Les périodes précédentes restent dans son historique, pour voir comment chacune s’est passée.' },
         ],
       },
@@ -195,7 +156,7 @@ const content: SiteContent = {
         id: 'widgets',
         title: 'Widgets et Raccourcis',
         faq: [
-          { q: 'Comment ajouter un widget Progrès ?', a: 'Touchez longuement un espace vide de l’écran d’accueil, touchez Modifier, puis Ajouter un widget, et choisissez Progrès. Pour choisir ses suivis, touchez longuement le widget et choisissez Modifier le widget. Apple détaille les étapes pour [l’écran d’accueil et l’écran verrouillé de l’iPhone](https://support.apple.com/fr-fr/118610) et pour [le bureau du Mac](https://support.apple.com/fr-fr/guide/mac-help/mchl52be5da5/mac).' },
+          { q: 'Comment ajouter un widget Progrès ?', a: 'Touchez de manière prolongée une zone vide de l’écran d’accueil, touchez Modifier, puis Ajouter un widget, et choisissez Progrès. Pour choisir ses suivis, touchez le widget de manière prolongée et choisissez Modifier le widget. Apple détaille les étapes pour [l’écran d’accueil et l’écran verrouillé de l’iPhone](https://support.apple.com/fr-fr/118610) et pour [le bureau du Mac](https://support.apple.com/fr-fr/guide/mac-help/mchl52be5da5/mac).' },
           { q: 'Progrès n’apparaît pas dans la liste des widgets', a: 'Ouvrez Progrès au moins une fois après l’avoir installé, puis redémarrez votre appareil.' },
           { q: 'Mon widget ne se met pas à jour', a: 'Redémarrez votre appareil et vérifiez que vous avez la dernière version de Progrès et d’iOS, d’iPadOS ou de macOS.' },
           { q: 'Puis-je mettre à jour un suivi avec Siri ?', a: 'Oui. Progrès ajoute à l’app Raccourcis des actions pour augmenter, diminuer ou définir la valeur d’un suivi et consulter sa progression. Lancez-les avec Siri, depuis l’écran d’accueil ou dans vos propres raccourcis.' },
@@ -277,8 +238,8 @@ const content: SiteContent = {
 
   screenAlt: {
     list: 'La liste des suivis de Progrès, avec des objectifs d’épargne, de lecture, de course et de poids',
-    forecast: 'Un objectif d’épargne dans Progrès, avec sa prévision et sa date d’arrivée',
-    'due-date': 'Un objectif avec une date limite et le rythme nécessaire chaque jour',
+    forecast: 'Un objectif d’épargne dans Progrès, avec sa prévision et sa date de fin prévue',
+    'due-date': 'Un objectif de lecture avec sa date limite et le rythme nécessaire pour finir à temps',
     debt: 'Un suivi de remboursement de dette, avec son graphique de tendance et son historique',
     'quick-actions': 'Les actions rapides d’un suivi dans Progrès',
     widgets: 'Des widgets Progrès sur l’écran d’accueil de l’iPhone',
@@ -286,7 +247,6 @@ const content: SiteContent = {
   },
 
   labels: {
-    newInVersion: 'Nouveau dans la 9',
     readMore: 'Toutes les fonctionnalités',
     lastUpdated: 'Dernière mise à jour',
     version: 'Version',

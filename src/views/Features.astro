@@ -17,7 +17,6 @@ const f = c.features;
     <div class:list={['container', 'split', { reverse: i % 2 === 1 }]}>
       <div class="shot"><Screen screen={s.screen} locale={locale} width={300} /></div>
       <div>
-        {s.isNew && <p class="badge-new">{c.labels.newInVersion}</p>}
         <h2>{s.title}</h2>
         <p class="prose">{s.body}</p>
         <ul class="dots">{s.points.map((p) => <li>{p}</li>)}</ul>

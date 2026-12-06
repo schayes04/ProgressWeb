@@ -17,16 +17,14 @@ const content: SiteContent = {
     heroAccent: 'o dia em que você vai chegar lá',
     heroAfter: '',
     intro: 'Bata as metas que você definiu para este ano. O Progresso acompanha tudo o que dá para contar, de dinheiro guardado e livros lidos a quilômetros e treinos, e mostra num relance o quanto você já avançou.',
-    facts: ['Widgets na Tela de Início e na Tela Bloqueada', 'Sincroniza com o iCloud', 'Em 10 idiomas'],
-    newKicker: 'Novidade no Progresso 9',
-    newTitle: 'Saiba todos os dias se você está no ritmo certo',
-    newBody: 'Defina uma data limite para a meta e o Progresso calcula quanto você precisa fazer por dia. Registre conforme avança e veja se está adiantado ou atrasado, e quando vai terminar.',
-    newPoints: [
+    facts: ['Widgets na tela de Início e na tela Bloqueada', 'Sincronização com o iCloud', 'Em 10 idiomas'],
+    forecastKicker: 'Previsões e datas limite',
+    forecastTitle: 'Saiba todos os dias se você está no ritmo certo',
+    forecastBody: 'Defina uma data limite para a meta e o Progresso calcula quanto você precisa fazer por dia. Registre conforme avança e veja se está adiantado ou atrasado, e quando vai terminar.',
+    forecastPoints: [
       { title: 'Previsões de metas', body: 'Veja seu ritmo, se está adiantado ou atrasado e o dia em que vai atingir a meta.' },
       { title: 'Data limite e ritmo diário', body: 'Saiba exatamente quanto fazer hoje para terminar no prazo.' },
-      { title: 'Uma nova página do rastreador', body: 'Suas tendências e todo o histórico num só lugar, por dia, semana, mês, ano ou todo o período.' },
     ],
-    newLink: 'Veja as novidades do Progresso 9',
     trackTitle: 'Acompanhe tudo o que dá para contar',
     trackIntro: 'Dinheiro, tempo, distância, peso, livros, páginas, copos de água, passos ou uma unidade criada por você. Se dá para contar, o Progresso acompanha.',
     trackItems: [
@@ -41,13 +39,13 @@ const content: SiteContent = {
     ],
     widgetsKicker: 'Widgets e ações rápidas',
     widgetsTitle: 'Registre seus avanços com um toque',
-    widgetsBody: 'Coloque seus rastreadores na Tela de Início ou na Tela Bloqueada e atualize direto pelo widget. No app, as ações rápidas somam, subtraem ou concluem com um só toque.',
+    widgetsBody: 'Coloque seus rastreadores na tela de Início ou na tela Bloqueada e atualize direto pelo widget. No app, as ações rápidas somam, subtraem ou concluem a meta com um só toque.',
     widgetsPoints: [
-      'Widgets para a Tela de Início, a Tela Bloqueada e a mesa do Mac',
+      'Widgets para a tela de Início, a tela Bloqueada e a mesa do Mac',
       'Duas ações rápidas em cada rastreador, como +1 livro ou +R$ 100',
       'A Siri e os Atalhos atualizam um rastreador sem abrir o app',
     ],
-    moreTitle: 'E tudo o mais que você precisa',
+    moreTitle: 'E tudo o mais de que você precisa',
     more: [
       { title: 'Metas que reiniciam', body: 'Metas diárias, semanais, mensais, trimestrais ou anuais que recomeçam sozinhas.' },
       { title: 'Tendências e histórico', body: 'Gráficos de cada registro por dia, semana, mês, ano ou todo o período.' },
@@ -60,7 +58,7 @@ const content: SiteContent = {
     faq: [
       { q: 'O que posso acompanhar com o Progresso?', a: 'Tudo o que dá para contar: dinheiro guardado ou dívida paga, livros ou páginas lidos, quilômetros corridos, treinos, copos de água, peso, horas de prática ou uma unidade criada por você. Cada rastreador tem um valor atual e um valor da meta, e pode ter uma data limite ou reiniciar todo dia, semana, mês, trimestre ou ano.' },
       { q: 'Como funcionam as previsões de metas?', a: 'O Progresso calcula seu ritmo recente a partir dos registros. Com isso, mostra se você está adiantado ou atrasado e o dia em que vai atingir a meta se continuar assim. Se a meta tiver data limite, ele também mostra quanto você precisa fazer por dia para terminar no prazo.' },
-      { q: 'O Progresso funciona no iPad e no Mac?', a: 'Sim. O Progresso funciona no iPhone e no iPad com iOS 17 ou posterior e no Mac com macOS 14 Sonoma ou posterior, e seus rastreadores sincronizam entre eles pelo iCloud.' },
+      { q: 'O Progresso funciona no iPad e no Mac?', a: 'Sim. O Progresso funciona no iPhone e no iPad com iOS 17 ou posterior e no Mac com macOS 14 Sonoma ou posterior, e seus rastreadores são sincronizados entre os dispositivos pelo iCloud.' },
       { q: 'Em quais idiomas o Progresso está disponível?', a: 'Português, inglês, alemão, francês, espanhol, russo, japonês, coreano, e chinês simplificado e tradicional.' },
     ],
     ctaTitle: 'Comece a acompanhar suas metas',
@@ -73,39 +71,36 @@ const content: SiteContent = {
       description: 'Previsões de metas, data limite com ritmo diário, gráficos de tendência, widgets, ações rápidas, lembretes e sincronização com o iCloud: tudo o que o Progresso faz.',
     },
     h1: 'Tudo o que o Progresso faz',
-    intro: 'O Progresso acompanha tudo o que dá para contar e mostra o quanto você já avançou. Veja todos os recursos, a começar pelas novidades do Progresso 9.',
+    intro: 'O Progresso acompanha tudo o que dá para contar e mostra o quanto você já avançou. Veja todos os recursos, das previsões de metas aos widgets.',
     sections: [
       {
         title: 'Previsões de metas',
         body: 'O Progresso calcula seu ritmo a partir dos registros e mostra se você está adiantado ou atrasado e o dia em que vai atingir a meta.',
-        points: ['Seu ritmo recente, por dia ou por semana', 'Quantos dias você está adiantado ou atrasado', 'Uma data de conclusão que se atualiza a cada registro'],
+        points: ['Seu ritmo recente, por dia ou por semana', 'Quantos dias você está adiantado ou atrasado', 'Uma data prevista de conclusão que se atualiza a cada registro'],
         screen: 'forecast',
-        isNew: true,
       },
       {
         title: 'Data limite e ritmo diário',
         body: 'Defina uma data limite e o Progresso mostra exatamente quanto você precisa fazer por dia para terminar no prazo.',
         points: ['Data de início e data limite para qualquer meta', 'O ritmo diário direto na lista de rastreadores', 'Mude a data e o ritmo se atualiza'],
         screen: 'due-date',
-        isNew: true,
       },
       {
         title: 'Tendências e histórico',
-        body: 'A página do rastreador, redesenhada, reúne seu avanço, suas tendências e todos os registros num só lugar.',
+        body: 'A página do rastreador reúne seu avanço, suas tendências e todos os registros num só lugar.',
         points: ['Gráficos por dia, semana, mês, ano ou todo o período', 'Cada registro, com sua nota, pronto para editar', 'Reinícios marcados no gráfico'],
         screen: 'debt',
-        isNew: true,
       },
       {
         title: 'Ações rápidas',
-        body: 'Cada rastreador tem duas ações rápidas que somam, subtraem ou concluem com um toque. Registrar leva segundos.',
-        points: ['Some ou subtraia um valor fixo, ou digite outro valor', 'Conclua uma meta com um toque', 'Toque e mantenha pressionado um rastreador no iPhone e no iPad, ou clique nele com o botão direito no Mac'],
+        body: 'Cada rastreador tem duas ações rápidas que somam, subtraem ou concluem a meta com um toque. Registrar leva só alguns segundos.',
+        points: ['Some ou subtraia um valor fixo, ou digite outro valor', 'Conclua uma meta com um toque', 'Mantenha pressionado um rastreador no iPhone e no iPad, ou clique nele com o botão direito no Mac'],
         screen: 'quick-actions',
       },
       {
         title: 'Widgets',
-        body: 'Veja seus rastreadores na Tela de Início, na Tela Bloqueada e na mesa do Mac, e registre seu avanço direto pelo widget.',
-        points: ['Barras ou gráficos, para um ou vários rastreadores', 'Ações rápidas dentro do widget', 'Widgets da Tela Bloqueada que mostram seu avanço num relance'],
+        body: 'Veja seus rastreadores na tela de Início, na tela Bloqueada e na mesa do Mac, e registre seu avanço direto pelo widget.',
+        points: ['Barras de progresso ou gráficos, para um ou vários rastreadores', 'Ações rápidas dentro do widget', 'Widgets da tela Bloqueada que mostram seu avanço num relance'],
         screen: 'widgets',
       },
       {
@@ -128,40 +123,6 @@ const content: SiteContent = {
     ],
   },
 
-  whatsNew: {
-    meta: {
-      title: 'Novidades do Progresso 9: previsões e data limite',
-      description: 'O Progresso 9 é a nossa maior atualização: previsões de metas, data limite com ritmo diário, nova página do rastreador e o app agora em português.',
-    },
-    h1: 'Novidades do Progresso 9',
-    intro: 'O Progresso 9 é a nossa maior atualização até hoje. Ele responde à pergunta que toda meta traz: será que eu vou conseguir?',
-    versionLine: 'Versão 9.0 para iPhone, iPad e Mac',
-    items: [
-      {
-        title: 'Previsões de metas',
-        body: 'Veja seu ritmo, se você está em dia e o dia em que vai terminar. A previsão se atualiza a cada registro, então você sempre sabe onde está.',
-        points: ['Seu ritmo recente, por dia ou por semana', 'Quantos dias adiantado ou atrasado', 'A data em que você vai atingir a meta'],
-        screen: 'forecast',
-      },
-      {
-        title: 'Datas limite',
-        body: 'Defina uma data limite para qualquer meta e o Progresso calcula quanto você precisa fazer por dia para terminar no prazo.',
-        points: ['Defina uma data de início e uma data limite', 'Veja o ritmo de hoje na lista de rastreadores', 'Funciona para metas que sobem ou descem'],
-        screen: 'due-date',
-      },
-      {
-        title: 'Uma página do rastreador redesenhada',
-        body: 'Seu avanço, suas tendências e todo o histórico agora ficam numa só página, com gráficos por dia, semana, mês, ano ou todo o período.',
-        points: ['Tendências no alto, histórico embaixo', 'Edite qualquer registro e sua nota', 'Reinícios marcados no gráfico'],
-        screen: 'debt',
-      },
-    ],
-    languagesTitle: 'O Progresso agora fala português',
-    languagesBody: 'O Progresso agora está em português, e também em alemão, francês, espanhol, russo, japonês, coreano e chinês. Este site também.',
-    alsoTitle: 'Também nesta atualização',
-    also: ['Correções de bugs e melhorias de desempenho'],
-  },
-
   support: {
     meta: {
       title: 'Central de ajuda do Progresso: metas, widgets e iCloud',
@@ -175,8 +136,8 @@ const content: SiteContent = {
         id: 'primeiros-passos',
         title: 'Primeiros passos',
         faq: [
-          { q: 'Como adiciono um rastreador?', a: 'Toque em + na aba Progresso. Dê ao rastreador um nome, uma unidade, um valor atual e um valor da meta. Você também pode adicionar uma data limite, um reinício, ações rápidas, uma categoria e cores.' },
-          { q: 'Como registro meu avanço?', a: 'Toque em um rastreador para abri-lo e adicione um registro que aumenta, diminui ou define o valor. Para ir mais rápido, toque e mantenha pressionado o rastreador (ou clique nele com o botão direito no Mac) para usar as ações rápidas, ou use um widget.' },
+          { q: 'Como adiciono um rastreador?', a: 'Toque em + na aba Progresso. Dê ao rastreador um nome, uma unidade, um valor atual e um valor da meta. Você também pode adicionar uma data limite, um reinício periódico, ações rápidas, uma categoria e cores.' },
+          { q: 'Como registro meu avanço?', a: 'Toque em um rastreador para abri-lo e adicione um registro que aumente, diminua ou defina o valor. Para ir mais rápido, mantenha pressionado o rastreador (ou clique nele com o botão direito no Mac) para usar as ações rápidas, ou use um widget.' },
           { q: 'Uma meta pode diminuir em vez de aumentar?', a: 'Sim. Defina o valor da meta abaixo do valor inicial, como para perder peso ou quitar uma dívida, e o Progresso acompanha a queda.' },
           { q: 'Como organizo os rastreadores em categorias?', a: 'Edite um rastreador e escolha uma categoria, ou crie categorias em Ajustes. Para deixar a lista mais limpa, arquive os rastreadores concluídos: eles ficam em Arquivados com todo o histórico.' },
           { q: 'Em quais dispositivos o Progresso funciona?', a: 'No iPhone e no iPad com iOS 17 ou posterior, e no Mac com macOS 14 Sonoma ou posterior.' },
@@ -196,10 +157,10 @@ const content: SiteContent = {
         id: 'widgets',
         title: 'Widgets e Atalhos',
         faq: [
-          { q: 'Como adiciono um widget do Progresso?', a: 'Toque e mantenha pressionado um espaço vazio da Tela de Início, toque em Editar e depois em Adicionar Widget, e escolha Progresso. Para escolher os rastreadores, toque e mantenha pressionado o widget e escolha Editar Widget. A Apple explica o passo a passo para a [Tela de Início e a Tela Bloqueada do iPhone](https://support.apple.com/pt-br/118610) e para a [mesa do Mac](https://support.apple.com/pt-br/guide/mac-help/mchl52be5da5/mac).' },
+          { q: 'Como adiciono um widget do Progresso?', a: 'Mantenha pressionado um espaço vazio da tela de Início, toque em Editar e depois em Adicionar Widget, e escolha Progresso. Para escolher os rastreadores, mantenha pressionado o widget e escolha Editar Widget. A Apple explica o passo a passo para a [tela de Início e a tela Bloqueada do iPhone](https://support.apple.com/pt-br/118610) e para a [mesa do Mac](https://support.apple.com/pt-br/guide/mac-help/mchl52be5da5/mac).' },
           { q: 'O Progresso não aparece na lista de widgets', a: 'Abra o Progresso pelo menos uma vez depois de instalar e reinicie o dispositivo.' },
           { q: 'Meu widget não atualiza', a: 'Reinicie o dispositivo e confira se você tem a versão mais recente do Progresso e do iOS, iPadOS ou macOS.' },
-          { q: 'Posso atualizar um rastreador com a Siri?', a: 'Sim. O Progresso adiciona ao app Atalhos ações que aumentam, diminuem ou definem o valor de um rastreador e mostram o avanço. Use-as com a Siri, na Tela de Início ou nos seus próprios atalhos.' },
+          { q: 'Posso atualizar um rastreador com a Siri?', a: 'Sim. O Progresso adiciona ao app Atalhos ações que aumentam, diminuem ou definem o valor de um rastreador e mostram o avanço. Use-as com a Siri, na tela de Início ou nos seus próprios atalhos.' },
         ],
       },
       {
@@ -278,16 +239,15 @@ const content: SiteContent = {
 
   screenAlt: {
     list: 'A lista de rastreadores do Progresso, com metas de economia, leitura, corrida e peso',
-    forecast: 'Uma meta de economia no Progresso, com a previsão e a data de conclusão',
-    'due-date': 'Uma meta com data limite e o ritmo necessário por dia',
+    forecast: 'Uma meta de economia no Progresso, com a previsão e a data prevista de conclusão',
+    'due-date': 'Uma meta de leitura com a data limite e o ritmo necessário para terminar no prazo',
     debt: 'Um rastreador de quitação de dívida, com gráfico de tendência e histórico',
     'quick-actions': 'As ações rápidas de um rastreador no Progresso',
-    widgets: 'Widgets do Progresso na Tela de Início do iPhone',
+    widgets: 'Widgets do Progresso na tela de Início do iPhone',
     habits: 'Uma meta diária de água que recomeça todo dia',
   },
 
   labels: {
-    newInVersion: 'Novo no 9',
     readMore: 'Todos os recursos',
     lastUpdated: 'Última atualização',
     version: 'Versão',

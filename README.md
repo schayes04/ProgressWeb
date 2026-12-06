@@ -1,6 +1,6 @@
 # progresstracker-app.com
 
-The website for Progress, the goal and habit tracker for iPhone, iPad and Mac. It's a static [Astro](https://astro.build) site, deployed by Cloudflare Pages, built the same way as recurrence-app.com.
+The website for Progress, the goal and habit tracker for iPhone, iPad and Mac. It's a static [Astro](https://astro.build) site served by Cloudflare Workers (static assets only), built the same way as recurrence-app.com.
 
 ## Develop
 
@@ -43,4 +43,6 @@ Each screen in `src/content/types.ts` (`ScreenKey`) is looked up in the page's l
 
 ## Deploy
 
-Cloudflare Pages builds every push: build command `npm run build`, output `dist`, `NODE_VERSION=24`, production branch `main`. Other branches get preview URLs, which Pages marks noindex. `public/_headers` also marks the production `*.pages.dev` hostname noindex, and the `www` to apex redirect is a zone Redirect Rule.
+The `progress-web` Worker is connected to this repo through Workers Builds. Every push runs `npm run build`; `main` then deploys with `npx wrangler deploy`, and other branches get a preview URL from `npx wrangler preview`. `wrangler.jsonc` holds the settings: the `dist` directory, trailing-slash and 404 handling, and both custom domains, whose DNS records Cloudflare manages. `public/_headers` marks every `workers.dev` hostname noindex, and the `www` to apex redirect is a zone Redirect Rule.
+
+To check a build locally the way Cloudflare serves it, run `npm run build` and then `npx wrangler dev`.

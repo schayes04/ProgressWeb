@@ -1,4 +1,4 @@
-# Cloudflare Pages headers (https://developers.cloudflare.com/pages/configuration/headers/)
+# Response headers for the static assets (https://developers.cloudflare.com/workers/static-assets/headers/)
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
@@ -6,8 +6,8 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
   Strict-Transport-Security: max-age=31536000; includeSubDomains
 
-# Keep the production *.pages.dev copy out of search; preview URLs already get noindex.
-https://:project.pages.dev/*
+# Keep the workers.dev copies (production and branch previews) out of search.
+https://:name.:subdomain.workers.dev/*
   X-Robots-Tag: noindex
 
 /_astro/*

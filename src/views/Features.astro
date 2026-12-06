@@ -1,0 +1,34 @@
+---
+import PageHead from '../components/PageHead.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Screen from '../components/Screen.astro';
+import { pathFor } from '../i18n/routes';
+import { UI } from '../i18n/ui';
+import type { Locale } from '../i18n/locales';
+import type { SiteContent } from '../content/types';
+
+interface Props { locale: Locale; c: SiteContent }
+const { locale, c } = Astro.props;
+const f = c.features;
+---
+<PageHead locale={locale} title={f.h1} lead={f.intro} crumbs={[{ name: UI[locale].nav.features, path: pathFor('features', locale) }]} />
+{f.sections.map((s, i) => (
+  <section class:list={['section', { soft: i % 2 === 1 }]}>
+    <div class:list={['container', 'split', { reverse: i % 2 === 1 }]}>
+      <div class="shot"><Screen screen={s.screen} locale={locale} width={300} /></div>
+      <div>
+        {s.isNew && <p class="badge-new">{c.labels.newInVersion}</p>}
+        <h2>{s.title}</h2>
+        <p class="prose">{s.body}</p>
+        <ul class="dots">{s.points.map((p) => <li>{p}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+))}
+<section class:list={['section', { soft: f.sections.length % 2 === 1 }]}>
+  <div class="container">
+    <h2>{f.moreTitle}</h2>
+    <div class="points">{f.more.map((p) => <div><h3>{p.title}</h3><p>{p.body}</p></div>)}</div>
+  </div>
+</section>
+<CtaBand locale={locale} title={c.home.ctaTitle} body={c.home.ctaBody} />

@@ -1,0 +1,9 @@
+---
+import RichText from './RichText.astro';
+import type { Faq } from '../content/types';
+interface Props { items: Faq[] }
+const { items } = Astro.props;
+---
+<div class="faq">
+  {items.map((f) => <details><summary>{f.q}</summary><p><RichText text={f.a} /></p></details>)}
+</div>

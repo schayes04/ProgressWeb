@@ -1,0 +1,19 @@
+---
+// The tracker list as the app draws it: a colored bar per tracker with its
+// name, values and percentage. Used where no screenshot exists yet.
+import type { SampleTracker } from '../lib/sample';
+interface Props { trackers: SampleTracker[]; label: string; title?: string }
+const { trackers, label, title } = Astro.props;
+---
+<div class="app-card" role="group" aria-label={label}>
+  {title && <p class="app-title">{title}</p>}
+  <ul class="bars">
+    {trackers.map((t) => (
+      <li class:list={['bar', { 'on-light': t.palette.dark }]} style={`--fill:${(t.fill * 100).toFixed(1)}%;--primary:${t.palette.primary};--secondary:${t.palette.secondary}`}>
+        <strong>{t.name}</strong>
+        <span>{t.values}</span>
+        <span>{t.percent}</span>
+      </li>
+    ))}
+  </ul>
+</div>

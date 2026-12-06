@@ -1,0 +1,37 @@
+---
+// A drawn stand-in for an app screen that has no screenshot yet: the sample
+// trackers from the app's screenshot demo, in the page's language.
+import TrackerList from './TrackerList.astro';
+import { sampleFor } from '../lib/sample';
+import { UI } from '../i18n/ui';
+import type { Locale } from '../i18n/locales';
+import type { DemoContent, ScreenKey } from '../content/types';
+
+interface Props { screen: ScreenKey; locale: Locale; demo: DemoContent }
+const { screen, locale, demo } = Astro.props;
+const s = sampleFor(locale, demo);
+const goal = screen === 'forecast' ? s.savings : s.debt;
+const bar = goal.tracker;
+const c = goal.chart;
+---
+{(screen === 'list' || screen === 'quick-actions' || screen === 'widgets') && (
+  <TrackerList trackers={s.list.slice(0, 5)} label={demo.listLabel} title={UI[locale].appName} />
+)}
+{(screen === 'forecast' || screen === 'due-date' || screen === 'debt') && (
+  <div class="app-card goal-card">
+    {screen === 'debt' && <p class="scopes" aria-hidden="true">{demo.scopes.map((x, i) => <span class:list={{ on: i === 4 }}>{x}</span>)}</p>}
+    <p class="goal-name">{bar.name}</p>
+    <p class="goal-values">{bar.values}</p>
+    <div class="goal-bar" style={`--fill:${(bar.fill * 100).toFixed(1)}%;--primary:${bar.palette.primary};--secondary:${bar.palette.secondary}`}><span>{bar.percent}</span></div>
+    {screen === 'forecast' && <p class="goal-status">{s.savings.status}</p>}
+    <p class="goal-due">{goal.due}</p>
+    {screen !== 'debt' && <p class="goal-line">{screen === 'forecast' ? s.savings.finish : s.debt.needed}</p>}
+    <svg class="goal-chart" viewBox={`0 0 ${c.width} ${c.height}`} role="img" aria-label={demo.recentPace} style={`--primary:${bar.palette.primary}`}>
+      <path class="area" d={c.area} />
+      <path class="line" d={c.line} />
+      {c.projection && <path class="projection" d={c.projection} />}
+      {c.target !== undefined && <line class="target" x1="0" x2={c.width} y1={c.target} y2={c.target} />}
+      {c.dueX !== undefined && <line class="due" x1={c.dueX} x2={c.dueX} y1="0" y2={c.height} />}
+    </svg>
+  </div>
+)}

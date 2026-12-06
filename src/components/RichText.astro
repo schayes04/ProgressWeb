@@ -1,0 +1,13 @@
+---
+// Renders plain copy with [text](url) links and bare email addresses as links.
+// Links to other sites open in place, like every other link on the site.
+interface Props { text: string }
+const { text } = Astro.props;
+const TOKEN = /(\[[^\]]+\]\([^)\s]+\)|[\w.+-]+@[\w-]+\.[\w.]*\w)/;
+const parts = text.split(TOKEN).map((value, i) => {
+  if (i % 2 === 0) return { text: value };
+  const link = value.match(/^\[([^\]]+)\]\(([^)\s]+)\)$/);
+  return link ? { text: link[1], href: link[2] } : { text: value, href: `mailto:${value}` };
+});
+---
+{parts.map((p) => p.href ? <a href={p.href}>{p.text}</a> : p.text)}

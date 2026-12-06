@@ -1,0 +1,96 @@
+---
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import '@fontsource-variable/inter';
+import '../styles/global.css';
+import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import interCyrillic from '@fontsource-variable/inter/files/inter-cyrillic-wght-normal.woff2?url';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { localeInfo, APP_STORE_ID, type Locale } from '../i18n/locales';
+import { pathFor, type PageKey } from '../i18n/routes';
+import { UI } from '../i18n/ui';
+import { absolute, alternatesFor } from '../lib/seo';
+import { isPublished } from '../content';
+
+interface Props {
+  locale: Locale;
+  pageKey?: PageKey;
+  title: string;
+  description: string;
+  /** Force noindex (404 page). Otherwise derived from publish state. */
+  noindex?: boolean;
+  jsonLd?: object[];
+  /** Header style: dark band (default) or light. */
+  header?: 'dark' | 'light';
+}
+
+const { locale, pageKey, title, description, jsonLd = [], header = 'dark' } = Astro.props;
+const info = localeInfo(locale);
+const ui = UI[locale];
+const published = pageKey ? isPublished(locale, pageKey) : false;
+const noindex = Astro.props.noindex ?? !published;
+const canonical = pageKey ? absolute(pathFor(pageKey, locale)) : undefined;
+const alternates = pageKey ? alternatesFor(pageKey, locale) : [];
+// Link previews show the locale's own image once it exists in public/og/.
+const ogImage = existsSync(join(process.cwd(), 'public', 'og', `${locale}.png`)) ? `/og/${locale}.png` : '/og/en-US.png';
+// The Help Center and policies are mostly opened from inside the app, so skip Safari's "Get the app" banner there.
+const showAppBanner = pageKey !== 'support' && pageKey !== 'policies';
+// Preload the font file each script needs so text doesn't wait for the CSS to
+// discover it. Latin covers headings and numbers in every locale.
+const fontPreloads = info.script === 'cyrillic' ? [interLatin, interCyrillic] : [interLatin];
+// Fetch same-site pages when a link is hovered or pressed, so clicks feel
+// instant. Browsers without Speculation Rules ignore this. Only page URLs
+// (ending in /) qualify, so the press kit zip is never prefetched, and /open/
+// is skipped because it launches the app.
+const speculationRules = JSON.stringify({
+  prefetch: [{
+    where: { and: [{ href_matches: '/*/' }, { not: { href_matches: '/open/' } }] },
+    eagerness: 'moderate',
+  }],
+});
+---
+<!doctype html>
+<html lang={info.htmlLang} dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  {fontPreloads.map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
+  <meta name="description" content={description} />
+  {noindex ? <meta name="robots" content="noindex, follow" /> : <meta name="robots" content="index, follow, max-image-preview:large" />}
+  {canonical && !noindex && <link rel="canonical" href={canonical} />}
+  {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content={ui.appName} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  {canonical && <meta property="og:url" content={canonical} />}
+  <meta property="og:image" content={absolute(ogImage)} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content={info.ogLocale} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={absolute(ogImage)} />
+
+  {showAppBanner && <meta name="apple-itunes-app" content={`app-id=${APP_STORE_ID}`} />}
+  <meta name="theme-color" content="#172A3A" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+  <script type="speculationrules" set:html={speculationRules} />
+  {jsonLd.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}
+</head>
+<body class={`script-${info.script}`}>
+  <a class="skip" href="#main">{ui.skipToContent}</a>
+  {!published && pageKey && <div class="draft-note">Preview: this page is awaiting translation, so search engines are told not to index it.</div>}
+  <Header locale={locale} pageKey={pageKey} variant={header} />
+  <main id="main">
+    <slot />
+  </main>
+  <Footer locale={locale} />
+</body>
+</html>

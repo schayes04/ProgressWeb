@@ -1,0 +1,42 @@
+---
+import { Image } from 'astro:assets';
+import icon from '../assets/brand/icon.png';
+import type { Locale } from '../i18n/locales';
+import { pathFor, type PageKey } from '../i18n/routes';
+import { UI } from '../i18n/ui';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const ui = UI[locale];
+const [madeByBefore, madeByAfter] = ui.footer.madeBy.split('Shayes Apps');
+const pages: { key: PageKey; label: string }[] = [
+  { key: 'features', label: ui.nav.features },
+  { key: 'whats-new', label: ui.nav.whatsNew },
+  { key: 'support', label: ui.nav.support },
+  { key: 'press', label: ui.nav.press },
+  { key: 'policies', label: ui.footer.policies },
+];
+const social = [
+  { name: 'Facebook', href: 'https://www.facebook.com/shayesapps' },
+  { name: 'Instagram', href: 'https://www.instagram.com/shayesapps/' },
+  { name: 'Mastodon', href: 'https://indieapps.space/@shayesapps' },
+];
+---
+<footer class="site-footer dark">
+  <div class="container">
+    <div class="cols">
+      <div class="col brand-col">
+        <a class="brand" href={pathFor('home', locale)}><Image src={icon} alt="" width={40} height={40} />{ui.appName}</a>
+        <p class="made-by">{madeByBefore}<a href="https://shayesapps.com/" rel="noopener">Shayes Apps</a>{madeByAfter}</p>
+      </div>
+      <nav class="col" aria-labelledby="f-explore">
+        <h2 id="f-explore">{ui.footer.explore}</h2>
+        <ul>{pages.map((p) => <li><a href={pathFor(p.key, locale)}>{p.label}</a></li>)}</ul>
+      </nav>
+      <nav class="col" aria-labelledby="f-social">
+        <h2 id="f-social">{ui.footer.social}</h2>
+        <ul>{social.map((x) => <li><a href={x.href} rel="noopener me">{x.name}</a></li>)}</ul>
+      </nav>
+    </div>
+  </div>
+</footer>

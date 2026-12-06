@@ -1,0 +1,33 @@
+---
+import PageHead from '../components/PageHead.astro';
+import Faq from '../components/Faq.astro';
+import RichText from '../components/RichText.astro';
+import { pathFor } from '../i18n/routes';
+import { UI } from '../i18n/ui';
+import type { Locale } from '../i18n/locales';
+import type { SiteContent } from '../content/types';
+
+interface Props { locale: Locale; c: SiteContent }
+const { locale, c } = Astro.props;
+const s = c.support;
+---
+<PageHead locale={locale} title={s.h1} lead={s.intro} crumbs={[{ name: UI[locale].nav.support, path: pathFor('support', locale) }]} />
+<section class="section help">
+  <div class="container narrow">
+    <nav class="jump" aria-label={s.jumpTo}>
+      <span>{s.jumpTo}</span>
+      {s.sections.map((x) => <a href={`#${x.id}`}>{x.title}</a>)}
+      <a href="#contact">{s.contactTitle}</a>
+    </nav>
+    {s.sections.map((x) => (
+      <section class="help-section" id={x.id} aria-labelledby={`${x.id}-title`}>
+        <h2 id={`${x.id}-title`}>{x.title}</h2>
+        <Faq items={x.faq} />
+      </section>
+    ))}
+    <section class="help-section contact" id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">{s.contactTitle}</h2>
+      <p class="prose"><RichText text={s.contactBody} /></p>
+    </section>
+  </div>
+</section>

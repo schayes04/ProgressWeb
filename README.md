@@ -1,8 +1,46 @@
-# README
+# progresstracker-app.com
 
-Progress app landing page for deploying to GitHub pages.
+The website for Progress, the goal and habit tracker for iPhone, iPad and Mac. It's a static [Astro](https://astro.build) site, deployed by Cloudflare Pages, built the same way as recurrence-app.com.
 
-## Credits
-- [Jekyll](https://github.com/jekyll/jekyll)
-- [FontAwesome](https://fontawesome.github.io/Font-Awesome/)
-- [Emil Baehr](https://emilbaehr.com/)
+## Develop
+
+```sh
+npm install
+npm run dev      # http://localhost:4321
+npm run build    # builds dist/, then runs the SEO check
+```
+
+Use Node 24 (`.nvmrc`).
+
+## How it's organized
+
+| Path | What it holds |
+|---|---|
+| `src/i18n/locales.ts` | The 15 locales: URL prefix, hreflang codes, App Store storefront, badge, currency and units |
+| `src/i18n/routes.ts` | Every page key and its translated URL in each locale |
+| `src/i18n/ui.ts` | Navigation, footer and button text |
+| `src/content/` | Page copy. `en-US.ts` is the source; `en-variants.ts` derives en-GB, en-AU and en-CA; `policies.ts` is English only |
+| `src/views/` | One template per page type |
+| `src/assets/screens/<locale>/` | App screenshots (603 × 1311, framed at build time) |
+| `public/` | Files served as-is: `_redirects`, `_headers`, `app-ads.txt`, icons, link preview images and the press kit |
+| `scripts/check-seo.mjs` | Fails the build on SEO problems, broken internal links, a missing `app-ads.txt` or copy the site never shows |
+
+## Languages
+
+English (US) is at the root, and every other locale has a folder: `/en-gb/`, `/en-au/`, `/en-ca/`, `/de/`, `/es/` (Spain), `/es-mx/`, `/fr/`, `/fr-ca/`, `/ja/`, `/ko/`, `/pt-br/`, `/ru/`, `/zh-hans/` and `/zh-hant/`. Plain `es` points search engines at the Mexican pages and plain `pt` at Brazil's.
+
+A locale is published once its copy is registered in `src/content/index.ts`. Until then its pages build with English copy, marked noindex, and stay out of the sitemap and hreflang. Terms and the app's name in each language follow `docs/TRANSLATION_GLOSSARY.md` in the app repo.
+
+## Screenshots
+
+Each screen in `src/content/types.ts` (`ScreenKey`) is looked up in the page's locale folder, then its base language, then `en`. A screen with no capture anywhere is drawn instead, using the app's screenshot demo trackers in the page's language. To add captures, halve the iPhone 6.3" demo screenshots to 603 × 1311 and save them as `src/assets/screens/<locale>/<screen>.png` (`en` for US English).
+
+## Rules for the copy
+
+- Never label features as free or Premium, and never print prices.
+- Never mention the Productivity Bundle.
+- No analytics and no App Store campaign tokens.
+
+## Deploy
+
+Cloudflare Pages builds every push: build command `npm run build`, output `dist`, `NODE_VERSION=24`, production branch `main`. Other branches get preview URLs, which Pages marks noindex. `public/_headers` also marks the production `*.pages.dev` hostname noindex, and the `www` to apex redirect is a zone Redirect Rule.

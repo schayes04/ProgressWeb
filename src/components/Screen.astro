@@ -1,0 +1,16 @@
+---
+// An app screen: the locale's screenshot in an iPhone frame when one exists,
+// otherwise a drawn stand-in with the same sample trackers.
+import Phone from './Phone.astro';
+import DrawnScreen from './DrawnScreen.astro';
+import { screenFor } from '../lib/screens';
+import { contentFor } from '../content';
+import type { Locale } from '../i18n/locales';
+import type { ScreenKey } from '../content/types';
+
+interface Props { screen: ScreenKey; locale: Locale; width: number; eager?: boolean }
+const { screen, locale, width, eager } = Astro.props;
+const c = contentFor(locale);
+const src = screenFor(screen, locale);
+---
+{src ? <Phone src={src} alt={c.screenAlt[screen]} width={width} eager={eager} /> : <div class="drawn" style={`--phone-w:${width}px`}><DrawnScreen screen={screen} locale={locale} demo={c.demo} /></div>}

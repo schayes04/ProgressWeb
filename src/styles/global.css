@@ -96,7 +96,7 @@ p { margin: 0; }
 .hero { padding-bottom: 0; }
 .hero-grid { display: flex; flex-wrap: wrap; align-items: center; gap: 40px 56px; padding-top: clamp(24px, 6vw, 56px); }
 .hero-copy { flex: 1 1 440px; min-width: 0; padding-bottom: clamp(32px, 7vw, 72px); }
-.eyebrow { color: var(--gold); font-weight: 600; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 14px; }
+.eyebrow { color: var(--gold); font-weight: 600; font-size: 14px; letter-spacing: .01em; margin-bottom: 14px; }
 .hero h1 { font-size: clamp(40px, 6.4vw, 66px); font-weight: 800; }
 .hero h1 em { font-style: normal; color: var(--sky); }
 /* Keep the gold phrase whole in Chinese, where lines can break between any two characters. */
@@ -194,7 +194,7 @@ li.card:hover { transform: none; border-color: var(--line); }
 .goal-values { margin-top: 4px; font-size: 17px; color: #3C3C43; font-variant-numeric: tabular-nums; }
 .goal-bar { position: relative; margin-top: 14px; height: 30px; border-radius: 10px; background: linear-gradient(90deg, var(--primary) var(--fill), var(--secondary) var(--fill)); }
 .goal-bar span { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #fff; font-size: 14px; font-weight: 700; }
-.goal-status { display: inline-block; margin-top: 16px; padding: 4px 12px; border-radius: 999px; background: #D8F1E3; color: #05683B; font-size: 14px; font-weight: 700; }
+.goal-status { display: inline-block; margin-top: 16px; padding: 4px 12px; border-radius: 14px; background: #D8F1E3; color: #05683B; font-size: 14px; font-weight: 700; }
 .goal-due { margin-top: 12px; font-size: 15px; font-weight: 600; }
 .goal-line { margin-top: 6px; font-size: 15px; color: #3C3C43; }
 .goal-chart { display: block; width: 100%; height: auto; margin-top: 18px; overflow: visible; }

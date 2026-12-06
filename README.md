@@ -19,7 +19,7 @@ Use Node 24 (`.nvmrc`).
 | `src/i18n/locales.ts` | The 15 locales: URL prefix, hreflang codes, App Store storefront, badge, currency and units |
 | `src/i18n/routes.ts` | Every page key and its translated URL in each locale |
 | `src/i18n/ui.ts` | Navigation, footer and button text |
-| `src/content/` | Page copy. `en-US.ts` is the source; `en-variants.ts` derives en-GB, en-AU and en-CA; `policies.ts` is English only |
+| `src/content/` | Page copy, one file per language. `en-US.ts` is the source; `en-variants.ts` derives en-GB, en-AU and en-CA, and `fr-CA.ts` derives from `fr.ts`; `policies.ts` is English only |
 | `src/views/` | One template per page type |
 | `src/assets/screens/<locale>/` | App screenshots (603 × 1311, framed at build time) |
 | `public/` | Files served as-is: `_redirects`, `_headers`, `app-ads.txt`, icons, link preview images and the press kit |
@@ -29,7 +29,7 @@ Use Node 24 (`.nvmrc`).
 
 English (US) is at the root, and every other locale has a folder: `/en-gb/`, `/en-au/`, `/en-ca/`, `/de/`, `/es/` (Spain), `/es-mx/`, `/fr/`, `/fr-ca/`, `/ja/`, `/ko/`, `/pt-br/`, `/ru/`, `/zh-hans/` and `/zh-hant/`. Plain `es` points search engines at the Mexican pages and plain `pt` at Brazil's.
 
-A locale is published once its copy is registered in `src/content/index.ts`. Until then its pages build with English copy, marked noindex, and stay out of the sitemap and hreflang. Terms and the app's name in each language follow `docs/TRANSLATION_GLOSSARY.md` in the app repo.
+All 15 locales are published. A locale is published once its copy is registered in `src/content/index.ts`; a new one builds with English copy, marked noindex and left out of the sitemap and hreflang, until it is. Terms, voice and the app's name in each language follow `docs/TRANSLATION_GLOSSARY.md` in the app repo, and each file's header notes its conventions and the App Store search terms it draws on. When the English copy changes, change every language file with it.
 
 ## Screenshots
 

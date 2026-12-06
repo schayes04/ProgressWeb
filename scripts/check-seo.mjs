@@ -16,6 +16,9 @@ const walk = (dir) => readdirSync(dir).flatMap((f) => {
   return statSync(p).isDirectory() ? walk(p) : p.endsWith('.html') ? [p] : [];
 });
 
+const WIDE = /[\u1100-\u115F\u2E80-\uA4CF\uAC00-\uD7A3\uF900-\uFAFF\uFE30-\uFE4F\uFF00-\uFF60\uFFE0-\uFFE6]/u;
+const decode = (text) => text.replace(/&(amp|lt|gt|quot|#39);/g, (_, e) => ({ amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'" })[e]);
+const displayWidth = (text) => [...decode(text)].reduce((n, ch) => n + (WIDE.test(ch) ? 2 : 1), 0);
 const attr = (tag, name) => tag.match(new RegExp(`${name}="([^"]*)"`))?.[1];
 const urlOf = (file) => {
   const rel = relative(DIST, file).replace(/index\.html$/, '');
@@ -52,10 +55,13 @@ for (const file of walk(DIST)) {
   if (page.imgsWithoutAlt) errors.push(`${where}: ${page.imgsWithoutAlt} <img> without alt`);
   if (!page.indexable) continue;
 
+  // Lengths are display widths: a full-width CJK character counts as two, which is
+  // roughly how much of a search result snippet it takes up.
   const title = page.titles[0] ?? '';
-  if (title.length > 65) warnings.push(`${where}: title is ${title.length} characters`);
-  const dl = page.description?.length ?? 0;
-  if (dl < 70 || dl > 165) warnings.push(`${where}: description is ${dl} characters`);
+  const tw = displayWidth(title);
+  if (tw > 65) warnings.push(`${where}: title is ${tw} wide`);
+  const dl = displayWidth(page.description ?? '');
+  if (dl < 70 || dl > 165) warnings.push(`${where}: description is ${dl} wide`);
   if (page.canonical !== url) errors.push(`${where}: canonical ${page.canonical} should be ${url}`);
   if (!page.alternates.some((a) => a.hreflang === 'x-default')) errors.push(`${where}: no x-default hreflang`);
   if (!page.alternates.some((a) => a.href === url)) errors.push(`${where}: hreflang set doesn't include the page itself`);

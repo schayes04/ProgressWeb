@@ -32,7 +32,7 @@ export interface DemoContent {
   water: string;
   weight: string;
   practice: string;
-  /** Count words after a target, as the app prints them: "14 / 24 Books". {value} and {target} are numbers. */
+  /** Values with a count word, as the app prints them (unit…Progress, plural for the target): "14 / 24 books". */
   booksProgress: string;
   glassesProgress: string;
   minutesProgress: string;

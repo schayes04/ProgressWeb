@@ -8,12 +8,34 @@ import type { Meta, SiteContent } from './types';
 import enUS from './en-US';
 import policies from './policies';
 import { enGB, enAU, enCA } from './en-variants';
+import de from './de';
+import es from './es';
+import esMX from './es-MX';
+import fr from './fr';
+import frCA from './fr-CA';
+import ja from './ja';
+import ko from './ko';
+import ptBR from './pt-BR';
+import ru from './ru';
+import zhHans from './zh-Hans';
+import zhHant from './zh-Hant';
 
 const CONTENT: Partial<Record<Locale, SiteContent>> = {
   'en-US': enUS,
   'en-GB': enGB,
   'en-AU': enAU,
   'en-CA': enCA,
+  de,
+  es,
+  'es-MX': esMX,
+  fr,
+  'fr-CA': frCA,
+  ja,
+  ko,
+  'pt-BR': ptBR,
+  ru,
+  'zh-Hans': zhHans,
+  'zh-Hant': zhHant,
 };
 
 export const hasContent = (locale: Locale): boolean => Boolean(CONTENT[locale]);

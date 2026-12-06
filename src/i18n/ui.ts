@@ -9,7 +9,7 @@ export interface UiStrings {
   appName: string;
   skipToContent: string;
   /** Labels for the main pages. `support` is the Help Center, named as in the app's More tab. */
-  nav: { features: string; whatsNew: string; support: string; press: string };
+  nav: { features: string; support: string; press: string };
   download: string;
   downloadShort: string;
   platforms: string;
@@ -24,7 +24,7 @@ export interface UiStrings {
 const en: UiStrings = {
   appName: 'Progress',
   skipToContent: 'Skip to content',
-  nav: { features: 'Features', whatsNew: 'What’s New', support: 'Help Center', press: 'Press' },
+  nav: { features: 'Features', support: 'Help Center', press: 'Press' },
   download: 'Download on the App Store',
   downloadShort: 'Download',
   platforms: 'For iPhone, iPad and Mac',
@@ -40,7 +40,7 @@ const enCommonwealth: UiStrings = { ...en, nav: { ...en.nav, support: 'Help Cent
 const de: UiStrings = {
   appName: 'Fortschritt',
   skipToContent: 'Zum Inhalt springen',
-  nav: { features: 'Funktionen', whatsNew: 'Neuigkeiten', support: 'Hilfecenter', press: 'Presse' },
+  nav: { features: 'Funktionen', support: 'Hilfecenter', press: 'Presse' },
   download: 'Laden im App Store',
   downloadShort: 'Laden',
   platforms: 'Für iPhone, iPad und Mac',
@@ -54,7 +54,7 @@ const de: UiStrings = {
 const es: UiStrings = {
   appName: 'Progreso',
   skipToContent: 'Ir al contenido',
-  nav: { features: 'Funciones', whatsNew: 'Novedades', support: 'Centro de ayuda', press: 'Prensa' },
+  nav: { features: 'Funciones', support: 'Centro de ayuda', press: 'Prensa' },
   download: 'Descárgalo en el App Store',
   downloadShort: 'Descargar',
   platforms: 'Para iPhone, iPad y Mac',
@@ -75,7 +75,7 @@ const esMX: UiStrings = {
 const fr: UiStrings = {
   appName: 'Progrès',
   skipToContent: 'Aller au contenu',
-  nav: { features: 'Fonctionnalités', whatsNew: 'Nouveautés', support: 'Centre d’aide', press: 'Presse' },
+  nav: { features: 'Fonctionnalités', support: 'Centre d’aide', press: 'Presse' },
   download: 'Télécharger dans l’App Store',
   downloadShort: 'Télécharger',
   platforms: 'Pour iPhone, iPad et Mac',
@@ -89,7 +89,7 @@ const fr: UiStrings = {
 const ja: UiStrings = {
   appName: 'プログレス',
   skipToContent: 'コンテンツへスキップ',
-  nav: { features: '機能', whatsNew: '新機能', support: 'ヘルプセンター', press: 'プレス' },
+  nav: { features: '機能', support: 'ヘルプセンター', press: 'プレス' },
   download: 'App Storeからダウンロード',
   downloadShort: 'ダウンロード',
   platforms: 'iPhone・iPad・Mac対応',
@@ -103,7 +103,7 @@ const ja: UiStrings = {
 const ko: UiStrings = {
   appName: '프로그레스',
   skipToContent: '본문으로 건너뛰기',
-  nav: { features: '기능', whatsNew: '새로운 기능', support: '도움말 센터', press: '보도 자료' },
+  nav: { features: '기능', support: '도움말 센터', press: '보도 자료' },
   download: 'App Store에서 다운로드',
   downloadShort: '다운로드',
   platforms: 'iPhone, iPad, Mac용',
@@ -117,7 +117,7 @@ const ko: UiStrings = {
 const ptBR: UiStrings = {
   appName: 'Progresso',
   skipToContent: 'Pular para o conteúdo',
-  nav: { features: 'Recursos', whatsNew: 'Novidades', support: 'Central de ajuda', press: 'Imprensa' },
+  nav: { features: 'Recursos', support: 'Central de ajuda', press: 'Imprensa' },
   download: 'Baixar na App Store',
   downloadShort: 'Baixar',
   platforms: 'Para iPhone, iPad e Mac',
@@ -131,7 +131,7 @@ const ptBR: UiStrings = {
 const ru: UiStrings = {
   appName: 'Прогресс',
   skipToContent: 'Перейти к содержанию',
-  nav: { features: 'Возможности', whatsNew: 'Что нового', support: 'Справочный центр', press: 'Для прессы' },
+  nav: { features: 'Возможности', support: 'Справочный центр', press: 'Для прессы' },
   download: 'Загрузите в App Store',
   downloadShort: 'Загрузить',
   platforms: 'Для iPhone, iPad и Mac',
@@ -145,7 +145,7 @@ const ru: UiStrings = {
 const zhHans: UiStrings = {
   appName: '进度',
   skipToContent: '跳到正文',
-  nav: { features: '功能', whatsNew: '新功能', support: '帮助中心', press: '媒体资料' },
+  nav: { features: '功能', support: '帮助中心', press: '媒体资料' },
   download: '在 App Store 下载',
   downloadShort: '下载',
   platforms: '适用于 iPhone、iPad 和 Mac',
@@ -159,7 +159,7 @@ const zhHans: UiStrings = {
 const zhHant: UiStrings = {
   appName: '進度',
   skipToContent: '跳至主要內容',
-  nav: { features: '功能', whatsNew: '新功能', support: '說明中心', press: '媒體資料' },
+  nav: { features: '功能', support: '說明中心', press: '媒體資料' },
   download: '在 App Store 下載',
   downloadShort: '下載',
   platforms: '適用於 iPhone、iPad 和 Mac',

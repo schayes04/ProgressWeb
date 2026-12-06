@@ -5,3 +5,20 @@
 /assets/Progress_Press_Kit.zip  /press/Progress_Press_Kit.zip  301
 /assets/promo.png               /og/en-US.png                  301
 /assets/appicon.png             /icon-512.png                  301
+
+# The What's New page was folded into Features (Dec 2026).
+/whats-new/          /features/                301
+/en-gb/whats-new/    /en-gb/features/          301
+/en-au/whats-new/    /en-au/features/          301
+/en-ca/whats-new/    /en-ca/features/          301
+/de/neuigkeiten/     /de/funktionen/           301
+/es/novedades/       /es/funciones/            301
+/es-mx/novedades/    /es-mx/funciones/         301
+/fr/nouveautes/      /fr/fonctionnalites/      301
+/fr-ca/nouveautes/   /fr-ca/fonctionnalites/   301
+/pt-br/novidades/    /pt-br/recursos/          301
+/ja/whats-new/       /ja/features/             301
+/ko/whats-new/       /ko/features/             301
+/ru/whats-new/       /ru/features/             301
+/zh-hans/whats-new/  /zh-hans/features/        301
+/zh-hant/whats-new/  /zh-hant/features/        301

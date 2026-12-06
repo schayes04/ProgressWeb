@@ -22,6 +22,7 @@ const metric: Swap[] = [
   ['Miles Run', 'Kilometres Run'],
   ['Run 500 miles', 'Run 800 kilometres'],
   ['miles run', 'kilometres run'],
+  ['to miles and workouts', 'to kilometres and workouts'],
 ];
 
 const homeTitle = (subtitle: string) => (copy: SiteContent) => {

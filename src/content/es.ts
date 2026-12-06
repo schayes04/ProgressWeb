@@ -15,16 +15,14 @@ const content: SiteContent = {
     heroAccent: 'qué día los cumplirás',
     heroAfter: '',
     intro: 'Cumple este año los objetivos que te propongas. Progreso lleva la cuenta de todo lo que se pueda contar: ahorros, libros, kilómetros, entrenamientos, hábitos… y te enseña de un vistazo cuánto has avanzado.',
-    facts: ['Widgets en la pantalla de inicio y de bloqueo', 'Sincroniza con iCloud', 'En 10 idiomas'],
-    newKicker: 'Novedad en Progreso 9',
-    newTitle: 'Sabrás cada día si vas a tiempo',
-    newBody: 'Ponle fecha límite a un objetivo y Progreso calcula cuánto necesitas cada día. Ve añadiendo registros sobre la marcha y comprueba si vas adelantado o con retraso y cuándo terminarás.',
-    newPoints: [
-      { title: 'Previsiones de objetivos', body: 'Consulta tu ritmo, si vas adelantado o con retraso y qué día alcanzarás tu objetivo.' },
+    facts: ['Widgets en la pantalla de inicio y de bloqueo', 'Sincronización con iCloud', 'En 10 idiomas'],
+    forecastKicker: 'Previsiones y fechas límite',
+    forecastTitle: 'Sabrás cada día si vas a tiempo',
+    forecastBody: 'Ponle fecha límite a un objetivo y Progreso calcula cuánto necesitas cada día. Ve añadiendo registros sobre la marcha y comprueba si llevas adelanto o retraso y cuándo terminarás.',
+    forecastPoints: [
+      { title: 'Previsiones de objetivos', body: 'Consulta tu ritmo, si llevas adelanto o retraso y qué día alcanzarás tu objetivo.' },
       { title: 'Fechas límite y ritmo diario', body: 'Sabrás exactamente cuánto te toca hacer hoy para llegar a tiempo.' },
-      { title: 'Una nueva página de seguimiento', body: 'Tus tendencias y todo tu historial en un solo sitio, por día, semana, mes, año o desde el principio.' },
     ],
-    newLink: 'Todas las novedades de Progreso 9',
     trackTitle: 'Sigue todo lo que se pueda contar',
     trackIntro: 'Dinero, tiempo, distancia, peso, libros, páginas, vasos de agua, pasos o una unidad que inventes tú. Si se puede contar, Progreso lo puede seguir.',
     trackItems: [
@@ -35,11 +33,11 @@ const content: SiteContent = {
       { title: 'Agua', body: 'Beber 8 vasos al día, empezando de cero cada mañana' },
       { title: 'Peso', body: 'Perder 7 kilos a un ritmo constante' },
       { title: 'Hábitos y práctica', body: 'Practicar guitarra o un idioma unas horas a la semana' },
-      { title: 'Lo que quieras', body: 'Contar marcas, ventas, suscriptores u horas de estudio' },
+      { title: 'Lo que quieras', body: 'Llevar la cuenta de ventas, suscriptores u horas de estudio' },
     ],
     widgetsKicker: 'Widgets y acciones rápidas',
     widgetsTitle: 'Registra tu progreso con un toque',
-    widgetsBody: 'Pon tus seguimientos en la pantalla de inicio o en la de bloqueo y actualízalos desde el propio widget. En la app, las acciones rápidas suman, restan o completan con un solo toque.',
+    widgetsBody: 'Pon tus seguimientos en la pantalla de inicio o en la de bloqueo y actualízalos desde el propio widget. En la app, las acciones rápidas suman, restan o completan el objetivo con un solo toque.',
     widgetsPoints: [
       'Widgets para la pantalla de inicio, la de bloqueo y el escritorio del Mac',
       'Dos acciones rápidas en cada seguimiento, como +1 libro o +100 €',
@@ -47,7 +45,7 @@ const content: SiteContent = {
     ],
     moreTitle: 'Todo lo demás que necesitas',
     more: [
-      { title: 'Objetivos que se reinician', body: 'Diarios, semanales, mensuales, trimestrales o anuales, y vuelven a empezar de cero por sí solos.' },
+      { title: 'Objetivos que se reinician', body: 'Objetivos diarios, semanales, mensuales, trimestrales o anuales que vuelven a empezar de cero solos.' },
       { title: 'Tendencias e historial', body: 'Gráficos de todos tus registros por día, semana, mes, año o desde el principio.' },
       { title: 'Unidades a tu medida', body: 'Monedas, tiempo, peso, distancia, libros, páginas, vasos, pasos o las que tú quieras.' },
       { title: 'Recordatorios', body: 'Un aviso para registrar tu progreso los días que mejor te vengan.' },
@@ -57,7 +55,7 @@ const content: SiteContent = {
     faqTitle: 'Preguntas',
     faq: [
       { q: '¿Qué puedo seguir con Progreso?', a: 'Todo lo que se pueda contar: dinero ahorrado o deudas pagadas, libros o páginas leídas, kilómetros corridos, entrenamientos, vasos de agua, tu peso, horas de práctica o una unidad con el nombre que quieras. Cada seguimiento tiene un valor actual y un valor objetivo, y puede tener fecha límite o reiniciarse cada día, semana, mes, trimestre o año.' },
-      { q: '¿Cómo funcionan las previsiones de objetivos?', a: 'Progreso calcula tu ritmo reciente a partir de tus registros. Con él te muestra si vas adelantado o con retraso y qué día alcanzarás tu objetivo si sigues así. Si el objetivo tiene fecha límite, también te dice cuánto necesitas cada día para terminar a tiempo.' },
+      { q: '¿Cómo funcionan las previsiones de objetivos?', a: 'Progreso calcula tu ritmo reciente a partir de tus registros. Con él te muestra si llevas adelanto o retraso y qué día alcanzarás tu objetivo si sigues así. Si el objetivo tiene fecha límite, también te dice cuánto necesitas cada día para terminar a tiempo.' },
       { q: '¿Funciona Progreso en iPad y Mac?', a: 'Sí. Progreso funciona en iPhone y iPad con iOS 17 o posterior y en Mac con macOS 14 Sonoma o posterior, y tus seguimientos se sincronizan entre ellos con iCloud.' },
       { q: '¿En qué idiomas está Progreso?', a: 'En español, inglés, alemán, francés, portugués, ruso, japonés, coreano y chino simplificado y tradicional.' },
     ],
@@ -71,39 +69,36 @@ const content: SiteContent = {
       description: 'Previsiones de objetivos, fechas límite con ritmo diario, gráficos de tendencias, widgets, acciones rápidas, recordatorios y sincronización con iCloud.',
     },
     h1: 'Todo lo que puede hacer Progreso',
-    intro: 'Progreso sigue todo lo que se pueda contar y te muestra cuánto has avanzado. Aquí tienes todas sus funciones, empezando por las novedades de Progreso 9.',
+    intro: 'Progreso sigue todo lo que se pueda contar y te muestra cuánto has avanzado. Aquí tienes todas sus funciones, de las previsiones de objetivos a los widgets.',
     sections: [
       {
         title: 'Previsiones de objetivos',
-        body: 'Progreso calcula tu ritmo a partir de tus registros y te muestra si vas adelantado o con retraso y qué día alcanzarás tu objetivo.',
-        points: ['Tu ritmo reciente, por día o por semana', 'Cuántos días de adelanto o de retraso llevas', 'Una fecha de llegada que se actualiza con cada registro'],
+        body: 'Progreso calcula tu ritmo a partir de tus registros y te muestra si llevas adelanto o retraso y qué día alcanzarás tu objetivo.',
+        points: ['Tu ritmo reciente, por día o por semana', 'Cuántos días de adelanto o de retraso llevas', 'Una fecha de finalización prevista que se actualiza con cada registro'],
         screen: 'forecast',
-        isNew: true,
       },
       {
         title: 'Fechas límite y ritmo diario',
         body: 'Ponle fecha límite a un objetivo y Progreso te muestra exactamente cuánto necesitas cada día para terminar a tiempo.',
         points: ['Fecha de inicio y fecha límite para cualquier objetivo', 'El ritmo diario en tu lista de seguimientos', 'Cambia la fecha y el ritmo se actualiza'],
         screen: 'due-date',
-        isNew: true,
       },
       {
         title: 'Tendencias e historial',
-        body: 'La página de seguimiento rediseñada reúne tu progreso, tus tendencias y todos tus registros en un solo sitio.',
+        body: 'La página de cada seguimiento reúne tu progreso, tus tendencias y todos tus registros en un solo sitio.',
         points: ['Gráficos por día, semana, mes, año o desde el principio', 'Todos los registros, con su nota, listos para editar', 'Los reinicios, marcados en el gráfico'],
         screen: 'debt',
-        isNew: true,
       },
       {
         title: 'Acciones rápidas',
-        body: 'Cada seguimiento tiene dos acciones rápidas que suman, restan o completan con un toque, así que registrar lleva segundos.',
+        body: 'Cada seguimiento tiene dos acciones rápidas que suman, restan o completan el objetivo con un toque, así que registrar solo lleva unos segundos.',
         points: ['Suma o resta una cantidad fija, o escribe la que quieras', 'Completa un objetivo con un toque', 'Mantén pulsado un seguimiento en iPhone y iPad, o haz clic con el botón derecho en el Mac'],
         screen: 'quick-actions',
       },
       {
         title: 'Widgets',
         body: 'Ve tus seguimientos en la pantalla de inicio, la de bloqueo y el escritorio del Mac, y registra tu progreso desde el propio widget.',
-        points: ['Barras o gráficos, de uno o varios seguimientos', 'Acciones rápidas en el propio widget', 'Widgets de la pantalla de bloqueo que muestran tu progreso de un vistazo'],
+        points: ['Barras de progreso o gráficos, de uno o varios seguimientos', 'Acciones rápidas en el propio widget', 'Widgets de la pantalla de bloqueo que muestran tu progreso de un vistazo'],
         screen: 'widgets',
       },
       {
@@ -117,47 +112,13 @@ const content: SiteContent = {
     more: [
       { title: 'Unidades a tu medida', body: 'Monedas, tiempo, peso, distancia, libros, páginas, vasos, pasos o una unidad con el nombre que quieras.' },
       { title: 'Recordatorios', body: 'Un aviso para registrar tu progreso cada día, cada semana o los días que mejor te vengan.' },
-      { title: 'Siri y Atajos', body: 'Aumenta, reduce o establece un seguimiento, o consulta cómo va, sin abrir la app.' },
+      { title: 'Siri y Atajos', body: 'Aumenta, reduce o establece el valor de un seguimiento, o consulta cómo va, sin abrir la app.' },
       { title: 'Categorías y archivo', body: 'Agrupa tus seguimientos en categorías y archiva los que ya hayas terminado.' },
       { title: 'A tu manera', body: 'Colores para cada seguimiento, tema claro u oscuro y el icono de la app que prefieras.' },
       { title: 'iPhone, iPad y Mac', body: 'Tus seguimientos, sincronizados en todos tus dispositivos con iCloud.' },
       { title: 'Comparte tu progreso', body: 'Comparte una tarjeta con el progreso de cualquier seguimiento, con gráfico si quieres.' },
       { title: 'Importar y exportar', body: 'Guarda tus seguimientos en un archivo y recupéralos en cualquier dispositivo.' },
     ],
-  },
-
-  whatsNew: {
-    meta: {
-      title: 'Novedades de Progreso 9: previsiones y fechas límite',
-      description: 'Progreso 9 es nuestra mayor actualización: previsiones de objetivos, fechas límite con ritmo diario, nueva página de seguimiento y ahora en español.',
-    },
-    h1: 'Novedades de Progreso 9',
-    intro: 'Progreso 9 es nuestra mayor actualización hasta la fecha. Responde a la pregunta que trae todo objetivo: ¿lo voy a conseguir?',
-    versionLine: 'Versión 9.0 para iPhone, iPad y Mac',
-    items: [
-      {
-        title: 'Previsiones de objetivos',
-        body: 'Consulta tu ritmo, si vas a tiempo y qué día terminarás. La previsión se actualiza con cada registro, así que siempre sabes cómo vas.',
-        points: ['Tu ritmo reciente, por día o por semana', 'Días de adelanto o de retraso', 'El día en que alcanzarás tu objetivo'],
-        screen: 'forecast',
-      },
-      {
-        title: 'Fechas límite',
-        body: 'Ponle fecha límite a cualquier objetivo y Progreso calcula cuánto necesitas cada día para terminar a tiempo.',
-        points: ['Elige una fecha de inicio y una fecha límite', 'El ritmo de hoy en tu lista de seguimientos', 'Para objetivos que suben o que bajan'],
-        screen: 'due-date',
-      },
-      {
-        title: 'Página de seguimiento rediseñada',
-        body: 'Tu progreso, tus tendencias y todo tu historial ahora están en una sola página, con gráficos por día, semana, mes, año o desde el principio.',
-        points: ['Las tendencias arriba y el historial debajo', 'Edita cualquier registro y su nota', 'Los reinicios, marcados en el gráfico'],
-        screen: 'debt',
-      },
-    ],
-    languagesTitle: 'Progreso ya habla español',
-    languagesBody: 'Progreso ya está en español, y también en alemán, francés, portugués, ruso, japonés, coreano y chino. Esta web, también.',
-    alsoTitle: 'También en esta versión',
-    also: ['Corrección de errores y mejoras de rendimiento'],
   },
 
   support: {
@@ -173,10 +134,10 @@ const content: SiteContent = {
         id: 'primeros-pasos',
         title: 'Primeros pasos',
         faq: [
-          { q: '¿Cómo añado un seguimiento?', a: 'Toca + en la pestaña Progreso. Ponle nombre, una unidad, un valor actual y un valor objetivo. Si quieres, añade una fecha límite, un reinicio, acciones rápidas, una categoría y colores.' },
+          { q: '¿Cómo añado un seguimiento?', a: 'Toca + en la pestaña Progreso. Ponle nombre, una unidad, un valor actual y un valor objetivo. Si quieres, añade una fecha límite, un reinicio periódico, acciones rápidas, una categoría y colores.' },
           { q: '¿Cómo registro mi progreso?', a: 'Toca un seguimiento y añade un registro que aumente, reduzca o establezca su valor. Para ir más rápido, mantén pulsado un seguimiento (o haz clic con el botón derecho en el Mac) y usa sus acciones rápidas, o usa un widget.' },
-          { q: '¿Un objetivo puede ir hacia abajo?', a: 'Sí. Pon un valor objetivo menor que el valor inicial, como harías con el peso que quieres perder o la deuda que te queda por pagar, y Progreso sigue cómo baja.' },
-          { q: '¿Cómo ordeno los seguimientos en categorías?', a: 'Edita un seguimiento y elige una categoría, o crea categorías en Ajustes. Para tener la lista ordenada, archiva los seguimientos que hayas terminado; se quedan en el archivo con su historial.' },
+          { q: '¿Puede un objetivo bajar en lugar de subir?', a: 'Sí. Pon un valor objetivo menor que el valor inicial, como harías con el peso que quieres perder o la deuda que te queda por pagar, y Progreso sigue cómo baja.' },
+          { q: '¿Cómo ordeno los seguimientos en categorías?', a: 'Edita un seguimiento y elige una categoría, o crea categorías en Ajustes. Para tener la lista ordenada, archiva los seguimientos que hayas terminado; se quedan en Archivados con su historial.' },
           { q: '¿En qué dispositivos funciona Progreso?', a: 'En iPhone y iPad con iOS 17 o posterior, y en Mac con macOS 14 Sonoma o posterior.' },
         ],
       },
@@ -186,7 +147,7 @@ const content: SiteContent = {
         faq: [
           { q: '¿Cómo pongo una fecha límite?', a: 'Edita el seguimiento y, en Plazo, elige una fecha de inicio y una fecha límite. Progreso te mostrará cuánto necesitas cada día para terminar a tiempo.' },
           { q: '¿Cómo se calcula el ritmo diario?', a: 'Progreso divide lo que te falta para llegar al valor objetivo entre los días que quedan hasta la fecha límite. En un objetivo que se reinicia, cuenta los días que quedan hasta el próximo reinicio.' },
-          { q: '¿Por qué todavía no veo una previsión?', a: 'Para hacer una previsión, el seguimiento necesita un valor objetivo y registros en al menos tres días distintos, así puede calcular tu ritmo. Sigue registrando y aparecerá en la página del seguimiento.' },
+          { q: '¿Por qué todavía no veo una previsión?', a: 'Para calcular tu ritmo, la previsión necesita un valor objetivo y registros en al menos tres días distintos. Sigue registrando y aparecerá en la página del seguimiento.' },
           { q: '¿Qué pasa cuando un seguimiento se reinicia?', a: 'El día del reinicio, el seguimiento vuelve a su valor inicial y empieza un periodo nuevo. Los periodos anteriores se quedan en el historial, para que veas cómo te fue en cada uno.' },
         ],
       },
@@ -276,8 +237,8 @@ const content: SiteContent = {
 
   screenAlt: {
     list: 'La lista de seguimientos de Progreso con objetivos de ahorro, lectura, carrera y peso',
-    forecast: 'Un objetivo de ahorro en Progreso con su previsión y fecha de llegada',
-    'due-date': 'Un objetivo con fecha límite y el ritmo que necesita cada día',
+    forecast: 'Un objetivo de ahorro en Progreso con su previsión y la fecha en que lo alcanzarás',
+    'due-date': 'Un objetivo de lectura con su fecha límite y el ritmo necesario para terminar a tiempo',
     debt: 'Un seguimiento para pagar una deuda con su gráfico de tendencia e historial',
     'quick-actions': 'Acciones rápidas de un seguimiento en Progreso',
     widgets: 'Widgets de Progreso en la pantalla de inicio del iPhone',
@@ -285,7 +246,6 @@ const content: SiteContent = {
   },
 
   labels: {
-    newInVersion: 'Novedad en 9',
     readMore: 'Todas las funciones',
     lastUpdated: 'Última actualización',
     version: 'Versión',

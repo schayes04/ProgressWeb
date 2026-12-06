@@ -2,7 +2,6 @@
 import Base from '../layouts/Base.astro';
 import Home from '../views/Home.astro';
 import Features from '../views/Features.astro';
-import WhatsNew from '../views/WhatsNew.astro';
 import Support from '../views/Support.astro';
 import Press from '../views/Press.astro';
 import Policies from '../views/Policies.astro';
@@ -26,7 +25,7 @@ const meta = metaFor(c, pageKey);
 const ui = UI[locale];
 
 const SECTION_NAMES: Record<Exclude<PageKey, 'home'>, string> = {
-  features: ui.nav.features, 'whats-new': ui.nav.whatsNew, support: ui.nav.support,
+  features: ui.nav.features, support: ui.nav.support,
   press: ui.nav.press, policies: ui.footer.policies,
 };
 const jsonLd: object[] = [organizationJsonLd()];
@@ -41,7 +40,6 @@ if (pageKey !== 'home') {
 <Base locale={locale} pageKey={pageKey} title={meta.title} description={meta.description} jsonLd={jsonLd}>
   {pageKey === 'home' && <Home locale={locale} c={c} />}
   {pageKey === 'features' && <Features locale={locale} c={c} />}
-  {pageKey === 'whats-new' && <WhatsNew locale={locale} c={c} />}
   {pageKey === 'support' && <Support locale={locale} c={c} />}
   {pageKey === 'press' && <Press locale={locale} c={c} />}
   {pageKey === 'policies' && <Policies locale={locale} />}

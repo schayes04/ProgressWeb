@@ -64,11 +64,11 @@ export interface HomeContent {
   intro: string;
   /** Short facts under the hero buttons. */
   facts: string[];
-  newKicker: string;
-  newTitle: string;
-  newBody: string;
-  newPoints: Point[];
-  newLink: string;
+  /** The goal forecasts and due dates section. */
+  forecastKicker: string;
+  forecastTitle: string;
+  forecastBody: string;
+  forecastPoints: Point[];
   trackTitle: string;
   trackIntro: string;
   /** Things people track, each with an example goal. */
@@ -89,22 +89,9 @@ export interface FeaturesContent {
   meta: Meta;
   h1: string;
   intro: string;
-  sections: { title: string; body: string; points: string[]; screen: ScreenKey; isNew?: boolean }[];
+  sections: { title: string; body: string; points: string[]; screen: ScreenKey }[];
   moreTitle: string;
   more: Point[];
-}
-
-export interface WhatsNewContent {
-  meta: Meta;
-  h1: string;
-  intro: string;
-  /** Line under the heading, e.g. "Version 9.0 for iPhone, iPad and Mac". */
-  versionLine: string;
-  items: { title: string; body: string; points: string[]; screen: ScreenKey }[];
-  languagesTitle: string;
-  languagesBody: string;
-  alsoTitle: string;
-  also: string[];
 }
 
 export interface HelpSection { id: string; title: string; faq: Faq[] }
@@ -142,7 +129,6 @@ export interface PoliciesContent { meta: Meta; h1: string; docs: LegalDoc[] }
 export interface SiteContent {
   home: HomeContent;
   features: FeaturesContent;
-  whatsNew: WhatsNewContent;
   support: SupportContent;
   press: PressContent;
   demo: DemoContent;
@@ -150,7 +136,6 @@ export interface SiteContent {
   screenAlt: Record<ScreenKey, string>;
   /** Labels used on templates. */
   labels: {
-    newInVersion: string;
     readMore: string;
     lastUpdated: string;
     version: string;

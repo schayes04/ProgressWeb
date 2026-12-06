@@ -31,11 +31,10 @@ const ui = UI[locale];
 <section class="section soft after-hero">
   <div class="container split">
     <div>
-      <p class="kicker">{h.newKicker}</p>
-      <h2>{h.newTitle}</h2>
-      <p class="prose">{h.newBody}</p>
-      <div class="points two">{h.newPoints.map((p) => <div><h3>{p.title}</h3><p>{p.body}</p></div>)}</div>
-      <p class="more-link"><a href={pathFor('whats-new', locale)}>{h.newLink} →</a></p>
+      <p class="kicker">{h.forecastKicker}</p>
+      <h2>{h.forecastTitle}</h2>
+      <p class="prose">{h.forecastBody}</p>
+      <div class="points two">{h.forecastPoints.map((p) => <div><h3>{p.title}</h3><p>{p.body}</p></div>)}</div>
     </div>
     <div class="shot"><Screen screen="forecast" locale={locale} width={320} /></div>
   </div>

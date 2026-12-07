@@ -1,41 +1,27 @@
 ---
-// The App Store rating beside the download badge: five stars filled to the
-// rating, then the rating itself. Renders nothing where the storefront's rating
-// isn't shown (see src/lib/ratings.ts).
+// The App Store rating beside the download badge: five full stars, then the
+// rating. By decision it's the app's worldwide average, the same in every
+// language, and never shows the number of ratings.
 import { localeInfo, type Locale } from '../i18n/locales';
 import { UI } from '../i18n/ui';
-import { storeRating } from '../lib/ratings';
+
+/** The worldwide App Store average. Update by hand when it changes. */
+const RATING = 4.8;
 
 interface Props { locale: Locale }
 const { locale } = Astro.props;
-const info = localeInfo(locale);
-const rating = await storeRating(info.storefront);
-// Rounded to one decimal, as the App Store shows it.
-const shown = rating && Math.round(rating.average * 10) / 10;
-const text = shown && new Intl.NumberFormat(info.htmlLang, { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(shown);
+const text = new Intl.NumberFormat(localeInfo(locale).htmlLang, { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(RATING);
 const strings = UI[locale].rating;
 const [before, after] = strings.label.split('{rating}');
 
-// Five 18px stars, 2px apart. A star's points span 2.2px to 15.8px of its 18px box,
-// so a partly filled star is clipped within that span.
 const STAR = 'M12 2.8l2.8 5.7 6.3.9-4.6 4.4 1.1 6.2L12 17l-5.6 3 1.1-6.2L2.9 9.4l6.3-.9z';
-const stars = [0, 1, 2, 3, 4];
-const whole = shown ? Math.floor(shown) : 0;
-const part = shown ? shown - whole : 0;
-const fill = whole * 20 + (part > 0 ? 2.2 + part * 13.6 : 0);
 ---
-{text && (
-  <div class="store-rating">
-    <svg class="stars" viewBox="0 0 98 18" width="98" height="18" aria-hidden="true">
-      <defs><clipPath id="store-rating-fill"><rect width={fill.toFixed(1)} height="18" /></clipPath></defs>
-      {stars.map((i) => <path class="star-empty" d={STAR} transform={`translate(${i * 20} 0) scale(.75)`} />)}
-      <g clip-path="url(#store-rating-fill)">
-        {stars.map((i) => <path class="star-full" d={STAR} transform={`translate(${i * 20} 0) scale(.75)`} />)}
-      </g>
-    </svg>
-    <p>
-      <span class="visually-hidden">{strings.spoken.replace('{rating}', text)}</span>
-      <span aria-hidden="true">{before}<strong>{text}</strong>{after}</span>
-    </p>
-  </div>
-)}
+<div class="store-rating">
+  <svg class="stars" viewBox="0 0 98 18" width="98" height="18" aria-hidden="true">
+    {[0, 1, 2, 3, 4].map((i) => <path d={STAR} transform={`translate(${i * 20} 0) scale(.75)`} />)}
+  </svg>
+  <p>
+    <span class="visually-hidden">{strings.spoken.replace('{rating}', text)}</span>
+    <span aria-hidden="true">{before}<strong>{text}</strong>{after}</span>
+  </p>
+</div>

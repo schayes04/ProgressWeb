@@ -10,11 +10,10 @@ const { locale } = Astro.props;
 const ui = UI[locale];
 const [madeByBefore, madeByAfter] = ui.footer.madeBy.split('Shayes Apps');
 // Laid out like the Countdowns site's footer: the brand, then one "Help & social"
-// group (Countdowns adds a "Free tools" group before it). Privacy & terms stays
-// here because the site hosts the app's policies.
+// group (Countdowns adds a "Free tools" group before it). No policies link, by
+// decision; /policies/ is linked from the app.
 const links = [
   { name: ui.nav.support, href: pathFor('support', locale) },
-  { name: ui.footer.policies, href: pathFor('policies', locale) },
 ];
 const social = [
   { name: 'Facebook', href: 'https://www.facebook.com/shayesapps' },

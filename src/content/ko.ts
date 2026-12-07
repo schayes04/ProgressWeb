@@ -5,6 +5,7 @@
 
 import type { SiteContent } from './types';
 import resolutions from './resolutions/ko';
+import calculators from './calculators/ko';
 
 const content: SiteContent = {
   home: {
@@ -189,6 +190,7 @@ const content: SiteContent = {
 
 
   resolutions,
+  calculators,
 
   demo: {
     savings: '비상금',

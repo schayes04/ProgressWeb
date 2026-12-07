@@ -2,16 +2,19 @@
 import { Image } from 'astro:assets';
 import icon from '../assets/brand/icon.png';
 import type { Locale } from '../i18n/locales';
-import { pathFor } from '../i18n/routes';
+import { CALCULATOR_KEYS, calculatorPage, pathFor } from '../i18n/routes';
 import { UI } from '../i18n/ui';
+import { contentFor } from '../content';
 
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const ui = UI[locale];
 const [madeByBefore, madeByAfter] = ui.footer.madeBy.split('Shayes Apps');
-// Laid out like the Countdowns site's footer: the brand, then one "Help & social"
-// group (Countdowns adds a "Free tools" group before it). No policies link, by
-// decision; /policies/ is linked from the app.
+// Laid out like the Countdowns site's footer: the brand, a "Free tools" group
+// (here the calculators, with the heading linking to their list), then "Help &
+// social". No policies link, by decision; /policies/ is linked from the app.
+const calculators = contentFor(locale).calculators;
+const tools = CALCULATOR_KEYS.map((k) => ({ name: calculators[k].name, href: pathFor(calculatorPage(k), locale) }));
 const links = [
   { name: ui.nav.support, href: pathFor('support', locale) },
 ];
@@ -28,6 +31,12 @@ const social = [
         <a class="brand" href={pathFor('home', locale)}><Image src={icon} alt="" width={40} height={40} />{ui.appName}</a>
         <p class="made-by">{madeByBefore}<a href="https://shayesapps.com/" rel="noopener">Shayes Apps</a>{madeByAfter}</p>
       </div>
+      <nav class="col" aria-labelledby="f-tools">
+        <h2 id="f-tools"><a href={pathFor('calculators', locale)}>{ui.footer.freeTools}</a></h2>
+        <ul>
+          {tools.map((x) => <li><a href={x.href}>{x.name}</a></li>)}
+        </ul>
+      </nav>
       <nav class="col" aria-labelledby="f-help">
         <h2 id="f-help">{ui.footer.helpSocial}</h2>
         <ul>

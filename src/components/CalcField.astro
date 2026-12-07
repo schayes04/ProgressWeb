@@ -1,0 +1,36 @@
+---
+// One number field on a calculator form, with an optional currency or unit
+// shown inside the box and a hint under the label.
+interface Props {
+  name: string;
+  label: string;
+  value?: number | string;
+  hint?: string;
+  /** "(optional)" after the label. */
+  optional?: string;
+  /** Text shown inside the field: a currency symbol, a unit or "%". */
+  affix?: string;
+  affixAt?: 'start' | 'end';
+  /** The affix is the chosen unit, updated when the unit changes. */
+  unitAffix?: boolean;
+  /** The value is converted when the unit changes. */
+  convert?: boolean;
+  min?: number;
+  max?: number;
+  step?: number | 'any';
+  /** Whole numbers only. */
+  integer?: boolean;
+}
+const { name, label, value, hint, optional, affix, affixAt = 'end', unitAffix, convert, min = 0, max, step = 'any', integer } = Astro.props;
+const id = `f-${name}`;
+const hintId = hint ? `${id}-hint` : undefined;
+---
+<div class="calc-field">
+  <label for={id}>{label}{optional && <span class="optional"> {optional}</span>}</label>
+  <div class:list={['calc-input', affix && `affix-${affixAt}`]}>
+    {affix && affixAt === 'start' && <span class="affix" aria-hidden="true" data-unit-affix={unitAffix ? '' : undefined}>{affix}</span>}
+    <input id={id} name={name} type="number" inputmode={integer ? 'numeric' : 'decimal'} min={min} max={max} step={step} value={value} aria-describedby={hintId} data-convert={convert ? '' : undefined} />
+    {affix && affixAt === 'end' && <span class="affix" aria-hidden="true" data-unit-affix={unitAffix ? '' : undefined}>{affix}</span>}
+  </div>
+  {hint && <p class="calc-hint" id={hintId}>{hint}</p>}
+</div>

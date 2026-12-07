@@ -1,0 +1,19 @@
+---
+// Links to the free calculators, each with its goal's icon.
+import GoalIcon from './GoalIcon.astro';
+import { CALCULATOR_KEYS, calculatorPage, pathFor } from '../i18n/routes';
+import { formatterFor } from '../lib/resolutions';
+import { contentFor } from '../content';
+import type { Locale } from '../i18n/locales';
+import type { CalculatorKey } from '../content/types';
+
+interface Props { locale: Locale; except?: CalculatorKey }
+const { locale, except } = Astro.props;
+const c = contentFor(locale).calculators;
+const { fill } = formatterFor(locale);
+---
+<ul class:list={['cards', 'template-cards', 'calc-cards', except ? 'others' : 'all']}>
+  {CALCULATOR_KEYS.filter((k) => k !== except).map((k) => (
+    <li><a class="card" href={pathFor(calculatorPage(k), locale)}><GoalIcon goal={k} size={22} /><strong>{c[k].name}</strong><span>{fill(c[k].card)}</span></a></li>
+  ))}
+</ul>

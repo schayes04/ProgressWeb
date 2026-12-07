@@ -19,6 +19,11 @@ const commonwealth: Swap[] = [
   ['Practice an instrument', 'Practise an instrument'],
   ['Progress does this math for you', 'Progress does the maths for you'],
   ['count toward a', 'count towards a'],
+  // Free calculators
+  [/\btoward\b/g, 'towards'],
+  ['Kilometers Run', 'Kilometres Run'],
+  ['half an ounce of water for every pound you weigh, which is about 33 ml per kilogram', 'about 33 ml of water for every kilogram you weigh, or half an ounce per pound'],
+  ['A common estimate is half an ounce per pound of body weight', 'A common estimate is 33 ml per kilogram of body weight'],
 ];
 
 /** Kilometres instead of miles, as the app shows them in Australia and Canada. */
@@ -29,21 +34,26 @@ const metric: Swap[] = [
   ['to miles and workouts', 'to kilometres and workouts'],
 ];
 
-const homeTitle = (subtitle: string) => (copy: SiteContent) => {
+/** The home page title uses each store's subtitle. The running calculator keeps both tracker names, whatever the default unit. */
+const patch = (subtitle: string) => (copy: SiteContent) => {
   copy.home.meta.title = `Progress: Goal Tracker – ${subtitle}`;
+  copy.calculators.running.tracker = { mile: 'Miles Run', kilometer: 'Kilometres Run' };
 };
 
 export const enGB: SiteContent = derive(enUS, [
   ...commonwealth,
   ['+$100', '+£100'],
-], homeTitle('Savings, Debt & Tally Counter'));
+  ['The yearly rate (APY) on your savings account.', 'The yearly rate (AER) on your savings account.'],
+], patch('Savings, Debt & Tally Counter'));
 
 export const enAU: SiteContent = derive(enUS, [
   ...commonwealth,
   ...metric,
-], homeTitle('Savings, Books & Tally Counter'));
+  ['The yearly rate (APY) on your savings account.', 'The yearly rate (p.a.) on your savings account.'],
+], patch('Savings, Books & Tally Counter'));
 
 export const enCA: SiteContent = derive(enUS, [
   ...commonwealth,
   ...metric,
-], homeTitle('Savings, Debt & Tally Counter'));
+  ['The yearly rate (APY) on your savings account.', 'The yearly interest rate on your savings account.'],
+], patch('Savings, Debt & Tally Counter'));

@@ -41,10 +41,24 @@ The hub (`/new-years-resolutions/`), the guide and one page per goal template li
 | `{money:N}` | N times the locale’s currency scale, in its currency |
 | `{distance:N}` | N miles or kilometres, by locale |
 | `{weight:lb\|kg}` | The pound or kilogram figure, by locale |
+| `{volume:oz\|ml}` | The fluid-ounce figure where weight is in pounds, otherwise millilitres (litres from 1,000 ml) |
 | `{n:N}` | A plain number in the locale’s format |
 | `{date:MM-DD}` | Month and day in the resolution year |
 
 The setup card on each template uses the app’s own Add Tracker wording (`app` in each resolutions file, from the app’s string catalog). The pages join the sitemap like any other route. The article date for the guide is set in `src/lib/seo.ts`.
+
+## Free calculators
+
+Six calculators (savings goal, debt payoff, reading goal, running goal, water intake, weight goal) and a hub at `/calculators/` (translated slugs in `src/i18n/routes.ts`), listed under “Free tools” in the footer. Each one links to its resolution template and back.
+
+| Path | What it holds |
+|---|---|
+| `src/content/calculators/<locale>.ts` | Page copy, FAQs and result sentences. Page copy can use the resolution tokens above; result sentences keep `{placeholders}` that the page script fills in |
+| `src/lib/calculators.ts` | The math: dates, the savings plan (monthly interest), snowball and avalanche payoff, reading, running (10% a week build-up), water (33 ml/kg, +350 ml per 30 minutes of exercise, +500 ml for heat) and weight |
+| `src/scripts/calculator.ts` | The page script: reads the form, formats results with `Intl` in the page’s language, and fills the Add Tracker card |
+| `src/views/Calculator.astro`, `Calculators.astro` | The calculator page and the hub |
+
+Results are computed in the browser and never leave it. Plurals follow `Intl.PluralRules`, so a language with more forms (Russian) lists `one`, `few`, `many` and `other`.
 
 ## Screenshots
 

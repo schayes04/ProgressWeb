@@ -5,6 +5,7 @@
 
 import type { SiteContent } from './types';
 import resolutions from './resolutions/es';
+import calculators from './calculators/es';
 
 const content: SiteContent = {
   home: {
@@ -189,6 +190,7 @@ const content: SiteContent = {
 
 
   resolutions,
+  calculators,
 
   demo: {
     savings: 'Fondo de emergencia',

@@ -217,11 +217,200 @@ export interface ResolutionsContent {
   app: AppTerms;
 }
 
+/** The free calculators, one for each resolution template except habits. */
+export type CalculatorKey = Exclude<TemplateKey, 'habits'>;
+
+/** A count with its word, by Intl.PluralRules category ({n} is the number). `other` is required; add the categories the language uses. */
+export interface Plural { other: string; zero?: string; one?: string; two?: string; few?: string; many?: string }
+
+/** What every calculator page has. Copy can carry the resolution tokens ({money:5000}, {distance:1000}, …). */
+interface CalculatorBase {
+  meta: Meta;
+  /** "Savings goal calculator": breadcrumbs, cards and the footer. */
+  name: string;
+  /** One line under the name on the calculator cards. */
+  card: string;
+  h1: string;
+  intro: string;
+  /** Link text on the matching resolution template page. */
+  templateCta: string;
+  /** Beside the Add Tracker card filled in with the results. */
+  trackBody: string;
+  howTitle: string;
+  /** Paragraphs; may hold [text](url) links. */
+  how: string[];
+  faq: Faq[];
+}
+
+/**
+ * Result strings take {placeholders} that the page script fills in with
+ * formatted numbers, amounts and dates.
+ */
+export interface SavingsCalculator extends CalculatorBase {
+  fields: { goal: string; saved: string; rate: string; rateHint: string };
+  out: {
+    /** Over the big number: the monthly amount. */
+    label: string;
+    /** {month}, {start}, {goal}, {due} */
+    sentence: string;
+    interest: string;
+    /** {goal} */
+    done: string;
+  };
+}
+
+export interface DebtCalculator extends CalculatorBase {
+  fields: {
+    debts: string; name: string; balance: string; rate: string; minimum: string;
+    /** Names for the three sample debts. */
+    samples: [string, string, string];
+    /** Name for a debt added with the button: {n} */
+    newName: string;
+    add: string;
+    /** Accessible label for a row's remove button: {name} */
+    remove: string;
+    extra: string;
+    extraHint: string;
+  };
+  out: {
+    /** {amount}: everything paid each month */
+    budget: string;
+    snowball: string;
+    snowballHint: string;
+    avalanche: string;
+    avalancheHint: string;
+    debtFree: string;
+    time: string;
+    interest: string;
+    first: string;
+    order: string;
+    /** {amount} */
+    saves: string;
+    /** {time} */
+    sooner: string;
+    same: string;
+    /** The payments don't cover the interest. */
+    never: string;
+    /** More than 50 years. */
+    tooLong: string;
+    /** A debt row is incomplete. */
+    incomplete: string;
+  };
+}
+
+export interface ReadingCalculator extends CalculatorBase {
+  fields: { books: string; pages: string; read: string; speed: string; speedHint: string };
+  out: {
+    label: string;
+    /** {pages}, {books}, {due} */
+    sentence: string;
+    minutes: string;
+    month: string;
+    everyBook: string;
+    /** {books} */
+    done: string;
+  };
+}
+
+export interface RunningCalculator extends CalculatorBase {
+  fields: { goal: string; done: string; runs: string; now: string; nowHint: string };
+  out: {
+    label: string;
+    /** {week}, {goal}, {due} */
+    sentence: string;
+    perRun: string;
+    /** {now}, {target}, {date} */
+    ramp: string;
+    /** {now}, {due} */
+    rampTooShort: string;
+    /** {now} */
+    already: string;
+    /** {goal} */
+    done: string;
+  };
+  /** Tracker names by unit, as in the app's screenshot demo. */
+  tracker: { mile: string; kilometer: string };
+}
+
+export interface WaterCalculator extends CalculatorBase {
+  fields: { weight: string; exercise: string; exerciseHint: string; hot: string; glass: string };
+  out: {
+    label: string;
+    /** {total}, {glasses}, {size} */
+    sentence: string;
+    base: string;
+    exercise: string;
+    hot: string;
+    glasses: string;
+    note: string;
+  };
+}
+
+export interface WeightCalculator extends CalculatorBase {
+  fields: { current: string; goal: string; pace: string; perWeek: string };
+  out: {
+    label: string;
+    /** {pace}, {goal}, {date} */
+    sentence: string;
+    lose: string;
+    gain: string;
+    note: string;
+    same: string;
+  };
+}
+
+export interface CalculatorsContent {
+  /** The landing page listing every calculator. */
+  hub: {
+    meta: Meta;
+    /** Breadcrumb name: "Calculators". */
+    name: string;
+    h1: string;
+    intro: string;
+    resolutionsTitle: string;
+    resolutionsBody: string;
+    resolutionsLink: string;
+    ctaTitle: string;
+    ctaBody: string;
+  };
+  /** The calculators section on the New Year's resolution hub. */
+  fromResolutions: { title: string; body: string };
+  savings: SavingsCalculator;
+  debt: DebtCalculator;
+  reading: ReadingCalculator;
+  running: RunningCalculator;
+  water: WaterCalculator;
+  weight: WeightCalculator;
+  /** Shared by every calculator page. */
+  labels: {
+    kicker: string;
+    start: string;
+    due: string;
+    unit: string;
+    optional: string;
+    resultTitle: string;
+    trackTitle: string;
+    /** {name}: the template's name */
+    templateLink: string;
+    moreTitle: string;
+    faqTitle: string;
+    noscript: string;
+    per: { month: string; week: string; day: string };
+    timeLeft: string;
+    /** Shown when a goal date is on or before the start date. */
+    dateOrder: string;
+    /** Shown when a required number is missing or zero. */
+    number: string;
+    counts: { pages: Plural; books: Plural; glasses: Plural };
+  };
+}
+
 export interface SiteContent {
   home: HomeContent;
   features: FeaturesContent;
   support: SupportContent;
   resolutions: ResolutionsContent;
+  calculators: CalculatorsContent;
   demo: DemoContent;
   /** Alt text for each screenshot. */
   screenAlt: Record<ScreenKey, string>;

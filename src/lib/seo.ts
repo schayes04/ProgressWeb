@@ -1,5 +1,6 @@
 import { LOCALES, DEFAULT_LOCALE, localeInfo, appStoreUrl, type Locale } from '../i18n/locales';
 import { pathFor, type PageKey } from '../i18n/routes';
+import type { CalculatorKey } from '../content/types';
 import { isPublished } from '../content';
 import { UI } from '../i18n/ui';
 
@@ -77,4 +78,18 @@ export const articleJsonLd = (locale: Locale, key: PageKey, headline: string, de
   dateModified: '2026-12-07',
   author: PUBLISHER,
   publisher: { ...PUBLISHER, logo: { '@type': 'ImageObject', url: absolute('/icon-512.png') } },
+});
+
+/** JSON-LD for a calculator: a web app that runs in the browser. */
+export const calculatorJsonLd = (locale: Locale, key: PageKey, name: string, description: string, calculator: CalculatorKey) => ({
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name,
+  description,
+  url: absolute(pathFor(key, locale)),
+  inLanguage: localeInfo(locale).htmlLang,
+  applicationCategory: calculator === 'savings' || calculator === 'debt' ? 'FinanceApplication' : calculator === 'reading' ? 'UtilitiesApplication' : 'HealthApplication',
+  operatingSystem: 'Any',
+  browserRequirements: 'Requires JavaScript',
+  publisher: PUBLISHER,
 });

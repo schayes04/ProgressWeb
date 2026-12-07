@@ -1,0 +1,300 @@
+// Kostenlose Rechner, German. Voice ("du"), terms and app names follow the app's
+// TRANSLATION_GLOSSARY.md; tracker words (Stichtag, Zielwert, Schnellaktionen)
+// match the app. Search terms: Sparrechner, Sparziel berechnen, Schuldenrechner,
+// Schneeball-Methode, Lawinen-Methode, Leseziel, Trinkmenge berechnen,
+// Wunschgewicht Rechner.
+
+import type { CalculatorsContent } from '../types';
+
+const content: CalculatorsContent = {
+  hub: {
+    meta: {
+      title: 'Kostenlose Ziel-Rechner: Sparen, Schulden, Lesen | Fortschritt',
+      description: 'Kostenlose Rechner für deine Ziele: wie viel du sparen musst, wann du schuldenfrei bist, Seiten pro Tag, Laufkilometer, Trinkmenge und dein Wunschgewicht.',
+    },
+    name: 'Rechner',
+    h1: 'Kostenlose Rechner für deine Ziele',
+    intro: 'Mach aus einem Ziel einen Plan. Jeder Rechner zeigt dir, was es pro Monat, Woche oder Tag braucht, und wie du es in Fortschritt verfolgst.',
+    resolutionsTitle: 'Planst du deine Neujahrsvorsätze?',
+    resolutionsBody: 'Zu jedem Rechner gibt es eine Vorlage für Neujahrsvorsätze, mit den Werten für Fortschritt und Tipps zum Durchhalten.',
+    resolutionsLink: 'Zu den Vorlagen',
+    ctaTitle: 'Erreiche deine Ziele mit Fortschritt',
+    ctaBody: 'Fortschritt für iPhone, iPad und Mac.',
+  },
+
+  fromResolutions: {
+    title: 'Rechne deine eigenen Zahlen aus',
+    body: 'Kostenlose Rechner fürs Sparen, Schuldenabbauen, Lesen, Laufen, Wassertrinken und dein Wunschgewicht.',
+  },
+
+  savings: {
+    meta: {
+      title: 'Sparrechner: Wie viel pro Monat sparen? | Fortschritt',
+      description: 'Berechne, wie viel du pro Monat, Woche und Tag sparen musst, um dein Sparziel bis zu einem Datum zu erreichen, mit oder ohne Zinsen.',
+    },
+    name: 'Sparrechner',
+    card: 'Wie viel du pro Monat sparen musst, um dein Ziel rechtzeitig zu erreichen',
+    h1: 'Sparrechner: Wie viel muss ich sparen?',
+    intro: 'Gib ein, wie viel du sparen möchtest und bis wann. Du siehst, was es pro Monat, Woche und Tag braucht, und richtest einen Tracker ein, der dich hinbringt.',
+    templateCta: 'Berechne deinen eigenen Sparplan mit dem Sparrechner',
+    trackBody: 'Lege einen Tracker mit diesen Werten an. Fortschritt zeigt dir, wie viel du jeden Tag zurücklegen solltest, passt den Betrag bei jeder Einzahlung an und sagt dir, ob du auf Kurs bist.',
+    howTitle: 'So rechnet der Rechner',
+    how: [
+      'Er nimmt den Betrag, der noch fehlt, also dein Sparziel minus das, was du schon gespart hast, und verteilt ihn auf die Zeit bis zu deinem Zieldatum. {money:5000} vom {date:01-01} bis zum {date:12-31} sind etwa {money:417} im Monat, {money:96} pro Woche oder {money:14} am Tag.',
+      'Gibst du einen Zinssatz ein, geht der Rechner davon aus, dass die Zinsen monatlich gutgeschrieben werden und auf dem Konto bleiben. Dann musst du etwas weniger einzahlen. Die Beträge werden aufgerundet, damit du rechtzeitig fertig bist.',
+    ],
+    faq: [
+      { q: 'Wie viel sollte ich pro Monat sparen?', a: 'Zieh von deinem Sparziel ab, was du schon gespart hast, und teile den Rest durch die Monate, die dir bleiben. Der Rechner macht das für dich und zeigt auch die Beträge pro Woche und pro Tag, die sich oft leichter anfühlen.' },
+      { q: 'Wie spare ich {money:5000} in einem Jahr?', a: 'Leg etwa {money:417} im Monat, {money:96} pro Woche oder {money:14} am Tag zurück. Ein Dauerauftrag am Zahltag macht das Sparen zur Routine, und ein Tracker in Fortschritt zeigt dir, ob du vorne liegst oder aufholen musst.' },
+      { q: 'Was, wenn ich später anfange oder einen Monat auslasse?', a: 'Ändere das Startdatum, und der Rechner ermittelt den neuen Betrag aus der Zeit, die dir bleibt. In Fortschritt aktualisiert sich das Tagestempo bei jedem Eintrag, sodass du immer weißt, was zum Aufholen nötig ist.' },
+    ],
+    fields: {
+      goal: 'Sparziel',
+      saved: 'Schon gespart',
+      rate: 'Zinssatz',
+      rateHint: 'Der Zinssatz pro Jahr (p. a.) auf deinem Sparkonto.',
+    },
+    out: {
+      label: 'Pro Monat sparen',
+      sentence: 'Spare ab dem {start} jeden Monat {month}, um dein Ziel von {goal} bis zum {due} zu erreichen.',
+      interest: 'Zinserträge',
+      done: 'Du hast {goal} schon gespart. Zeit für ein größeres Ziel?',
+    },
+  },
+
+  debt: {
+    meta: {
+      title: 'Schuldenrechner: Schneeball- oder Lawinen-Methode | Fortschritt',
+      description: 'Vergleiche die Schneeball- und die Lawinen-Methode: Sieh, wann du schuldenfrei bist, wie viel Zinsen du zahlst und welche Schuld du zuerst tilgst.',
+    },
+    name: 'Schuldenrechner',
+    card: 'Schneeball oder Lawine: wann du schuldenfrei bist',
+    h1: 'Schuldenrechner: Schneeball- oder Lawinen-Methode?',
+    intro: 'Trag deine Schulden ein und wie viel du jeden Monat zahlen kannst. Du siehst, wann du mit jeder Methode schuldenfrei bist, wie viel Zinsen du zahlst und welche Schuld zuerst dran ist.',
+    templateCta: 'Vergleiche Schneeball und Lawine mit dem Schuldenrechner',
+    trackBody: 'Lege einen Tracker mit diesen Werten an und erfasse jede Rate, sobald du sie zahlst. Fortschritt zeigt dir, wie weit du schon bist und ob du auf Kurs für deinen schuldenfreien Tag bist. Du willst jede Schuld einzeln verfolgen? Leg pro Schuld einen Tracker an und fasse sie in einer Kategorie zusammen.',
+    howTitle: 'Schneeball oder Lawine?',
+    how: [
+      'Bei beiden Methoden zahlst du auf jede Schuld die Mindestrate und steckst den Rest deines Monatsbudgets in eine Schuld nach der anderen. Ist sie getilgt, wandert ihre Rate zur nächsten. So zahlst du jeden Monat denselben Betrag, bis du schuldenfrei bist.',
+      'Die Schneeball-Methode tilgt zuerst den kleinsten Betrag. Du wirst deine erste Schuld schneller los, und diese schnellen Erfolge helfen vielen, dranzubleiben. Die Lawinen-Methode tilgt zuerst den höchsten Zinssatz, sodass du insgesamt weniger Zinsen zahlst.',
+      'Der Rechner berechnet die Zinsen jeder Schuld monatlich und geht davon aus, dass du keine neuen Schulden machst. Die genauen Zahlen deiner Bank können leicht abweichen.',
+    ],
+    faq: [
+      { q: 'Was ist die Schneeball-Methode?', a: 'Du zahlst auf jede Schuld die Mindestrate und steckst jeden zusätzlichen Betrag in die kleinste Schuld. Ist sie getilgt, wandert ihre Rate zur nächstkleineren, und deine Zahlungen wachsen wie ein Schneeball.' },
+      { q: 'Was ist die Lawinen-Methode?', a: 'Du zahlst auf jede Schuld die Mindestrate und steckst jeden zusätzlichen Betrag in die Schuld mit dem höchsten Zinssatz. Das kostet am wenigsten Zinsen, weil die teuerste Schuld zuerst verschwindet.' },
+      { q: 'Welche Methode ist besser?', a: 'Die Lawinen-Methode kostet gleich viel oder weniger Zinsen. Die Schneeball-Methode bringt schnellere Erfolge. Die beste Methode ist die, bei der du bleibst: Ist der Zinsunterschied klein, können sich die frühen Erfolge lohnen.' },
+    ],
+    fields: {
+      debts: 'Deine Schulden',
+      name: 'Name',
+      balance: 'Restschuld',
+      rate: 'Zinssatz',
+      minimum: 'Mindestrate',
+      samples: ['Kreditkarte', 'Autokredit', 'Ratenkredit'],
+      newName: 'Schuld {n}',
+      add: 'Schuld hinzufügen',
+      remove: '{name} entfernen',
+      extra: 'Zusätzlich pro Monat',
+      extraHint: 'Zusätzlich zu deinen Mindestraten.',
+    },
+    out: {
+      budget: 'Du zahlst insgesamt {amount} im Monat.',
+      snowball: 'Schneeball',
+      snowballHint: 'Kleinster Betrag zuerst',
+      avalanche: 'Lawine',
+      avalancheHint: 'Höchster Zinssatz zuerst',
+      debtFree: 'Schuldenfrei',
+      time: 'Dauer',
+      interest: 'Zinsen insgesamt',
+      first: 'Erste Schuld getilgt',
+      order: 'Reihenfolge',
+      saves: 'Mit der Lawinen-Methode sparst du {amount} an Zinsen.',
+      sooner: 'Mit der Schneeball-Methode ist deine erste Schuld {time} früher getilgt.',
+      same: 'Beide Methoden tilgen diese Schulden in derselben Reihenfolge, das Ergebnis ist also gleich.',
+      never: 'Diese Raten decken die Zinsen nicht, die Schulden wachsen also weiter. Erhöhe den Zusatzbetrag oder die Mindestraten.',
+      tooLong: 'Mit diesen Raten würde es mehr als 50 Jahre dauern. Versuch es mit einem höheren Zusatzbetrag.',
+      incomplete: 'Gib für jede Schuld eine Restschuld, einen Zinssatz und eine Mindestrate ein.',
+    },
+  },
+
+  reading: {
+    meta: {
+      title: 'Leseziel-Rechner: Wie viele Seiten pro Tag? | Fortschritt',
+      description: 'Finde heraus, wie viele Seiten du pro Tag lesen musst, um dein Leseziel zu erreichen, ob 12, 24 oder 52 Bücher im Jahr, und wie lange das täglich dauert.',
+    },
+    name: 'Leseziel-Rechner',
+    card: 'Seiten pro Tag für dein Leseziel',
+    h1: 'Leseziel-Rechner',
+    intro: 'Gib ein, wie viele Bücher du lesen möchtest und bis wann. Du siehst, wie viele Seiten pro Tag es braucht, wie lange das dauert und wie oft du ein Buch beendest.',
+    templateCta: 'Berechne deine Seiten pro Tag mit dem Leseziel-Rechner',
+    trackBody: 'Lege einen Tracker mit diesen Werten an und tippe jedes Mal auf die Schnellaktion, wenn du ein Buch beendet hast. Fortschritt zeigt dir, ob du deinem Leseziel voraus bist oder das Tempo erhöhen solltest.',
+    howTitle: 'So rechnet der Rechner',
+    how: [
+      'Er multipliziert die Bücher, die noch vor dir liegen, mit ihrer durchschnittlichen Seitenzahl und teilt die Seiten durch die Tage bis zu deinem Zieldatum. 24 Bücher mit je 300 Seiten in einem Jahr sind {n:7200} Seiten, also etwa 20 Seiten am Tag.',
+      'Die Lesezeit ergibt sich aus deinem Lesetempo. 40 Seiten pro Stunde sind ein entspanntes Tempo für einen typischen Roman. Stopp zehn Minuten lang die Zeit, um dein eigenes zu finden.',
+    ],
+    faq: [
+      { q: 'Wie viele Seiten pro Tag für 52 Bücher im Jahr?', a: 'Etwa 43 Seiten am Tag, wenn deine Bücher im Schnitt 300 Seiten haben. Bei 40 Seiten pro Stunde ist das etwas mehr als eine Stunde am Tag.' },
+      { q: 'Wie viele Bücher schaffe ich in einem Jahr?', a: '20 Seiten am Tag ergeben etwa 24 Bücher mit 300 Seiten im Jahr. Zehn Seiten am Tag sind etwa 12 Bücher.' },
+      { q: 'Zählen Hörbücher?', a: 'Es ist dein Ziel, also entscheidest du. Viele zählen sie mit. Erfasse sie im selben Tracker oder leg einen zweiten fürs Hören an.' },
+    ],
+    fields: {
+      books: 'Bücher',
+      pages: 'Seiten pro Buch',
+      read: 'Schon gelesen',
+      speed: 'Lesetempo',
+      speedHint: 'Seiten pro Stunde.',
+    },
+    out: {
+      label: 'Pro Tag lesen',
+      sentence: 'Lies {pages} am Tag, um {books} bis zum {due} zu schaffen.',
+      minutes: 'Lesezeit pro Tag',
+      month: 'Bücher pro Monat',
+      everyBook: 'Ein Buch alle',
+      done: 'Du hast schon {books} gelesen. Zeit für ein größeres Ziel?',
+    },
+  },
+
+  running: {
+    meta: {
+      title: 'Laufziel-Rechner: Kilometer pro Woche planen | Fortschritt',
+      description: 'Mach aus einem Laufziel für das Jahr, etwa {distance:1000}, eine Strecke pro Woche und pro Lauf, mit einem Plan, um dich sicher zu steigern.',
+    },
+    name: 'Laufziel-Rechner',
+    card: 'Kilometer pro Woche für dein Jahresziel',
+    h1: 'Laufziel-Rechner',
+    intro: 'Gib dein Streckenziel ein und wie oft du läufst. Du siehst, wie weit du pro Woche und pro Lauf laufen musst und wie du dich dorthin steigerst.',
+    templateCta: 'Plane deine Kilometer pro Woche mit dem Laufziel-Rechner',
+    trackBody: 'Lege einen Tracker mit diesen Werten an und erfasse jeden Lauf mit einer Schnellaktion. Fortschritt zeigt dir dein Tempo und ob du rechtzeitig ans Ziel kommst.',
+    howTitle: 'So rechnet der Rechner',
+    how: [
+      'Er teilt die Strecke, die noch fehlt, durch die Wochen bis zu deinem Zieldatum und dann durch deine Läufe pro Woche. {distance:1000} in einem Jahr sind etwa {distance:19.2} pro Woche, bei drei Läufen pro Woche also {distance:6.4} pro Lauf.',
+      'Du läufst gerade weniger? Gib deine aktuelle Strecke pro Woche ein, dann bekommst du einen Aufbauplan. Viele Trainer raten, pro Woche höchstens etwa 10 % draufzulegen. Der Plan steigert sich in diesem Tempo und hält dann eine Wochenstrecke, mit der du trotzdem rechtzeitig ankommst.',
+    ],
+    faq: [
+      { q: 'Wie viel pro Woche sind {distance:1000} im Jahr?', a: 'Etwa {distance:19.2} pro Woche oder {distance:2.7} am Tag. Drei Läufe pro Woche mit je etwa {distance:6.4} bringen dich ans Ziel.' },
+      { q: 'Wie schnell sollte ich meine Wochenstrecke steigern?', a: 'Eine gängige Faustregel: höchstens etwa 10 % pro Woche, mit einer leichteren Woche alle paar Wochen. Steigere dich langsam und hör auf deinen Körper.' },
+      { q: 'Zählen Spaziergänge zum Laufziel?', a: 'Es ist dein Ziel, also entscheidest du. Spaziergänge, Wanderungen und Läufe auf dem Laufband können alle zählen. Leg vorher fest, was dazugehört, und erfasse es im selben Tracker.' },
+    ],
+    fields: {
+      goal: 'Streckenziel',
+      done: 'Schon gelaufen',
+      runs: 'Läufe pro Woche',
+      now: 'Deine Wochenstrecke heute',
+      nowHint: 'Für einen Plan, der dich bis zu deinem Ziel steigert.',
+    },
+    out: {
+      label: 'Pro Woche laufen',
+      sentence: 'Lauf {week} pro Woche, um {goal} bis zum {due} zu schaffen.',
+      perRun: 'Pro Lauf',
+      ramp: 'Du läufst gerade {now} pro Woche? Leg jede Woche etwa 10 % drauf, dann bist du am {date} bei {target} pro Woche. Halte das, und du kommst rechtzeitig ans Ziel.',
+      rampTooShort: 'Mit 10 % mehr pro Woche ab {now} schaffst du es nicht bis zum {due}. Versuch ein späteres Datum oder eine kürzere Strecke.',
+      already: 'Mit {now} pro Woche läufst du schon genug, um rechtzeitig fertig zu werden.',
+      done: 'Du bist schon {goal} gelaufen. Zeit für ein größeres Ziel?',
+    },
+    tracker: { mile: 'Gelaufene Meilen', kilometer: 'Gelaufene Kilometer' },
+  },
+
+  water: {
+    meta: {
+      title: 'Trinkmenge berechnen: Wie viel Wasser am Tag? | Fortschritt',
+      description: 'Berechne, wie viel Wasser du am Tag trinken solltest, nach Gewicht und Bewegung, und wie viele Gläser das sind. Dann verfolge es in Fortschritt.',
+    },
+    name: 'Trinkmenge-Rechner',
+    card: 'Wie viel Wasser du am Tag trinken solltest',
+    h1: 'Trinkmenge berechnen',
+    intro: 'Gib dein Gewicht ein und wie viel du dich bewegst. Du siehst ungefähr, wie viel Wasser du jeden Tag trinken solltest und wie viele Gläser das sind.',
+    templateCta: 'Finde dein Tagesziel mit dem Trinkmenge-Rechner',
+    trackBody: 'Lege einen Tracker mit diesen Werten an. Er beginnt jeden Morgen neu, und eine Schnellaktion oder ein Widget erfasst jedes Glas mit einem Tippen.',
+    howTitle: 'So rechnet der Rechner',
+    how: [
+      'Er geht von einer gängigen Faustregel aus: etwa 33 ml Wasser pro Kilogramm Körpergewicht. Dazu kommen {volume:12|350} für jede halbe Stunde Sport und {volume:17|500}, wenn es heiß ist oder du viel schwitzt.',
+      'Zum Vergleich: Die [US National Academies](https://www.nationalacademies.org/news/report-sets-dietary-intake-levels-for-water-salt-and-potassium-to-maintain-health-and-reduce-chronic-disease-risk) beziffern den gesamten Wasserbedarf auf etwa {volume:91|2700} am Tag für Frauen und {volume:125|3700} für Männer. Rund 80 % davon kommen aus Getränken, der Rest aus dem Essen.',
+      'Das ist eine Schätzung für gesunde Erwachsene, keine medizinische Beratung. Für die meisten ist der Durst ein guter Wegweiser. Wenn du eine Herz- oder Nierenerkrankung hast, schwanger bist oder stillst, frag deine Ärztin oder deinen Arzt, wie viel für dich richtig ist.',
+    ],
+    faq: [
+      { q: 'Wie viel Wasser sollte ich am Tag trinken?', a: 'Das hängt von deiner Größe, deiner Bewegung und dem Wetter ab. Eine gängige Schätzung sind etwa 33 ml pro Kilogramm Körpergewicht: rund {volume:80|2300} bei {weight:160|70}, und mehr, wenn du Sport treibst.' },
+      { q: 'Zählen Kaffee und Tee?', a: 'Ja. Wasser, Milch, Tee und Kaffee zählen alle zur Flüssigkeit, die du brauchst, genauso wie das Wasser in Lebensmitteln wie Obst, Gemüse und Suppe.' },
+      { q: 'Wie trinke ich mehr Wasser?', a: 'Stell dir eine Flasche in Sichtweite, trink zu jeder Mahlzeit ein Glas und erfasse jedes in Fortschritt. Zu sehen, wie viele Gläser heute noch fehlen, erinnert dich ans nächste.' },
+    ],
+    fields: {
+      weight: 'Dein Gewicht',
+      exercise: 'Sport pro Tag',
+      exerciseHint: 'In Minuten.',
+      hot: 'Bei mir ist es heiß, oder ich schwitze viel',
+      glass: 'Glasgröße',
+    },
+    out: {
+      label: 'Pro Tag trinken',
+      sentence: 'Peile etwa {total} am Tag an: {glasses} à {size}.',
+      base: 'Für dein Gewicht',
+      exercise: 'Für den Sport',
+      hot: 'Für die Hitze',
+      glasses: 'Gläser pro Tag',
+      note: 'Eine Schätzung für gesunde Erwachsene. Auch das Essen liefert Wasser, und der Durst ist ein guter Wegweiser.',
+    },
+  },
+
+  weight: {
+    meta: {
+      title: 'Wunschgewicht-Rechner: Wann erreiche ich mein Ziel? | Fortschritt',
+      description: 'Finde heraus, wann du dein Wunschgewicht bei einem gleichmäßigen Tempo erreichst. Gib dein Gewicht, dein Ziel und ein Wochentempo ein.',
+    },
+    name: 'Wunschgewicht-Rechner',
+    card: 'Wann du dein Wunschgewicht erreichst',
+    h1: 'Wann erreiche ich mein Wunschgewicht?',
+    intro: 'Gib dein aktuelles Gewicht, dein Ziel und ein Wochentempo ein. Du siehst, an welchem Tag du dort ankommst, und richtest einen Tracker ein, um deinen Fortschritt zu verfolgen.',
+    templateCta: 'Berechne dein Zieldatum mit dem Wunschgewicht-Rechner',
+    trackBody: 'Lege einen Tracker mit diesen Werten an und trag dein Gewicht einmal pro Woche ein. Fortschritt zeigt dir, wie weit du schon bist und ob du auf Kurs für dein Zieldatum bist.',
+    howTitle: 'So rechnet der Rechner',
+    how: [
+      'Er teilt das Gewicht, das du abnehmen möchtest, durch dein Wochentempo und zählt die Wochen ab deinem Startdatum. {weight:20|10} bei {weight:1|0.5} pro Woche dauern 20 Wochen, also etwa viereinhalb Monate.',
+      'Echter Fortschritt verläuft nicht geradlinig. Dein Gewicht schwankt von Tag zu Tag, also wieg dich einmal pro Woche zur selben Tageszeit und achte auf den Trend.',
+      'Gesundheitsdienste wie der britische NHS und die US-Behörde CDC empfehlen etwa 0,5 bis 1 kg pro Woche. Dieser Rechner ist keine medizinische Beratung. Sprich mit deiner Ärztin oder deinem Arzt über ein Ziel und ein Tempo, die zu dir passen.',
+    ],
+    faq: [
+      { q: 'Wie lange dauert es, {weight:20|10} abzunehmen?', a: 'Bei {weight:1|0.5} pro Woche etwa 20 Wochen, also viereinhalb Monate. Bei {weight:2|1} pro Woche etwa 10 Wochen.' },
+      { q: 'Kann ich damit auch zunehmen?', a: 'Ja. Gib ein Ziel über deinem aktuellen Gewicht ein, und der Rechner zeigt dir, wann du es bei deinem Wochentempo erreichst.' },
+      { q: 'Warum nehme ich nicht jede Woche ab?', a: 'Schwankungen bei Wasser, Salz und Essen können deinen Fortschritt ein, zwei Wochen lang verdecken. Achte auf den Trend über einen Monat. Das Diagramm in Fortschritt zeigt dir, in welche Richtung es geht.' },
+    ],
+    fields: {
+      current: 'Aktuelles Gewicht',
+      goal: 'Wunschgewicht',
+      pace: 'Tempo',
+      perWeek: '{amount} pro Woche',
+    },
+    out: {
+      label: 'Du erreichst dein Ziel am',
+      sentence: 'Mit {pace} pro Woche erreichst du {goal} am {date}.',
+      lose: 'Abzunehmen',
+      gain: 'Zuzunehmen',
+      note: 'Der NHS und die CDC empfehlen etwa 0,5 bis 1 kg pro Woche. Sprich mit deiner Ärztin oder deinem Arzt über ein Ziel, das zu dir passt.',
+      same: 'Du hast dein Wunschgewicht schon erreicht.',
+    },
+  },
+
+  labels: {
+    kicker: 'Kostenloser Rechner',
+    start: 'Startdatum',
+    due: 'Zieldatum',
+    unit: 'Einheit',
+    optional: '(optional)',
+    resultTitle: 'Dein Plan',
+    trackTitle: 'Verfolge es in Fortschritt',
+    templateLink: 'Vorlage für Neujahrsvorsätze: {name}',
+    moreTitle: 'Weitere kostenlose Rechner',
+    faqTitle: 'Fragen',
+    noscript: 'Dieser Rechner braucht JavaScript. Aktiviere es in deinem Browser, um deinen Plan zu sehen.',
+    per: { month: 'Pro Monat', week: 'Pro Woche', day: 'Pro Tag' },
+    timeLeft: 'Noch',
+    dateOrder: 'Wähle ein Zieldatum nach dem Startdatum.',
+    number: 'Gib eine Zahl über null ein.',
+    counts: {
+      pages: { one: '{n} Seite', other: '{n} Seiten' },
+      books: { one: '{n} Buch', other: '{n} Bücher' },
+      glasses: { one: '{n} Glas', other: '{n} Gläser' },
+    },
+  },
+};
+
+export default content;

@@ -1,0 +1,35 @@
+---
+// The free calculators: one card per calculator, and a pointer to the
+// resolution templates they pair with.
+import PageHead from '../components/PageHead.astro';
+import CtaBand from '../components/CtaBand.astro';
+import CalculatorCards from '../components/CalculatorCards.astro';
+import { pathFor } from '../i18n/routes';
+import { formatterFor } from '../lib/resolutions';
+import type { Locale } from '../i18n/locales';
+import type { SiteContent } from '../content/types';
+
+interface Props { locale: Locale; c: SiteContent }
+const { locale, c } = Astro.props;
+const h = formatterFor(locale).deep(c.calculators.hub);
+---
+<PageHead locale={locale} title={h.h1} lead={h.intro} crumbs={[{ name: h.name, path: pathFor('calculators', locale) }]} />
+
+<section class="section">
+  <div class="container">
+    <CalculatorCards locale={locale} />
+  </div>
+</section>
+
+<section class="section soft">
+  <div class="container">
+    <a class="guide-card" href={pathFor('resolutions', locale)}>
+      <span class="kicker">{c.resolutions.hub.name}</span>
+      <strong>{h.resolutionsTitle}</strong>
+      <span class="guide-card-body">{h.resolutionsBody}</span>
+      <span class="guide-card-link">{h.resolutionsLink} →</span>
+    </a>
+  </div>
+</section>
+
+<CtaBand locale={locale} title={h.ctaTitle} body={h.ctaBody} />

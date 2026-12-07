@@ -1,0 +1,253 @@
+---
+// One free calculator: the form and its results, the app's Add Tracker card
+// filled in with them, how it works, questions and the other calculators.
+// The page script (src/scripts/calculator.ts) does the math in the browser;
+// the form starts with the locale's currency, units and example values.
+import PageHead from '../components/PageHead.astro';
+import AppStoreButton from '../components/AppStoreButton.astro';
+import CalcField from '../components/CalcField.astro';
+import CalculatorCards from '../components/CalculatorCards.astro';
+import Faq from '../components/Faq.astro';
+import RichText from '../components/RichText.astro';
+import { localeInfo, type Locale } from '../i18n/locales';
+import { calculatorPage, pathFor, templatePage } from '../i18n/routes';
+import { formatterFor } from '../lib/resolutions';
+import { fillIn } from '../lib/format';
+import { WEIGHT_PACES } from '../lib/calculators';
+import type { CalculatorConfig } from '../scripts/calculator';
+import type { CalculatorKey, SiteContent } from '../content/types';
+
+interface Props { locale: Locale; c: SiteContent; calc: CalculatorKey }
+const { locale, c, calc: key } = Astro.props;
+const info = localeInfo(locale);
+const lang = info.htmlLang;
+const { deep } = formatterFor(locale);
+const all = c.calculators;
+const l = all.labels;
+const raw = all[key];
+// Only the page copy carries build-time tokens; result strings keep their {placeholders} for the script.
+const page = deep({ h1: raw.h1, intro: raw.intro, trackBody: raw.trackBody, howTitle: raw.howTitle, how: raw.how, faq: raw.faq });
+const fields = raw.fields as Record<string, any>;
+const out = raw.out as Record<string, string>;
+const app = c.resolutions.app;
+const hub = { name: all.hub.name, path: pathFor('calculators', locale) };
+
+// Currency symbol and which side of the number it goes on, for the money fields.
+const { code: currency, scale } = info.currency;
+const parts = new Intl.NumberFormat(lang, { style: 'currency', currency, maximumFractionDigits: 0 }).formatToParts(1);
+const symbol = parts.find((p) => p.type === 'currency')?.value ?? currency;
+const symbolAt = parts.findIndex((p) => p.type === 'currency') < parts.findIndex((p) => p.type === 'integer') ? 'start' : 'end';
+const moneyField = { affix: symbol, affixAt: symbolAt } as const;
+const currencyName = new Intl.DisplayNames(lang, { type: 'currency' }).of(currency) ?? currency;
+
+const distance = info.measures.distance;
+const weightUnit = info.measures.weight;
+const units = app.units;
+const weightDefaults = weightUnit === 'pound' ? { current: 185, goal: 170, water: 160 } : { current: 84, goal: 77, water: 70 };
+const paces = WEIGHT_PACES[weightUnit];
+const unitLabel = (n: number, u: string, digits = 2) => new Intl.NumberFormat(lang, { style: 'unit', unit: u, unitDisplay: 'short', maximumFractionDigits: digits }).format(n);
+const glassSizes = weightUnit === 'pound' ? { unit: 'fluid-ounce', sizes: [8, 12, 16, 20], ml: (n: number) => n * 29.5735 } : { unit: 'milliliter', sizes: [200, 250, 330, 500], ml: (n: number) => n };
+
+// Sample debts: a card at a high rate, a car loan and a small personal loan, so
+// the two methods pick different debts first.
+const SAMPLE_DEBTS = [
+  { balance: 3500, rate: 24, minimum: 105 },
+  { balance: 7500, rate: 7, minimum: 230 },
+  { balance: 1500, rate: 11, minimum: 60 },
+];
+const debts = key === 'debt' ? SAMPLE_DEBTS.map((d, i) => ({ ...d, name: fields.samples[i], balance: d.balance * scale, minimum: d.minimum * scale })) : [];
+
+const config: CalculatorConfig = {
+  key,
+  lang,
+  currency,
+  currencyName,
+  labels: l,
+  copy: { fields, out, ...(key === 'running' && { tracker: all.running.tracker }) },
+  app,
+  weightTracker: c.demo.weight,
+};
+const template = pathFor(templatePage(key), locale);
+const templateName = c.resolutions.templates[key].name;
+const dateField = (name: 'start' | 'due', label: string) => ({ name, label, id: `f-${name}` });
+const dates = key === 'weight' ? [dateField('start', l.start)] : key === 'debt' || key === 'water' ? [] : [dateField('start', l.start), dateField('due', l.due)];
+const runsOptions = [1, 2, 3, 4, 5, 6, 7];
+---
+<div data-calculator={key}>
+<PageHead locale={locale} kicker={l.kicker} title={page.h1} lead={page.intro} crumbs={[hub, { name: raw.name, path: pathFor(calculatorPage(key), locale) }]} />
+
+<section class="section calc-section">
+  <div class="container">
+    <div class:list={['calc', `calc-${key}`]}>
+      <form class="calc-form" novalidate>
+        {key === 'savings' && (
+          <div class="calc-grid">
+            <CalcField name="goal" label={fields.goal} value={5000 * scale} {...moneyField} />
+            <CalcField name="saved" label={fields.saved} value={0} {...moneyField} />
+          </div>
+        )}
+        {key === 'debt' && (
+          <fieldset class="debts">
+            <legend>{fields.debts}</legend>
+            <div class="debt-head" aria-hidden="true"><span>{fields.name}</span><span>{fields.balance}</span><span>{fields.rate}</span><span>{fields.minimum}</span><span></span></div>
+            <div data-debts>
+              {debts.map((d, i) => (
+                <div class="debt-row" data-debt>
+                  <div class="debt-cell"><label data-for="name" for={`debt-${i}-name`}>{fields.name}</label><div class="calc-input"><input id={`debt-${i}-name`} data-field="name" type="text" value={d.name} autocomplete="off" /></div></div>
+                  <div class="debt-cell"><label data-for="balance" for={`debt-${i}-balance`}>{fields.balance}</label><div class={`calc-input affix-${symbolAt}`}>{symbolAt === 'start' && <span class="affix" aria-hidden="true">{symbol}</span>}<input id={`debt-${i}-balance`} data-field="balance" type="number" inputmode="decimal" min="0" step="any" value={d.balance} />{symbolAt === 'end' && <span class="affix" aria-hidden="true">{symbol}</span>}</div></div>
+                  <div class="debt-cell"><label data-for="rate" for={`debt-${i}-rate`}>{fields.rate}</label><div class="calc-input affix-end"><input id={`debt-${i}-rate`} data-field="rate" type="number" inputmode="decimal" min="0" max="100" step="any" value={d.rate} /><span class="affix" aria-hidden="true">%</span></div></div>
+                  <div class="debt-cell"><label data-for="minimum" for={`debt-${i}-minimum`}>{fields.minimum}</label><div class={`calc-input affix-${symbolAt}`}>{symbolAt === 'start' && <span class="affix" aria-hidden="true">{symbol}</span>}<input id={`debt-${i}-minimum`} data-field="minimum" type="number" inputmode="decimal" min="0" step="any" value={d.minimum} />{symbolAt === 'end' && <span class="affix" aria-hidden="true">{symbol}</span>}</div></div>
+                  <button type="button" class="debt-remove" data-remove aria-label={fillIn(fields.remove, { name: d.name })}><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
+                </div>
+              ))}
+            </div>
+            <template data-debt-template>
+              <div class="debt-row" data-debt>
+                <div class="debt-cell"><label data-for="name">{fields.name}</label><div class="calc-input"><input data-field="name" type="text" autocomplete="off" /></div></div>
+                <div class="debt-cell"><label data-for="balance">{fields.balance}</label><div class={`calc-input affix-${symbolAt}`}>{symbolAt === 'start' && <span class="affix" aria-hidden="true">{symbol}</span>}<input data-field="balance" type="number" inputmode="decimal" min="0" step="any" />{symbolAt === 'end' && <span class="affix" aria-hidden="true">{symbol}</span>}</div></div>
+                <div class="debt-cell"><label data-for="rate">{fields.rate}</label><div class="calc-input affix-end"><input data-field="rate" type="number" inputmode="decimal" min="0" max="100" step="any" /><span class="affix" aria-hidden="true">%</span></div></div>
+                <div class="debt-cell"><label data-for="minimum">{fields.minimum}</label><div class={`calc-input affix-${symbolAt}`}>{symbolAt === 'start' && <span class="affix" aria-hidden="true">{symbol}</span>}<input data-field="minimum" type="number" inputmode="decimal" min="0" step="any" />{symbolAt === 'end' && <span class="affix" aria-hidden="true">{symbol}</span>}</div></div>
+                <button type="button" class="debt-remove" data-remove><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
+              </div>
+            </template>
+            <button type="button" class="calc-add" data-add-debt><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14" /></svg>{fields.add}</button>
+          </fieldset>
+        )}
+        {key === 'debt' && <div class="calc-grid"><CalcField name="extra" label={fields.extra} hint={fields.extraHint} value={200 * scale} {...moneyField} /></div>}
+        {key === 'reading' && (
+          <div class="calc-grid">
+            <CalcField name="books" label={fields.books} value={24} min={1} step={1} integer />
+            <CalcField name="pages" label={fields.pages} value={300} min={1} step={1} integer />
+            <CalcField name="read" label={fields.read} value={0} step={1} integer />
+            <CalcField name="speed" label={fields.speed} hint={fields.speedHint} value={40} min={1} step={1} integer />
+          </div>
+        )}
+        {key === 'running' && (
+          <div class="calc-grid">
+            <CalcField name="goal" label={fields.goal} value={1000} affix={units[distance]} unitAffix convert />
+            <div class="calc-field">
+              <label for="f-unit">{l.unit}</label>
+              <div class="calc-input"><select id="f-unit" name="unit">{(['mile', 'kilometer'] as const).map((u) => <option value={u} selected={u === distance}>{units[u]}</option>)}</select></div>
+            </div>
+            <CalcField name="done" label={fields.done} value={0} affix={units[distance]} unitAffix convert />
+            <div class="calc-field">
+              <label for="f-runs">{fields.runs}</label>
+              <div class="calc-input"><select id="f-runs" name="runs">{runsOptions.map((n) => <option value={n} selected={n === 3}>{new Intl.NumberFormat(lang).format(n)}</option>)}</select></div>
+            </div>
+          </div>
+        )}
+        {key === 'water' && (
+          <div class="calc-grid">
+            <CalcField name="weight" label={fields.weight} value={weightDefaults.water} affix={units[weightUnit]} unitAffix convert />
+            <div class="calc-field">
+              <label for="f-unit">{l.unit}</label>
+              <div class="calc-input"><select id="f-unit" name="unit">{(['pound', 'kilogram'] as const).map((u) => <option value={u} selected={u === weightUnit}>{units[u]}</option>)}</select></div>
+            </div>
+            <CalcField name="minutes" label={fields.exercise} hint={fields.exerciseHint} value={30} step={5} integer />
+            <div class="calc-field">
+              <label for="f-glass">{fields.glass}</label>
+              <div class="calc-input"><select id="f-glass" name="glass">{glassSizes.sizes.map((n, i) => <option value={glassSizes.ml(n)} selected={i === (weightUnit === 'pound' ? 0 : 1)}>{unitLabel(n, glassSizes.unit, 0)}</option>)}</select></div>
+            </div>
+            <label class="calc-check"><input type="checkbox" name="hot" /> <span>{fields.hot}</span></label>
+          </div>
+        )}
+        {key === 'weight' && (
+          <div class="calc-grid">
+            <CalcField name="current" label={fields.current} value={weightDefaults.current} affix={units[weightUnit]} unitAffix convert />
+            <CalcField name="goal" label={fields.goal} value={weightDefaults.goal} affix={units[weightUnit]} unitAffix convert />
+            <div class="calc-field">
+              <label for="f-unit">{l.unit}</label>
+              <div class="calc-input"><select id="f-unit" name="unit">{(['pound', 'kilogram'] as const).map((u) => <option value={u} selected={u === weightUnit}>{units[u]}</option>)}</select></div>
+            </div>
+            <div class="calc-field">
+              <label for="f-pace">{fields.pace}</label>
+              <div class="calc-input"><select id="f-pace" name="pace">{paces.map((p, i) => <option value={p} selected={i === 1}>{fillIn(fields.perWeek, { amount: unitLabel(p, weightUnit) })}</option>)}</select></div>
+            </div>
+          </div>
+        )}
+        {dates.length > 0 && (
+          <div class="calc-grid">
+            {dates.map((d) => (
+              <div class="calc-field">
+                <label for={d.id}>{d.label}</label>
+                <div class="calc-input"><input id={d.id} name={d.name} type="date" min="2000-01-01" max="2100-12-31" /></div>
+              </div>
+            ))}
+          </div>
+        )}
+        {key === 'savings' && <div class="calc-grid"><CalcField name="rate" label={fields.rate} hint={fields.rateHint} optional={l.optional} value={0} max={100} affix="%" /></div>}
+        {key === 'running' && <div class="calc-grid"><CalcField name="now" label={fields.now} hint={fields.nowHint} optional={l.optional} affix={units[distance]} unitAffix convert /></div>}
+      </form>
+
+      <div class="calc-out">
+        <h2 class="visually-hidden">{l.resultTitle}</h2>
+        <noscript><p class="calc-error">{l.noscript}</p></noscript>
+        <div class="calc-result" data-result hidden>
+          <p class="calc-label" data-label hidden></p>
+          <p class="calc-big" data-big hidden></p>
+          <p class="calc-sentence" data-sentence aria-live="polite"></p>
+          {key === 'debt' && (
+            <div class="debt-compare">
+              {(['snowball', 'avalanche'] as const).map((m) => (
+                <div class="debt-method" data-method={m}>
+                  <h3>{out[m]}</h3>
+                  <p class="calc-hint">{out[`${m}Hint`]}</p>
+                  <dl class="calc-rows">
+                    <div><dt>{out.debtFree}</dt><dd data-v="debtFree"></dd></div>
+                    <div><dt>{out.time}</dt><dd data-v="time"></dd></div>
+                    <div><dt>{out.interest}</dt><dd data-v="interest"></dd></div>
+                    <div><dt>{out.first}</dt><dd data-v="first"></dd></div>
+                  </dl>
+                  <p class="order-label">{out.order}</p>
+                  <ol class="debt-order" data-v="order"></ol>
+                </div>
+              ))}
+            </div>
+          )}
+          {key !== 'debt' && <dl class="calc-rows" data-rows hidden></dl>}
+          <p class="calc-note" data-note hidden></p>
+        </div>
+        <p class="calc-error" data-error role="alert" hidden></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section soft">
+  <div class="container split top">
+    <div>
+      <h2>{l.trackTitle}</h2>
+      <p class="prose">{page.trackBody}</p>
+      <div class="cta-row"><AppStoreButton locale={locale} variant="dark" /></div>
+      <p class="more-link"><a href={template}>{fillIn(l.templateLink, { name: templateName })} →</a></p>
+    </div>
+    <div class="calc-track" data-track hidden>
+      <div class="app-card setup-card" role="group" aria-label={app.addTracker}>
+        <p class="setup-title">{app.addTracker}</p>
+        <div data-setup-rows></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container narrow">
+    <h2>{page.howTitle}</h2>
+    {page.how.map((p) => <p class="prose"><RichText text={p} /></p>)}
+    <h2 class="calc-faq-title">{l.faqTitle}</h2>
+    <Faq items={page.faq} />
+  </div>
+</section>
+
+<section class="section soft">
+  <div class="container">
+    <h2>{l.moreTitle}</h2>
+    <CalculatorCards locale={locale} except={key} />
+  </div>
+</section>
+</div>
+
+<script type="application/json" id="calc-config" set:html={JSON.stringify(config).replace(/</g, '\\u003c')} />
+<script>
+  import '../scripts/calculator';
+</script>

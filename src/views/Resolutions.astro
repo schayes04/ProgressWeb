@@ -6,6 +6,7 @@ import CtaBand from '../components/CtaBand.astro';
 import Faq from '../components/Faq.astro';
 import Screen from '../components/Screen.astro';
 import TemplateCards from '../components/TemplateCards.astro';
+import CalculatorCards from '../components/CalculatorCards.astro';
 import { pathFor } from '../i18n/routes';
 import { formatterFor } from '../lib/resolutions';
 import type { Locale } from '../i18n/locales';
@@ -41,12 +42,20 @@ const guide = c.resolutions.guide;
 
 <section class="section">
   <div class="container">
+    <h2>{c.calculators.fromResolutions.title}</h2>
+    <p class="sub">{c.calculators.fromResolutions.body}</p>
+    <CalculatorCards locale={locale} />
+  </div>
+</section>
+
+<section class="section soft">
+  <div class="container">
     <h2>{h.stepsTitle}</h2>
     <ol class="steps">{h.steps.map((s) => <li><h3>{s.title}</h3><p>{s.body}</p></li>)}</ol>
   </div>
 </section>
 
-<section class="section soft">
+<section class="section">
   <div class="container">
     <a class="guide-card" href={pathFor('resolutions-guide', locale)}>
       <span class="kicker">{h.guideKicker}</span>
@@ -57,7 +66,7 @@ const guide = c.resolutions.guide;
   </div>
 </section>
 
-<section class="section">
+<section class="section soft">
   <div class="container narrow">
     <h2>{h.faqTitle}</h2>
     <Faq items={h.faq} />

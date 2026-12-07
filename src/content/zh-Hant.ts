@@ -7,6 +7,7 @@
 
 import type { SiteContent } from './types';
 import resolutions from './resolutions/zh-Hant';
+import calculators from './calculators/zh-Hant';
 
 const content: SiteContent = {
   home: {
@@ -191,6 +192,7 @@ const content: SiteContent = {
 
 
   resolutions,
+  calculators,
 
   demo: {
     savings: '緊急預備金',

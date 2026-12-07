@@ -7,12 +7,14 @@ import Policies from '../views/Policies.astro';
 import Resolutions from '../views/Resolutions.astro';
 import ResolutionGuide from '../views/ResolutionGuide.astro';
 import ResolutionTemplate from '../views/ResolutionTemplate.astro';
-import { allRoutes, pathFor, isResolutionPage, templateOf, type PageKey } from '../i18n/routes';
+import Calculators from '../views/Calculators.astro';
+import Calculator from '../views/Calculator.astro';
+import { allRoutes, pathFor, isResolutionPage, isCalculatorPage, templateOf, calculatorOf, type PageKey } from '../i18n/routes';
 import type { Locale } from '../i18n/locales';
 import { UI } from '../i18n/ui';
 import { contentFor, metaFor } from '../content';
 import { formatterFor } from '../lib/resolutions';
-import { appJsonLd, articleJsonLd, organizationJsonLd, breadcrumbJsonLd } from '../lib/seo';
+import { appJsonLd, articleJsonLd, calculatorJsonLd, organizationJsonLd, breadcrumbJsonLd } from '../lib/seo';
 
 export function getStaticPaths() {
   return allRoutes().map(({ locale, key, path }) => ({
@@ -30,12 +32,17 @@ const title = fill(meta.title);
 const description = fill(meta.description);
 const ui = UI[locale];
 const goal = templateOf(pageKey);
+const calc = calculatorOf(pageKey);
 
 const SECTION_NAMES: Record<'features' | 'support' | 'policies', string> = {
   features: ui.nav.features, support: ui.nav.support, policies: ui.footer.policies,
 };
 const crumbs = (): { name: string; path: string }[] => {
   const home = { name: ui.breadcrumbHome, path: pathFor('home', locale) };
+  if (isCalculatorPage(pageKey)) {
+    const hub = { name: c.calculators.hub.name, path: pathFor('calculators', locale) };
+    return calc ? [home, hub, { name: c.calculators[calc].name, path: pathFor(pageKey, locale) }] : [home, hub];
+  }
   if (!isResolutionPage(pageKey)) return [home, { name: SECTION_NAMES[pageKey as keyof typeof SECTION_NAMES], path: pathFor(pageKey, locale) }];
   const r = c.resolutions;
   const hub = { name: r.hub.name, path: pathFor('resolutions', locale) };
@@ -47,6 +54,7 @@ const jsonLd: object[] = [organizationJsonLd()];
 if (pageKey === 'home' || pageKey === 'features') jsonLd.push(appJsonLd(locale, description));
 if (pageKey !== 'home') jsonLd.push(breadcrumbJsonLd(crumbs()));
 if (pageKey === 'resolutions-guide') jsonLd.push(articleJsonLd(locale, pageKey, fill(c.resolutions.guide.h1), description));
+if (calc) jsonLd.push(calculatorJsonLd(locale, pageKey, c.calculators[calc].name, description, calc));
 ---
 <Base locale={locale} pageKey={pageKey} title={title} description={description} jsonLd={jsonLd}>
   {pageKey === 'home' && <Home locale={locale} c={c} />}
@@ -56,4 +64,6 @@ if (pageKey === 'resolutions-guide') jsonLd.push(articleJsonLd(locale, pageKey, 
   {pageKey === 'resolutions' && <Resolutions locale={locale} c={c} />}
   {pageKey === 'resolutions-guide' && <ResolutionGuide locale={locale} c={c} />}
   {goal && <ResolutionTemplate locale={locale} c={c} goal={goal} />}
+  {pageKey === 'calculators' && <Calculators locale={locale} c={c} />}
+  {calc && <Calculator locale={locale} c={c} calc={calc} />}
 </Base>

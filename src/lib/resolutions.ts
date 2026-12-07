@@ -1,11 +1,12 @@
 // The New Year's resolution templates: how each tracker is set up in the app,
 // and the tokens their copy uses ({year}, {money:5000}, {distance:1000},
-// {weight:15|7}, {n:2920}, {date:12-31}), filled in for each locale at build time.
+// {weight:15|7}, {volume:64|2000}, {n:2920}, {date:12-31}), filled in for each locale at build time.
 // Money is scaled to the locale's currency the way the app's onboarding does it,
 // and distances and weights follow the locale's units, as the sample trackers do.
 
 import { localeInfo, type Locale } from '../i18n/locales';
 import type { AppTerms, DemoContent, ScreenKey, TemplateKey } from '../content/types';
+import { tidyFor } from './format';
 
 /**
  * The year the resolutions are for. From October on, pages talk about next
@@ -52,17 +53,15 @@ export const formatterFor = (locale: Locale, now = new Date()) => {
   const number = (n: number) => new Intl.NumberFormat(lang, { maximumFractionDigits: 1 }).format(n);
   const money = (dollars: number) => new Intl.NumberFormat(lang, { style: 'currency', currency, maximumFractionDigits: 0 }).format(dollars * scale);
   const unit = (n: number, u: string, unitDisplay: 'short' | 'long') => new Intl.NumberFormat(lang, { style: 'unit', unit: u, unitDisplay, maximumFractionDigits: 1 }).format(n);
-  // Spacing between numbers and CJK characters, as the copy writes it: Japanese
-  // puts the unit right after the number (1,000キロメートル); Chinese puts a space
-  // between them (1,000 公里, 12 月 31 日), which Intl leaves out in places.
-  const tidy = (text: string): string => {
-    if (lang === 'ja') return text.replace(/(\d)\s(?=[^\x00-\x7F])/gu, '$1');
-    if (lang.startsWith('zh')) return text.replace(/(\d)(?=[\u4e00-\u9fff])/gu, '$1 ').replace(/([\u4e00-\u9fff])(?=\d)/gu, '$1 ');
-    return text;
-  };
+  const tidy = tidyFor(lang);
   const distance = (n: number, display: 'short' | 'long' = 'long') => tidy(unit(n, distanceUnit, display));
   const weightOf = (a: Amount) => (typeof a === 'number' ? a : a[weightUnit]);
   const weight = (a: Amount) => tidy(unit(weightOf(a), weightUnit, 'short'));
+  // Volumes follow the weight unit: fluid ounces where weight is in pounds (the
+  // US), litres (or millilitres under one litre) everywhere else.
+  const volume = (ounces: number, ml: number) => (weightUnit === 'pound'
+    ? tidy(unit(ounces, 'fluid-ounce', 'short'))
+    : ml >= 1000 ? tidy(unit(ml / 1000, 'liter', 'short')) : tidy(unit(ml, 'milliliter', 'short')));
   const dateIn = (monthDay: string) => {
     const [m, d] = monthDay.split('-').map(Number);
     return new Date(Date.UTC(year, m - 1, d, 12));
@@ -78,6 +77,10 @@ export const formatterFor = (locale: Locale, now = new Date()) => {
       case 'weight': {
         const [pound, kilogram] = (arg ?? '').split('|').map(Number);
         return weight({ pound, kilogram });
+      }
+      case 'volume': {
+        const [ounces, ml] = (arg ?? '').split('|').map(Number);
+        return volume(ounces, ml);
       }
       case 'n': return number(Number(arg));
       case 'date': return monthDay(arg ?? '');

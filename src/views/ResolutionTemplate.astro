@@ -7,7 +7,7 @@ import CtaBand from '../components/CtaBand.astro';
 import Screen from '../components/Screen.astro';
 import SetupCard from '../components/SetupCard.astro';
 import TemplateCards from '../components/TemplateCards.astro';
-import { pathFor, templatePage } from '../i18n/routes';
+import { calculatorFor, calculatorPage, pathFor, templatePage } from '../i18n/routes';
 import { formatterFor, TEMPLATES } from '../lib/resolutions';
 import type { Locale } from '../i18n/locales';
 import type { SiteContent, TemplateKey } from '../content/types';
@@ -18,6 +18,7 @@ const { deep } = formatterFor(locale);
 const t = deep(c.resolutions.templates[goal]);
 const hub = deep(c.resolutions.hub);
 const l = c.resolutions.labels;
+const calc = calculatorFor(goal);
 ---
 <PageHead locale={locale} kicker={l.kicker} title={t.h1} lead={t.intro} crumbs={[{ name: hub.name, path: pathFor('resolutions', locale) }, { name: t.name, path: pathFor(templatePage(goal), locale) }]}>
   <div class="cta-row"><AppStoreButton locale={locale} /></div>
@@ -39,6 +40,7 @@ const l = c.resolutions.labels;
     <h2>{l.paceTitle}</h2>
     <dl class="pace">{t.pace.map((p) => <div><dt>{p.label}</dt><dd>{p.value}</dd></div>)}</dl>
     <p class="sub">{t.paceNote}</p>
+    {calc && <p class="more-link"><a href={pathFor(calculatorPage(calc), locale)}>{c.calculators[calc].templateCta} →</a></p>}
   </div>
 </section>
 

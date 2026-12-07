@@ -230,12 +230,6 @@ li.card:hover { transform: none; border-color: var(--line); }
 /* Support */
 .support > * { max-width: 760px; }
 
-/* Facts list (press) */
-.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 28px 0 0; }
-.facts div { border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
-.facts dt { color: var(--muted); font-size: 14px; }
-.facts dd { margin: 4px 0 0; font-weight: 600; font-size: 18px; }
-
 /* Legal */
 .legal { max-width: 46em; }
 .legal article + article { margin-top: 64px; padding-top: 48px; border-top: 1px solid var(--line); }
@@ -252,7 +246,7 @@ li.card:hover { transform: none; border-color: var(--line); }
 /* Footer */
 /* Footer: mirrors the Countdowns site footer (countdowns-app.com) */
 .site-footer { padding-block: 52px; font-size: 14px; }
-.site-footer .cols { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr)); gap: 40px 64px; align-items: start; }
+.site-footer .cols { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 40px 64px; align-items: start; }
 .site-footer .brand-col .brand { font-size: 16px; font-weight: 850; gap: 12px; color: #fff !important; }
 .site-footer .brand img { width: 40px; height: 40px; border-radius: 8px; }
 .site-footer .made-by { margin: 16px 0 0; font-size: 14px; color: rgba(255, 255, 255, .62); }
@@ -263,8 +257,7 @@ li.card:hover { transform: none; border-color: var(--line); }
 .site-footer .col li a { display: inline-block; padding-block: 7px; line-height: 21px; font-weight: 600; color: #fff !important; text-decoration: none; }
 .site-footer a:hover { color: #a3d8ff !important; text-decoration: underline; text-underline-offset: 4px; }
 @media (max-width: 860px) {
-  .site-footer .cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .site-footer .brand-col { grid-column: 1 / -1; }
+  .site-footer .cols { grid-template-columns: minmax(0, 1fr); }
 }
 
 .draft-note { background: #FBF0D6; color: #5C4300; font-size: 14px; text-align: center; padding: 8px var(--gutter); }

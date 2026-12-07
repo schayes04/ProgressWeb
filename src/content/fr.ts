@@ -187,32 +187,6 @@ const content: SiteContent = {
     contactBody: 'Écrivez à support@shayesapps.com pour vos questions, bugs ou idées. Nous lisons chaque message et répondons sous quelques jours.',
   },
 
-  press: {
-    meta: {
-      title: 'Kit presse Progrès : suivi d’objectifs et d’habitudes',
-      description: 'Téléchargez le kit presse de Progrès avec l’icône et des captures d’écran, et retrouvez l’essentiel sur Progrès 9 pour iPhone, iPad et Mac.',
-    },
-    h1: 'Kit presse',
-    intro: 'Tout ce qu’il vous faut pour parler de Progrès. Pour le reste, contactez-nous.',
-    facts: [
-      { label: 'Développeur', value: 'Shayes Apps' },
-      { label: 'Plateformes', value: 'iPhone, iPad et Mac' },
-      { label: 'Configuration requise', value: 'iOS 17 ou macOS 14' },
-      { label: 'Dernière version', value: 'Progrès 9' },
-      { label: 'Langues', value: '10' },
-      { label: 'Catégorie', value: 'Productivité' },
-    ],
-    aboutTitle: 'À propos de Progrès',
-    about: [
-      'Progrès (Progress en anglais) est une app de suivi d’objectifs et d’habitudes pour iPhone, iPad et Mac. Elle suit tout ce qui se compte, de l’épargne aux livres, des kilomètres aux séances de sport, et montre d’un coup d’œil le chemin parcouru.',
-      'Progrès 9 apporte les prévisions d’objectifs, qui indiquent votre rythme, si vous êtes dans les temps et le jour où vous aurez terminé, ainsi que des dates limites qui calculent combien en faire chaque jour. Progrès est développé par Shayes Apps, à qui l’on doit aussi Countdowns et Recurrence.',
-    ],
-    kitTitle: 'Télécharger le kit presse',
-    kitBody: 'L’icône de l’app, une bannière et des captures d’écran, avec et sans cadre, dans un fichier zip (version anglaise de l’app).',
-    kitLink: 'Télécharger le kit presse (zip)',
-    contactTitle: 'Contact presse',
-    contactBody: 'support@shayesapps.com',
-  },
 
   demo: {
     savings: 'Épargne de précaution',

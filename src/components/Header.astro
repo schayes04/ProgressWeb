@@ -9,12 +9,9 @@ interface Props { locale: Locale; pageKey?: PageKey; variant: 'dark' | 'light' }
 const { locale, pageKey, variant } = Astro.props;
 const ui = UI[locale];
 const current = (key: PageKey) => (pageKey === key ? 'page' : undefined);
-// Kept to what a first-time visitor looks for, like the Countdowns site. Press
-// and policies are in the footer.
-const links: { key: PageKey; label: string }[] = [
-  { key: 'features', label: ui.nav.features },
-  { key: 'support', label: ui.nav.support },
-];
+// Like the Countdowns site: the features, then the press kit zip itself (no
+// press page). The Help Center is in the footer.
+const PRESS_KIT = '/press/Progress_Press_Kit.zip';
 ---
 <header class:list={['site-header', variant === 'dark' ? 'dark' : 'light']}>
   <div class="container bar">
@@ -22,7 +19,8 @@ const links: { key: PageKey; label: string }[] = [
       <Image src={icon} alt="" width={36} height={36} loading="eager" />{ui.appName}
     </a>
     <nav class="nav" aria-label="Main">
-      {links.map((l) => <a href={pathFor(l.key, locale)} aria-current={current(l.key)}>{l.label}</a>)}
+      <a href={pathFor('features', locale)} aria-current={current('features')}>{ui.nav.features}</a>
+      <a href={PRESS_KIT}>{ui.nav.pressKit}</a>
       <details class="lang">
         <summary aria-label={`${ui.language}: ${localeInfo(locale).name}`}>
           <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>

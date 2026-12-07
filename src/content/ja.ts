@@ -187,32 +187,6 @@ const content: SiteContent = {
     contactBody: 'ご質問、不具合の報告、ご意見は support@shayesapps.com までメールでお寄せください。すべてのメッセージに目を通し、数日以内に返信します。',
   },
 
-  press: {
-    meta: {
-      title: 'プレスキット｜プログレス：目標・習慣トラッカー',
-      description: 'プログレスのプレスキット（アプリアイコン、スクリーンショット）をダウンロードできます。iPhone、iPad、Mac用の目標トラッカー、プログレス9の概要も掲載しています。',
-    },
-    h1: 'プレスキット',
-    intro: 'プログレスを紹介していただくために必要なものをそろえました。そのほかのご用件はお問い合わせください。',
-    facts: [
-      { label: '開発元', value: 'Shayes Apps' },
-      { label: '対応デバイス', value: 'iPhone、iPad、Mac' },
-      { label: '動作環境', value: 'iOS 17以降またはmacOS 14以降' },
-      { label: '最新バージョン', value: 'プログレス9' },
-      { label: '対応言語', value: '10' },
-      { label: 'カテゴリ', value: '仕事効率化' },
-    ],
-    aboutTitle: 'プログレスについて',
-    about: [
-      'プログレス（英語名：Progress）は、iPhone、iPad、Mac用の目標・習慣トラッカーです。貯金や読書、ランニングの距離や筋トレなど、数えられるものなら何でも記録し、ここまでの歩みをひと目で見せてくれます。',
-      'プログレス9では、ペース、順調かどうか、達成する日を示す目標予測と、1日に必要な量を計算する期限機能が加わりました。開発元のShayes Appsは、CountdownsとRecurrenceも手がけています。',
-    ],
-    kitTitle: 'プレスキットをダウンロード',
-    kitBody: 'アプリアイコン、バナー、スクリーンショット（フレームあり・なし）を1つのzipファイルにまとめています。画面は英語版です。',
-    kitLink: 'プレスキットをダウンロード（zip）',
-    contactTitle: 'プレス向けお問い合わせ',
-    contactBody: 'support@shayesapps.com',
-  },
 
   demo: {
     savings: '生活防衛資金',

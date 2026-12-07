@@ -186,32 +186,6 @@ const content: SiteContent = {
     contactBody: '질문, 버그 신고, 아이디어는 support@shayesapps.com으로 보내 주세요. 모든 메시지를 읽고 며칠 안에 답장해 드려요.',
   },
 
-  press: {
-    meta: {
-      title: '프로그레스 보도 자료: 목표·습관 트래커 앱',
-      description: '앱 아이콘과 스크린샷이 담긴 프로그레스 프레스 키트를 내려받고, iPhone, iPad, Mac용 목표 트래커 프로그레스 9의 주요 정보를 확인하세요.',
-    },
-    h1: '보도 자료',
-    intro: '프로그레스를 소개하는 데 필요한 모든 것을 모았어요. 그 밖의 문의는 연락해 주세요.',
-    facts: [
-      { label: '개발사', value: 'Shayes Apps' },
-      { label: '플랫폼', value: 'iPhone, iPad, Mac' },
-      { label: '요구 사항', value: 'iOS 17 이상 또는 macOS 14 이상' },
-      { label: '최신 버전', value: '프로그레스 9' },
-      { label: '지원 언어', value: '10' },
-      { label: '카테고리', value: '생산성' },
-    ],
-    aboutTitle: '프로그레스 소개',
-    about: [
-      '프로그레스(영문명 Progress)는 iPhone, iPad, Mac용 목표·습관 트래커예요. 저축과 독서부터 달리기 거리와 운동까지 셀 수 있는 것이라면 무엇이든 기록하고, 지금까지 얼마나 왔는지 한눈에 보여 줘요.',
-      '프로그레스 9에는 페이스, 순조롭게 가고 있는지, 달성할 날을 보여 주는 목표 예측과, 하루에 얼마나 해야 하는지 계산해 주는 마감일이 새로 추가되었어요. 프로그레스는 Countdowns와 Recurrence를 만든 Shayes Apps가 만들어요.',
-    ],
-    kitTitle: '프레스 키트 내려받기',
-    kitBody: '앱 아이콘, 배너, 기기 프레임이 있는 스크린샷과 없는 스크린샷을 zip 파일 하나에 담았어요. 화면은 영어 버전이에요.',
-    kitLink: '프레스 키트 내려받기(zip)',
-    contactTitle: '언론 문의',
-    contactBody: 'support@shayesapps.com',
-  },
 
   demo: {
     savings: '비상금',

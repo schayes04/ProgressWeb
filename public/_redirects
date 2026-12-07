@@ -22,3 +22,21 @@
 /ru/whats-new/       /ru/features/             301
 /zh-hans/whats-new/  /zh-hans/features/        301
 /zh-hant/whats-new/  /zh-hant/features/        301
+
+# The press page was dropped for a Press Kit link straight to the zip, like the
+# Countdowns site (Dec 2026).
+/press/          /press/Progress_Press_Kit.zip  301
+/en-gb/press/    /press/Progress_Press_Kit.zip  301
+/en-au/press/    /press/Progress_Press_Kit.zip  301
+/en-ca/press/    /press/Progress_Press_Kit.zip  301
+/de/presse/      /press/Progress_Press_Kit.zip  301
+/es/prensa/      /press/Progress_Press_Kit.zip  301
+/es-mx/prensa/   /press/Progress_Press_Kit.zip  301
+/fr/presse/      /press/Progress_Press_Kit.zip  301
+/fr-ca/presse/   /press/Progress_Press_Kit.zip  301
+/pt-br/imprensa/ /press/Progress_Press_Kit.zip  301
+/ja/press/       /press/Progress_Press_Kit.zip  301
+/ko/press/       /press/Progress_Press_Kit.zip  301
+/ru/press/       /press/Progress_Press_Kit.zip  301
+/zh-hans/press/  /press/Progress_Press_Kit.zip  301
+/zh-hant/press/  /press/Progress_Press_Kit.zip  301

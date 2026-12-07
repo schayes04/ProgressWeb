@@ -110,20 +110,6 @@ export interface SupportContent {
   contactBody: string;
 }
 
-export interface PressContent {
-  meta: Meta;
-  h1: string;
-  intro: string;
-  facts: { label: string; value: string }[];
-  aboutTitle: string;
-  about: string[];
-  kitTitle: string;
-  kitBody: string;
-  kitLink: string;
-  contactTitle: string;
-  contactBody: string;
-}
-
 export interface LegalDoc { id: string; title: string; updated: string; sections: { title: string; body: string[] }[] }
 /** Privacy policy and terms of use on one page, like shayesapps.com/policies. */
 export interface PoliciesContent { meta: Meta; h1: string; docs: LegalDoc[] }
@@ -132,7 +118,6 @@ export interface SiteContent {
   home: HomeContent;
   features: FeaturesContent;
   support: SupportContent;
-  press: PressContent;
   demo: DemoContent;
   /** Alt text for each screenshot. */
   screenAlt: Record<ScreenKey, string>;

@@ -187,32 +187,6 @@ const content: SiteContent = {
     contactBody: 'Email support@shayesapps.com with questions, bug reports or ideas. We read every message and reply within a few days.',
   },
 
-  press: {
-    meta: {
-      title: 'Progress Press Kit: Goal & Habit Tracker App',
-      description: 'Download the Progress press kit with the app icon and screenshots, plus key facts about Progress 9, the goal tracker for iPhone, iPad and Mac.',
-    },
-    h1: 'Press kit',
-    intro: 'Everything you need to write about Progress. For anything else, get in touch.',
-    facts: [
-      { label: 'Developer', value: 'Shayes Apps' },
-      { label: 'Platforms', value: 'iPhone, iPad and Mac' },
-      { label: 'Requires', value: 'iOS 17 or macOS 14' },
-      { label: 'Latest version', value: 'Progress 9' },
-      { label: 'Languages', value: '10' },
-      { label: 'Category', value: 'Productivity' },
-    ],
-    aboutTitle: 'About Progress',
-    about: [
-      'Progress is a goal and habit tracker for iPhone, iPad and Mac. It tracks anything you can count, from savings and books to miles and workouts, and shows how far you’ve come at a glance.',
-      'Progress 9 adds goal forecasts, which show your pace, whether you’re on track and the day you’ll finish, and due dates that work out how much to do each day. Progress is made by Shayes Apps, which also makes Countdowns and Recurrence.',
-    ],
-    kitTitle: 'Download the press kit',
-    kitBody: 'The app icon, a banner and screenshots, framed and unframed, in one zip file.',
-    kitLink: 'Download press kit (zip)',
-    contactTitle: 'Press contact',
-    contactBody: 'support@shayesapps.com',
-  },
 
   demo: {
     savings: 'Emergency Fund',

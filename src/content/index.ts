@@ -49,7 +49,6 @@ export const metaFor = (content: SiteContent, key: PageKey): Meta => {
     case 'home': return content.home.meta;
     case 'features': return content.features.meta;
     case 'support': return content.support.meta;
-    case 'press': return content.press.meta;
     case 'policies': return policies.meta;
   }
 };

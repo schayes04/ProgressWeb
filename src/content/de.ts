@@ -186,32 +186,6 @@ const content: SiteContent = {
     contactBody: 'Schreib an support@shayesapps.com – mit Fragen, Fehlern oder Ideen, gern auf Deutsch. Wir lesen jede Nachricht und antworten innerhalb weniger Tage.',
   },
 
-  press: {
-    meta: {
-      title: 'Fortschritt-Pressematerial: Habit Tracker für iPhone',
-      description: 'Lade das Pressematerial zu Fortschritt mit App-Symbol und Screenshots und lies die wichtigsten Fakten zu Fortschritt 9 für iPhone, iPad und Mac.',
-    },
-    h1: 'Pressematerial',
-    intro: 'Alles, was du brauchst, um über Fortschritt zu schreiben. Für alles andere melde dich bei uns.',
-    facts: [
-      { label: 'Entwickler', value: 'Shayes Apps' },
-      { label: 'Plattformen', value: 'iPhone, iPad und Mac' },
-      { label: 'Voraussetzung', value: 'iOS 17 oder macOS 14' },
-      { label: 'Aktuelle Version', value: 'Fortschritt 9' },
-      { label: 'Sprachen', value: '10' },
-      { label: 'Kategorie', value: 'Produktivität' },
-    ],
-    aboutTitle: 'Über Fortschritt',
-    about: [
-      'Fortschritt (im englischen App Store „Progress“) ist ein Ziel- und Habit-Tracker für iPhone, iPad und Mac. Die App verfolgt alles, was sich zählen lässt – von Erspartem und Büchern bis zu Kilometern und Workouts – und zeigt auf einen Blick, wie weit man schon gekommen ist.',
-      'Fortschritt 9 bringt Zielprognosen, die Tempo, Vorsprung oder Rückstand und den Tag der Zielerreichung zeigen, sowie Stichtage, für die die App ausrechnet, wie viel jeden Tag zu tun ist. Fortschritt stammt von Shayes Apps, dem Entwickler von Countdowns und Recurrence.',
-    ],
-    kitTitle: 'Pressematerial herunterladen',
-    kitBody: 'App-Symbol, Banner und Screenshots, mit und ohne Rahmen, in einer ZIP-Datei (englische Version der App).',
-    kitLink: 'Pressematerial laden (ZIP)',
-    contactTitle: 'Pressekontakt',
-    contactBody: 'support@shayesapps.com',
-  },
 
   demo: {
     savings: 'Notgroschen',

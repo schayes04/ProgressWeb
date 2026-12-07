@@ -188,32 +188,6 @@ const content: SiteContent = {
     contactBody: 'Escreva para support@shayesapps.com com dúvidas, relatos de bugs ou ideias. Lemos todas as mensagens e respondemos em poucos dias.',
   },
 
-  press: {
-    meta: {
-      title: 'Kit de imprensa do Progresso: app de metas e hábitos',
-      description: 'Baixe o kit de imprensa do Progresso com o ícone e capturas de tela, e veja os principais fatos sobre o Progresso 9 para iPhone, iPad e Mac.',
-    },
-    h1: 'Kit de imprensa',
-    intro: 'Tudo o que você precisa para escrever sobre o Progresso. Para qualquer outra coisa, fale com a gente.',
-    facts: [
-      { label: 'Desenvolvedor', value: 'Shayes Apps' },
-      { label: 'Plataformas', value: 'iPhone, iPad e Mac' },
-      { label: 'Requer', value: 'iOS 17 ou macOS 14' },
-      { label: 'Versão mais recente', value: 'Progresso 9' },
-      { label: 'Idiomas', value: '10' },
-      { label: 'Categoria', value: 'Produtividade' },
-    ],
-    aboutTitle: 'Sobre o Progresso',
-    about: [
-      'O Progresso (Progress, em inglês) é um app de metas e hábitos para iPhone, iPad e Mac. Ele acompanha tudo o que dá para contar, de dinheiro guardado e livros a quilômetros e treinos, e mostra num relance o quanto você já avançou.',
-      'O Progresso 9 traz as previsões de metas, que mostram seu ritmo, se você está em dia e o dia em que vai terminar, e as datas limite, que calculam quanto fazer por dia. O Progresso é feito pela Shayes Apps, que também faz o Countdowns e o Recurrence.',
-    ],
-    kitTitle: 'Baixe o kit de imprensa',
-    kitBody: 'O ícone do app, um banner e capturas de tela, com e sem moldura, num único arquivo zip (versão em inglês do app).',
-    kitLink: 'Baixar kit de imprensa (zip)',
-    contactTitle: 'Contato para imprensa',
-    contactBody: 'support@shayesapps.com',
-  },
 
   demo: {
     savings: 'Reserva de emergência',

@@ -4,17 +4,17 @@
 
 import { LOCALES, DEFAULT_LOCALE, localeInfo, type Locale } from './locales';
 
-export type PageKey = 'home' | 'features' | 'support' | 'press' | 'policies';
+export type PageKey = 'home' | 'features' | 'support' | 'policies';
 
-export const PAGE_KEYS: PageKey[] = ['home', 'features', 'support', 'press', 'policies'];
+export const PAGE_KEYS: PageKey[] = ['home', 'features', 'support', 'policies'];
 
 type Section = Exclude<PageKey, 'home' | 'policies'>;
 
-const EN: Record<Section, string> = { features: 'features', support: 'support', press: 'press' };
-const DE: Record<Section, string> = { features: 'funktionen', support: 'hilfe', press: 'presse' };
-const ES: Record<Section, string> = { features: 'funciones', support: 'ayuda', press: 'prensa' };
-const FR: Record<Section, string> = { features: 'fonctionnalites', support: 'aide', press: 'presse' };
-const PT_BR: Record<Section, string> = { features: 'recursos', support: 'ajuda', press: 'imprensa' };
+const EN: Record<Section, string> = { features: 'features', support: 'support' };
+const DE: Record<Section, string> = { features: 'funktionen', support: 'hilfe' };
+const ES: Record<Section, string> = { features: 'funciones', support: 'ayuda' };
+const FR: Record<Section, string> = { features: 'fonctionnalites', support: 'aide' };
+const PT_BR: Record<Section, string> = { features: 'recursos', support: 'ajuda' };
 
 const SLUGS: Record<Locale, Record<Section, string>> = {
   'en-US': EN, 'en-GB': EN, 'en-AU': EN, 'en-CA': EN,

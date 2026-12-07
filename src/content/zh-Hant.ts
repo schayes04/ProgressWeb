@@ -188,32 +188,6 @@ const content: SiteContent = {
     contactBody: '如有問題、錯誤回報或建議，請寄電子郵件至 support@shayesapps.com。我們會閱讀每一封郵件，並在幾天內回覆。',
   },
 
-  press: {
-    meta: {
-      title: '「進度」媒體資料：目標管理與習慣養成 App',
-      description: '下載「進度」媒體資料包，內含 App 圖像和螢幕截圖，並了解「進度」9 的重點資訊。「進度」是適用於 iPhone、iPad 和 Mac 的目標管理 App。',
-    },
-    h1: '媒體資料',
-    intro: '報導「進度」需要的所有資料都在這裡。如有其他需要，請與我們聯絡。',
-    facts: [
-      { label: '開發者', value: 'Shayes Apps' },
-      { label: '平台', value: 'iPhone、iPad 和 Mac' },
-      { label: '系統需求', value: 'iOS 17 或 macOS 14 以上版本' },
-      { label: '最新版本', value: '「進度」9' },
-      { label: '語言', value: '10' },
-      { label: '類別', value: '生產力' },
-    ],
-    aboutTitle: '關於「進度」',
-    about: [
-      '「進度」（英文名稱 Progress）是一款適用於 iPhone、iPad 和 Mac 的目標管理與習慣養成 App。它能記錄一切可以計數的事，從存錢、閱讀到跑步里程和健身，讓你一眼看出自己已經走了多遠。',
-      '「進度」9 新增了目標預測和截止日期：前者會顯示你的速度、是否如期進行，以及哪天能完成；後者會算出每天需要完成多少。「進度」由 Shayes Apps 開發，這家開發者也推出了 Countdowns 和 Recurrence。',
-    ],
-    kitTitle: '下載媒體資料包',
-    kitBody: 'App 圖像、橫幅和螢幕截圖（有外框和無外框），打包成一個 zip 檔案。螢幕截圖為英文版 App。',
-    kitLink: '下載媒體資料包（zip）',
-    contactTitle: '媒體聯絡',
-    contactBody: 'support@shayesapps.com',
-  },
 
   demo: {
     savings: '緊急預備金',

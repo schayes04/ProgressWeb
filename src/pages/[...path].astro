@@ -3,7 +3,6 @@ import Base from '../layouts/Base.astro';
 import Home from '../views/Home.astro';
 import Features from '../views/Features.astro';
 import Support from '../views/Support.astro';
-import Press from '../views/Press.astro';
 import Policies from '../views/Policies.astro';
 import { allRoutes, pathFor, type PageKey } from '../i18n/routes';
 import type { Locale } from '../i18n/locales';
@@ -25,8 +24,7 @@ const meta = metaFor(c, pageKey);
 const ui = UI[locale];
 
 const SECTION_NAMES: Record<Exclude<PageKey, 'home'>, string> = {
-  features: ui.nav.features, support: ui.nav.support,
-  press: ui.nav.press, policies: ui.footer.policies,
+  features: ui.nav.features, support: ui.nav.support, policies: ui.footer.policies,
 };
 const jsonLd: object[] = [organizationJsonLd()];
 if (pageKey === 'home' || pageKey === 'features') jsonLd.push(appJsonLd(locale, meta.description));
@@ -41,6 +39,5 @@ if (pageKey !== 'home') {
   {pageKey === 'home' && <Home locale={locale} c={c} />}
   {pageKey === 'features' && <Features locale={locale} c={c} />}
   {pageKey === 'support' && <Support locale={locale} c={c} />}
-  {pageKey === 'press' && <Press locale={locale} c={c} />}
   {pageKey === 'policies' && <Policies locale={locale} />}
 </Base>

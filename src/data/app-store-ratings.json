@@ -1,0 +1,19 @@
+{
+  "checked": "2026-12-07",
+  "ratings": {
+    "us": { "average": 4.76579, "count": 918 },
+    "gb": { "average": 4.52475, "count": 101 },
+    "au": { "average": 4.69332, "count": 75 },
+    "ca": { "average": 4.72656, "count": 128 },
+    "de": { "average": 4.67272, "count": 55 },
+    "es": { "average": 3.90909, "count": 11 },
+    "mx": { "average": 4.75, "count": 16 },
+    "fr": { "average": 4.79487, "count": 39 },
+    "jp": { "average": 4.88235, "count": 17 },
+    "kr": { "average": 4.5, "count": 16 },
+    "br": { "average": 4.92856, "count": 42 },
+    "ru": { "average": 4.84211, "count": 38 },
+    "cn": { "average": 4.89855, "count": 69 },
+    "tw": { "average": 4.91667, "count": 12 }
+  }
+}

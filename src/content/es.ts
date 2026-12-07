@@ -15,7 +15,7 @@ const content: SiteContent = {
     heroAccent: 'qué día los cumplirás',
     heroAfter: '',
     intro: 'Cumple este año los objetivos que te propongas. Progreso lleva la cuenta de todo lo que se pueda contar: ahorros, libros, kilómetros, entrenamientos, hábitos… y te enseña de un vistazo cuánto has avanzado.',
-    facts: ['Widgets en la pantalla de inicio y de bloqueo', 'Sincronización con iCloud', 'En 10 idiomas'],
+    heroChips: { savings: 'Ahorro', debt: 'Deudas', reading: 'Lectura', running: 'Correr', water: 'Agua', weight: 'Peso', habits: 'Hábitos' },
     forecastKicker: 'Previsiones y fechas límite',
     forecastTitle: 'Sabrás cada día si vas a tiempo',
     forecastBody: 'Ponle fecha límite a un objetivo y Progreso calcula cuánto necesitas cada día. Ve añadiendo registros sobre la marcha y comprueba si llevas adelanto o retraso y cuándo terminarás.',

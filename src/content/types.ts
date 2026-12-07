@@ -56,14 +56,16 @@ export interface DemoContent {
   listLabel: string;
 }
 
+export type HeroChip = 'savings' | 'debt' | 'reading' | 'running' | 'water' | 'weight' | 'habits';
+
 export interface HomeContent {
   meta: Meta;
   heroBefore: string;
   heroAccent: string;
   heroAfter: string;
   intro: string;
-  /** Short facts under the hero buttons. */
-  facts: string[];
+  /** Chips under the download badge naming things people track, each drawn with its own icon. */
+  heroChips: Record<HeroChip, string>;
   /** The goal forecasts and due dates section. */
   forecastKicker: string;
   forecastTitle: string;

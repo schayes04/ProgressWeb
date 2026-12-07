@@ -29,7 +29,7 @@ export const alternatesFor = (key: PageKey, locale: Locale): Alternate[] => {
 
 const PUBLISHER = { '@type': 'Organization', name: 'Shayes Apps', url: 'https://shayesapps.com/' };
 
-/** JSON-LD for the app itself. No aggregateRating, since the page shows no ratings. */
+/** JSON-LD for the app itself. No aggregateRating: the rating the home page shows is the App Store's, and Google's review snippet rules exclude ratings gathered on another site. */
 export const appJsonLd = (locale: Locale, description: string) => ({
   '@context': 'https://schema.org',
   '@type': 'MobileApplication',

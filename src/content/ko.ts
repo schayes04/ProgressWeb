@@ -15,7 +15,7 @@ const content: SiteContent = {
     heroAccent: '달성할 날',
     heroAfter: '까지 알려 주는 목표 트래커',
     intro: '올해 세운 목표, 올해 안에 이뤄 보세요. 프로그레스는 저축과 독서부터 달리기 거리와 운동까지 셀 수 있는 것이라면 무엇이든 기록하고, 지금까지 얼마나 왔는지 한눈에 보여 줘요.',
-    facts: ['홈 화면 및 잠금 화면 위젯', 'iCloud 동기화', '10개 언어 지원'],
+    heroChips: { savings: '저축', debt: '빚 갚기', reading: '독서', running: '달리기', water: '물 마시기', weight: '몸무게', habits: '습관' },
     forecastKicker: '목표 예측과 마감일',
     forecastTitle: '순조롭게 가고 있는지 매일 확인하세요',
     forecastBody: '목표에 마감일을 정하면 프로그레스가 하루에 필요한 양을 계산해요. 그때그때 기록하면 앞서 있는지 뒤처져 있는지, 언제 달성할지 알 수 있어요.',

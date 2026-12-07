@@ -16,7 +16,7 @@ const content: SiteContent = {
     heroAccent: 'le jour où vous les atteindrez',
     heroAfter: '',
     intro: 'Cette année, atteignez les objectifs que vous vous êtes fixés. Progrès suit tout ce qui se compte, de l’épargne aux livres lus, des kilomètres aux séances de sport, et vous montre d’un coup d’œil le chemin parcouru.',
-    facts: ['Widgets sur l’écran d’accueil et l’écran verrouillé', 'Synchronisation avec iCloud', 'En 10 langues'],
+    heroChips: { savings: 'Épargne', debt: 'Dette', reading: 'Lecture', running: 'Course à pied', water: 'Eau', weight: 'Poids', habits: 'Habitudes' },
     forecastKicker: 'Prévisions et dates limites',
     forecastTitle: 'Sachez chaque jour si vous êtes dans les temps',
     forecastBody: 'Donnez une date limite à un objectif : Progrès calcule combien en faire chaque jour. Enregistrez au fur et à mesure pour voir si vous êtes en avance ou en retard, et quand vous aurez terminé.',

@@ -2,7 +2,9 @@
 import AppStoreButton from '../components/AppStoreButton.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Faq from '../components/Faq.astro';
+import HeroChips from '../components/HeroChips.astro';
 import Screen from '../components/Screen.astro';
+import StoreRating from '../components/StoreRating.astro';
 import { pathFor } from '../i18n/routes';
 import { UI } from '../i18n/ui';
 import type { Locale } from '../i18n/locales';
@@ -19,8 +21,8 @@ const ui = UI[locale];
       <p class="eyebrow">{ui.platforms}</p>
       <h1>{h.heroBefore}<em>{h.heroAccent}</em>{h.heroAfter}</h1>
       <p class="lead">{h.intro}</p>
-      <div class="cta-row"><AppStoreButton locale={locale} /></div>
-      <ul class="hero-facts">{h.facts.map((f) => <li>{f}</li>)}</ul>
+      <div class="cta-row"><AppStoreButton locale={locale} /><StoreRating locale={locale} /></div>
+      <HeroChips chips={h.heroChips} />
     </div>
     <div class="hero-shot">
       <Screen screen="list" locale={locale} width={320} eager />

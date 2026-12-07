@@ -16,7 +16,7 @@ const content: SiteContent = {
     heroAccent: '達成する日',
     heroAfter: 'がわかる目標トラッカー',
     intro: '今年立てた目標を、今年のうちに。プログレスは、貯金や読書、ランニングの距離や筋トレなど、数えられるものなら何でも記録し、ここまでの歩みをひと目で見せてくれます。',
-    facts: ['ホーム画面とロック画面のウィジェット', 'iCloudで同期', '10言語に対応'],
+    heroChips: { savings: '貯金', debt: '借金返済', reading: '読書', running: 'ランニング', water: '水分補給', weight: '体重', habits: '習慣' },
     forecastKicker: '目標予測と期限',
     forecastTitle: '順調かどうかが、毎日わかる',
     forecastBody: '目標に期限を設定すると、1日に必要な量をプログレスが計算します。記録するたびに、予定より進んでいるか遅れているか、そしていつ達成できるかがわかります。',

@@ -17,7 +17,7 @@ const content: SiteContent = {
     heroAccent: 'o dia em que você vai chegar lá',
     heroAfter: '',
     intro: 'Bata as metas que você definiu para este ano. O Progresso acompanha tudo o que dá para contar, de dinheiro guardado e livros lidos a quilômetros e treinos, e mostra num relance o quanto você já avançou.',
-    facts: ['Widgets na tela de Início e na tela Bloqueada', 'Sincronização com o iCloud', 'Em 10 idiomas'],
+    heroChips: { savings: 'Juntar dinheiro', debt: 'Quitar dívidas', reading: 'Leitura', running: 'Corrida', water: 'Água', weight: 'Peso', habits: 'Hábitos' },
     forecastKicker: 'Previsões e datas limite',
     forecastTitle: 'Saiba todos os dias se você está no ritmo certo',
     forecastBody: 'Defina uma data limite para a meta e o Progresso calcula quanto você precisa fazer por dia. Registre conforme avança e veja se está adiantado ou atrasado, e quando vai terminar.',

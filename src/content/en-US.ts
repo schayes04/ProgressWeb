@@ -16,7 +16,7 @@ const content: SiteContent = {
     heroAccent: 'the day you’ll finish',
     heroAfter: '',
     intro: 'Hit the goals you set this year. Progress tracks anything you can count, from savings and books to miles and workouts, and shows how far you’ve come at a glance.',
-    facts: ['Home Screen and Lock Screen widgets', 'Syncs with iCloud', 'In 10 languages'],
+    heroChips: { savings: 'Savings', debt: 'Debt payoff', reading: 'Reading', running: 'Running', water: 'Water', weight: 'Weight', habits: 'Habits' },
     forecastKicker: 'Forecasts and due dates',
     forecastTitle: 'Know if you’re on track, every day',
     forecastBody: 'Give a goal a due date and Progress works out how much you need each day. Log as you go, and see whether you’re ahead or behind and when you’ll finish.',

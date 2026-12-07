@@ -17,7 +17,7 @@ const content: SiteContent = {
     heroAccent: '哪天達成目標',
     heroAfter: '的目標管理 App',
     intro: '今年立下的目標，今年就達成。「進度」能記錄一切可以計數的事，從存錢、閱讀到跑步里程和健身，讓你一眼看出自己已經走了多遠。',
-    facts: ['主畫面與鎖定畫面小工具', '透過 iCloud 同步', '支援 10 種語言'],
+    heroChips: { savings: '存錢', debt: '還債', reading: '閱讀', running: '跑步', water: '喝水', weight: '體重', habits: '習慣' },
     forecastKicker: '目標預測與截止日期',
     forecastTitle: '每天都知道自己是否如期進行',
     forecastBody: '替目標設定截止日期，「進度」會算出你每天需要完成多少。隨時記錄，就能看到自己是超前還是落後，以及哪天能完成。',

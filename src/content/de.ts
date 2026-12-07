@@ -15,7 +15,7 @@ const content: SiteContent = {
     heroAccent: 'wann du es schaffst',
     heroAfter: '',
     intro: 'Erreiche die Ziele, die du dir für dieses Jahr gesetzt hast. Fortschritt verfolgt alles, was sich zählen lässt – von Erspartem und gelesenen Büchern bis zu Kilometern und Workouts – und zeigt dir auf einen Blick, wie weit du schon gekommen bist.',
-    facts: ['Widgets für Home- und Sperrbildschirm', 'Synchronisiert über iCloud', 'In 10 Sprachen'],
+    heroChips: { savings: 'Sparen', debt: 'Schulden abbauen', reading: 'Lesen', running: 'Laufen', water: 'Wasser', weight: 'Gewicht', habits: 'Gewohnheiten' },
     forecastKicker: 'Prognosen & Stichtage',
     forecastTitle: 'Jeden Tag wissen, ob du auf Kurs bist',
     forecastBody: 'Gib einem Ziel einen Stichtag, und Fortschritt rechnet aus, wie viel du jeden Tag schaffen musst. Erfasse deine Einträge laufend und sieh, ob du vorne liegst oder aufholen musst und wann du fertig bist.',

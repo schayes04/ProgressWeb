@@ -13,6 +13,8 @@ export interface UiStrings {
   download: string;
   downloadShort: string;
   platforms: string;
+  /** The App Store rating beside the badge. `label` is shown, with the number in bold; `spoken` is read by screen readers instead. */
+  rating: { label: string; spoken: string };
   language: string;
   footer: { explore: string; policies: string; social: string; madeBy: string };
   notFound: { title: string; body: string; home: string };
@@ -28,6 +30,7 @@ const en: UiStrings = {
   download: 'Download on the App Store',
   downloadShort: 'Download',
   platforms: 'For iPhone, iPad and Mac',
+  rating: { label: '{rating} on the App Store', spoken: 'Rated {rating} out of 5 on the App Store' },
   language: 'Language',
   footer: { explore: 'Progress', policies: 'Privacy & terms', social: 'Follow us', madeBy: 'Made by Shayes Apps' },
   notFound: { title: 'Page not found', body: 'The page you were looking for has moved or never existed.', home: 'Go to the home page' },
@@ -44,6 +47,7 @@ const de: UiStrings = {
   download: 'Laden im App Store',
   downloadShort: 'Laden',
   platforms: 'Für iPhone, iPad und Mac',
+  rating: { label: '{rating} im App Store', spoken: 'Im App Store mit {rating} von 5 Sternen bewertet' },
   language: 'Sprache',
   footer: { explore: 'Fortschritt', policies: 'Datenschutz & Nutzungsbedingungen', social: 'Folge uns', madeBy: 'Von Shayes Apps' },
   notFound: { title: 'Seite nicht gefunden', body: 'Die gesuchte Seite wurde verschoben oder existiert nicht.', home: 'Zur Startseite' },
@@ -58,6 +62,7 @@ const es: UiStrings = {
   download: 'Descárgalo en el App Store',
   downloadShort: 'Descargar',
   platforms: 'Para iPhone, iPad y Mac',
+  rating: { label: '{rating} en el App Store', spoken: 'Valoración de {rating} sobre 5 en el App Store' },
   language: 'Idioma',
   footer: { explore: 'Progreso', policies: 'Privacidad y condiciones', social: 'Síguenos', madeBy: 'Hecha por Shayes Apps' },
   notFound: { title: 'Página no encontrada', body: 'La página que buscas se ha movido o nunca ha existido.', home: 'Ir a la página de inicio' },
@@ -68,6 +73,7 @@ const es: UiStrings = {
 const esMX: UiStrings = {
   ...es,
   download: 'Descárgalo en el App Store',
+  rating: { label: '{rating} en el App Store', spoken: 'Calificación de {rating} de 5 en el App Store' },
   footer: { ...es.footer, policies: 'Privacidad y términos' },
   notFound: { title: 'Página no encontrada', body: 'La página que buscas se movió o nunca existió.', home: 'Ir a la página de inicio' },
 };
@@ -79,6 +85,7 @@ const fr: UiStrings = {
   download: 'Télécharger dans l’App Store',
   downloadShort: 'Télécharger',
   platforms: 'Pour iPhone, iPad et Mac',
+  rating: { label: '{rating} dans l’App Store', spoken: 'Noté {rating} sur 5 dans l’App Store' },
   language: 'Langue',
   footer: { explore: 'Progrès', policies: 'Confidentialité et conditions', social: 'Suivez-nous', madeBy: 'Une app Shayes Apps' },
   notFound: { title: 'Page introuvable', body: 'La page que vous cherchez a été déplacée ou n’a jamais existé.', home: 'Aller à l’accueil' },
@@ -93,6 +100,7 @@ const ja: UiStrings = {
   download: 'App Storeからダウンロード',
   downloadShort: 'ダウンロード',
   platforms: 'iPhone・iPad・Mac対応',
+  rating: { label: 'App Store評価 {rating}', spoken: 'App Storeで5点満点中{rating}点の評価' },
   language: '言語',
   footer: { explore: 'プログレス', policies: 'プライバシーと利用規約', social: 'フォローする', madeBy: 'Shayes Apps制作' },
   notFound: { title: 'ページが見つかりません', body: 'お探しのページは移動したか、存在しません。', home: 'ホームへ戻る' },
@@ -107,6 +115,7 @@ const ko: UiStrings = {
   download: 'App Store에서 다운로드',
   downloadShort: '다운로드',
   platforms: 'iPhone, iPad, Mac용',
+  rating: { label: 'App Store 평점 {rating}', spoken: 'App Store 평점 5점 만점에 {rating}점' },
   language: '언어',
   footer: { explore: '프로그레스', policies: '개인정보 처리방침 및 이용 약관', social: '팔로우하기', madeBy: 'Shayes Apps 제작' },
   notFound: { title: '페이지를 찾을 수 없어요', body: '찾으시는 페이지가 이동했거나 존재하지 않아요.', home: '홈으로 가기' },
@@ -121,6 +130,7 @@ const ptBR: UiStrings = {
   download: 'Baixar na App Store',
   downloadShort: 'Baixar',
   platforms: 'Para iPhone, iPad e Mac',
+  rating: { label: '{rating} na App Store', spoken: 'Nota {rating} de 5 na App Store' },
   language: 'Idioma',
   footer: { explore: 'Progresso', policies: 'Privacidade e termos', social: 'Siga a gente', madeBy: 'Feito pela Shayes Apps' },
   notFound: { title: 'Página não encontrada', body: 'A página que você procurava mudou de lugar ou nunca existiu.', home: 'Ir para a página inicial' },
@@ -135,6 +145,7 @@ const ru: UiStrings = {
   download: 'Загрузите в App Store',
   downloadShort: 'Загрузить',
   platforms: 'Для iPhone, iPad и Mac',
+  rating: { label: '{rating} в App Store', spoken: 'Оценка {rating} из 5 в App Store' },
   language: 'Язык',
   footer: { explore: 'Прогресс', policies: 'Конфиденциальность и условия', social: 'Мы в соцсетях', madeBy: 'Разработка Shayes Apps' },
   notFound: { title: 'Страница не найдена', body: 'Страница, которую вы ищете, перемещена или не существует.', home: 'На главную' },
@@ -149,6 +160,7 @@ const zhHans: UiStrings = {
   download: '在 App Store 下载',
   downloadShort: '下载',
   platforms: '适用于 iPhone、iPad 和 Mac',
+  rating: { label: 'App Store 评分 {rating}', spoken: 'App Store 评分 {rating}，满分 5 分' },
   language: '语言',
   footer: { explore: '进度', policies: '隐私与条款', social: '关注我们', madeBy: '由 Shayes Apps 开发' },
   notFound: { title: '找不到页面', body: '你要找的页面已移动或不存在。', home: '返回首页' },
@@ -163,6 +175,7 @@ const zhHant: UiStrings = {
   download: '在 App Store 下載',
   downloadShort: '下載',
   platforms: '適用於 iPhone、iPad 和 Mac',
+  rating: { label: 'App Store 評分 {rating}', spoken: 'App Store 評分 {rating}，滿分 5 分' },
   language: '語言',
   footer: { explore: '進度', policies: '隱私權與條款', social: '追蹤我們', madeBy: '由 Shayes Apps 開發' },
   notFound: { title: '找不到網頁', body: '你要找的網頁已移動或不存在。', home: '回到首頁' },

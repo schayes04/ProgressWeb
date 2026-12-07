@@ -17,7 +17,7 @@ const content: SiteContent = {
     heroAccent: '哪天达成目标',
     heroAfter: '的目标追踪 App',
     intro: '今年定下的目标，今年就实现。“进度”可以记录一切能计数的事，从存钱、读书到跑步里程和健身，让你一眼看清自己已经走了多远。',
-    facts: ['主屏幕和锁定屏幕小组件', '通过 iCloud 同步', '支持 10 种语言'],
+    heroChips: { savings: '存钱', debt: '还债', reading: '阅读', running: '跑步', water: '喝水', weight: '体重', habits: '习惯' },
     forecastKicker: '目标预测与截止日期',
     forecastTitle: '每天都知道自己是否按计划进行',
     forecastBody: '为目标设定截止日期，“进度”会算出你每天需要完成多少。随时记录，就能看到自己是领先还是落后，以及哪天能完成。',

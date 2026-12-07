@@ -31,6 +31,21 @@ English (US) is at the root, and every other locale has a folder: `/en-gb/`, `/e
 
 All 15 locales are published. A locale is published once its copy is registered in `src/content/index.ts`; a new one builds with English copy, marked noindex and left out of the sitemap and hreflang, until it is. Terms, voice and the app's name in each language follow `docs/TRANSLATION_GLOSSARY.md` in the app repo, and each file's header notes its conventions and the App Store search terms it draws on. When the English copy changes, change every language file with it.
 
+## New Year’s resolution pages
+
+The hub (`/new-years-resolutions/`), the guide and one page per goal template live under `resolutions` in each language file, with the copy in `src/content/resolutions/<locale>.ts`. `src/lib/resolutions.ts` holds each template’s numbers (target, due date, reset, quick actions) and fills these tokens per locale at build time, so the copy never hardcodes a currency, unit or year:
+
+| Token | Becomes |
+|---|---|
+| `{year}` | The resolution year: next year from October on |
+| `{money:N}` | N times the locale’s currency scale, in its currency |
+| `{distance:N}` | N miles or kilometres, by locale |
+| `{weight:lb\|kg}` | The pound or kilogram figure, by locale |
+| `{n:N}` | A plain number in the locale’s format |
+| `{date:MM-DD}` | Month and day in the resolution year |
+
+The setup card on each template uses the app’s own Add Tracker wording (`app` in each resolutions file, from the app’s string catalog). The pages join the sitemap like any other route. The article date for the guide is set in `src/lib/seo.ts`.
+
 ## Screenshots
 
 Each screen in `src/content/types.ts` (`ScreenKey`) is looked up in the page's locale folder, then its base language, then `en`. A screen with no capture anywhere is drawn instead, using the app's screenshot demo trackers in the page's language. The captures come from the app's screenshot demo in AppMarketing. To bring in new ones, run

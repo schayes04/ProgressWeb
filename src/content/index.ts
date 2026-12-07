@@ -3,7 +3,7 @@
 // out of sitemaps and hreflang so search engines never see untranslated pages.
 
 import type { Locale } from '../i18n/locales';
-import { isBuilt, type PageKey } from '../i18n/routes';
+import { isBuilt, templateOf, type PageKey } from '../i18n/routes';
 import type { Meta, SiteContent } from './types';
 import enUS from './en-US';
 import policies from './policies';
@@ -50,6 +50,9 @@ export const metaFor = (content: SiteContent, key: PageKey): Meta => {
     case 'features': return content.features.meta;
     case 'support': return content.support.meta;
     case 'policies': return policies.meta;
+    case 'resolutions': return content.resolutions.hub.meta;
+    case 'resolutions-guide': return content.resolutions.guide.meta;
+    default: return content.resolutions.templates[templateOf(key)!].meta;
   }
 };
 

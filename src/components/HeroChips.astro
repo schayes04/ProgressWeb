@@ -1,29 +1,14 @@
 ---
 // Things people track, as chips with line icons in the app icon's colors.
+import GoalIcon from './GoalIcon.astro';
+import { TEMPLATE_KEYS } from '../i18n/routes';
 import type { HeroChip } from '../content/types';
 
 interface Props { chips: Record<HeroChip, string> }
 const { chips } = Astro.props;
-
-// 24px line icons, drawn with a 2px round stroke in the chip's color.
-const ICONS: { key: HeroChip; color: string; paths: string[]; rects?: { x: number; y: number; w: number; h: number; r: number }[] }[] = [
-  { key: 'savings', color: 'blue', rects: [{ x: 3, y: 6, w: 18, h: 13, r: 3 }], paths: ['M16 12.5h2', 'M6 6V5a2 2 0 0 1 2-2h8'] },
-  { key: 'debt', color: 'green', rects: [{ x: 2.5, y: 5, w: 19, h: 14, r: 2.5 }], paths: ['M2.5 10h19', 'M6.5 15h4'] },
-  { key: 'reading', color: 'gold', paths: ['M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z', 'M12 6.5v13'] },
-  { key: 'running', color: 'sky', paths: ['M3 12h4l3-7 4 14 3-7h4'] },
-  { key: 'water', color: 'blue', paths: ['M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z'] },
-  { key: 'weight', color: 'green', rects: [{ x: 3.5, y: 3.5, w: 17, h: 17, r: 4 }], paths: ['M8.5 9a5 5 0 0 1 7 0', 'M12 9.5l1.5-2'] },
-  { key: 'habits', color: 'gold', paths: ['M20 7L9.5 17.5 4 12'] },
-];
 ---
 <ul class="hero-chips">
-  {ICONS.map((icon) => (
-    <li>
-      <svg class={`chip-${icon.color}`} viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
-        {icon.rects?.map((r) => <rect x={r.x} y={r.y} width={r.w} height={r.h} rx={r.r} />)}
-        {icon.paths.map((d) => <path d={d} />)}
-      </svg>
-      {chips[icon.key]}
-    </li>
+  {TEMPLATE_KEYS.map((key) => (
+    <li><GoalIcon goal={key} />{chips[key]}</li>
   ))}
 </ul>

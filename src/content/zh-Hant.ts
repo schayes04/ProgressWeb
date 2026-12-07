@@ -6,6 +6,7 @@
 // Store listing: 目標管理, 習慣養成, 計數器, 存錢計畫, 運動, 體重, 閱讀紀錄.
 
 import type { SiteContent } from './types';
+import resolutions from './resolutions/zh-Hant';
 
 const content: SiteContent = {
   home: {
@@ -188,6 +189,8 @@ const content: SiteContent = {
     contactBody: '如有問題、錯誤回報或建議，請寄電子郵件至 support@shayesapps.com。我們會閱讀每一封郵件，並在幾天內回覆。',
   },
 
+
+  resolutions,
 
   demo: {
     savings: '緊急預備金',

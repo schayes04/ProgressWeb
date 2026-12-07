@@ -1,0 +1,40 @@
+---
+// The guide to keeping New Year's resolutions.
+import PageHead from '../components/PageHead.astro';
+import CtaBand from '../components/CtaBand.astro';
+import RichText from '../components/RichText.astro';
+import TemplateCards from '../components/TemplateCards.astro';
+import { pathFor } from '../i18n/routes';
+import { formatterFor } from '../lib/resolutions';
+import type { Locale } from '../i18n/locales';
+import type { SiteContent } from '../content/types';
+
+interface Props { locale: Locale; c: SiteContent }
+const { locale, c } = Astro.props;
+const { deep } = formatterFor(locale);
+const g = deep(c.resolutions.guide);
+const hub = deep(c.resolutions.hub);
+---
+<PageHead locale={locale} title={g.h1} lead={g.intro} crumbs={[{ name: hub.name, path: pathFor('resolutions', locale) }, { name: g.name, path: pathFor('resolutions-guide', locale) }]} />
+
+<section class="section">
+  <div class="container narrow">
+    <ol class="guide-steps">
+      {g.sections.map((s, i) => (
+        <li>
+          <h2><span class="num" aria-hidden="true">{i + 1}</span>{s.title}</h2>
+          {s.body.map((p) => <p class="prose"><RichText text={p} /></p>)}
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<section class="section soft">
+  <div class="container">
+    <h2>{g.templatesTitle}</h2>
+    <TemplateCards locale={locale} />
+  </div>
+</section>
+
+<CtaBand locale={locale} title={hub.ctaTitle} body={hub.ctaBody} />

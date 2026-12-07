@@ -6,6 +6,7 @@
 // água.
 
 import type { SiteContent } from './types';
+import resolutions from './resolutions/pt-BR';
 
 const content: SiteContent = {
   home: {
@@ -188,6 +189,8 @@ const content: SiteContent = {
     contactBody: 'Escreva para support@shayesapps.com com dúvidas, relatos de bugs ou ideias. Lemos todas as mensagens e respondemos em poucos dias.',
   },
 
+
+  resolutions,
 
   demo: {
     savings: 'Reserva de emergência',

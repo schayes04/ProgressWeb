@@ -4,6 +4,7 @@
 // libros, hucha, deudas, retos diarios.
 
 import type { SiteContent } from './types';
+import resolutions from './resolutions/es';
 
 const content: SiteContent = {
   home: {
@@ -186,6 +187,8 @@ const content: SiteContent = {
     contactBody: 'Escribe a support@shayesapps.com con tus dudas, errores o ideas. Leemos todos los mensajes y respondemos en unos días.',
   },
 
+
+  resolutions,
 
   demo: {
     savings: 'Fondo de emergencia',

@@ -15,6 +15,10 @@ const commonwealth: Swap[] = [
   ['Practice guitar', 'Practise guitar'],
   ['hours practiced', 'hours practised'],
   ['Lose 15 pounds at a steady pace', 'Lose 7 kg at a steady pace'],
+  // New Year's resolution pages
+  ['Practice an instrument', 'Practise an instrument'],
+  ['Progress does this math for you', 'Progress does the maths for you'],
+  ['count toward a', 'count towards a'],
 ];
 
 /** Kilometres instead of miles, as the app shows them in Australia and Canada. */

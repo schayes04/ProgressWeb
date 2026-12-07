@@ -4,11 +4,15 @@ import Home from '../views/Home.astro';
 import Features from '../views/Features.astro';
 import Support from '../views/Support.astro';
 import Policies from '../views/Policies.astro';
-import { allRoutes, pathFor, type PageKey } from '../i18n/routes';
+import Resolutions from '../views/Resolutions.astro';
+import ResolutionGuide from '../views/ResolutionGuide.astro';
+import ResolutionTemplate from '../views/ResolutionTemplate.astro';
+import { allRoutes, pathFor, isResolutionPage, templateOf, type PageKey } from '../i18n/routes';
 import type { Locale } from '../i18n/locales';
 import { UI } from '../i18n/ui';
 import { contentFor, metaFor } from '../content';
-import { appJsonLd, organizationJsonLd, breadcrumbJsonLd } from '../lib/seo';
+import { formatterFor } from '../lib/resolutions';
+import { appJsonLd, articleJsonLd, organizationJsonLd, breadcrumbJsonLd } from '../lib/seo';
 
 export function getStaticPaths() {
   return allRoutes().map(({ locale, key, path }) => ({
@@ -20,24 +24,36 @@ export function getStaticPaths() {
 interface Props { locale: Locale; pageKey: PageKey }
 const { locale, pageKey } = Astro.props;
 const c = contentFor(locale);
+const { fill } = formatterFor(locale);
 const meta = metaFor(c, pageKey);
+const title = fill(meta.title);
+const description = fill(meta.description);
 const ui = UI[locale];
+const goal = templateOf(pageKey);
 
-const SECTION_NAMES: Record<Exclude<PageKey, 'home'>, string> = {
+const SECTION_NAMES: Record<'features' | 'support' | 'policies', string> = {
   features: ui.nav.features, support: ui.nav.support, policies: ui.footer.policies,
 };
+const crumbs = (): { name: string; path: string }[] => {
+  const home = { name: ui.breadcrumbHome, path: pathFor('home', locale) };
+  if (!isResolutionPage(pageKey)) return [home, { name: SECTION_NAMES[pageKey as keyof typeof SECTION_NAMES], path: pathFor(pageKey, locale) }];
+  const r = c.resolutions;
+  const hub = { name: r.hub.name, path: pathFor('resolutions', locale) };
+  if (pageKey === 'resolutions') return [home, hub];
+  const name = pageKey === 'resolutions-guide' ? r.guide.name : r.templates[goal!].name;
+  return [home, hub, { name, path: pathFor(pageKey, locale) }];
+};
 const jsonLd: object[] = [organizationJsonLd()];
-if (pageKey === 'home' || pageKey === 'features') jsonLd.push(appJsonLd(locale, meta.description));
-if (pageKey !== 'home') {
-  jsonLd.push(breadcrumbJsonLd([
-    { name: ui.breadcrumbHome, path: pathFor('home', locale) },
-    { name: SECTION_NAMES[pageKey], path: pathFor(pageKey, locale) },
-  ]));
-}
+if (pageKey === 'home' || pageKey === 'features') jsonLd.push(appJsonLd(locale, description));
+if (pageKey !== 'home') jsonLd.push(breadcrumbJsonLd(crumbs()));
+if (pageKey === 'resolutions-guide') jsonLd.push(articleJsonLd(locale, pageKey, fill(c.resolutions.guide.h1), description));
 ---
-<Base locale={locale} pageKey={pageKey} title={meta.title} description={meta.description} jsonLd={jsonLd}>
+<Base locale={locale} pageKey={pageKey} title={title} description={description} jsonLd={jsonLd}>
   {pageKey === 'home' && <Home locale={locale} c={c} />}
   {pageKey === 'features' && <Features locale={locale} c={c} />}
   {pageKey === 'support' && <Support locale={locale} c={c} />}
   {pageKey === 'policies' && <Policies locale={locale} />}
+  {pageKey === 'resolutions' && <Resolutions locale={locale} c={c} />}
+  {pageKey === 'resolutions-guide' && <ResolutionGuide locale={locale} c={c} />}
+  {goal && <ResolutionTemplate locale={locale} c={c} goal={goal} />}
 </Base>

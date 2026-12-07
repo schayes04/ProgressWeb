@@ -114,11 +114,16 @@ body:lang(zh) .hero h1 em { white-space: nowrap; }
 /* Things people track, under the badge */
 .hero-chips { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; max-width: 640px; padding: 0; margin: 30px 0 0; }
 .hero-chips li { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px 7px 11px; border: 1px solid var(--navy-line); border-radius: 999px; font-size: 15px; line-height: 1.3; color: #E6EEF5; }
-.hero-chips svg { flex: none; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.hero-chips .chip-blue { stroke: #4DA3FF; }
-.hero-chips .chip-green { stroke: #3DD68C; }
-.hero-chips .chip-gold { stroke: #F2BA4C; }
-.hero-chips .chip-sky { stroke: var(--sky); }
+/* Goal icons: line icons in the app icon's colors, brighter on dark bands */
+.goal-icon { flex: none; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.goal-icon.chip-blue { stroke: var(--blue); }
+.goal-icon.chip-green { stroke: var(--green); }
+.goal-icon.chip-gold { stroke: #C98400; }
+.goal-icon.chip-sky { stroke: #2E8FE0; }
+.dark .goal-icon.chip-blue { stroke: #4DA3FF; }
+.dark .goal-icon.chip-green { stroke: #3DD68C; }
+.dark .goal-icon.chip-gold { stroke: #F2BA4C; }
+.dark .goal-icon.chip-sky { stroke: var(--sky); }
 .hero-shot { flex: 1 1 320px; min-width: 0; display: flex; justify-content: center; align-self: flex-end; }
 .hero-shot .phone { width: min(var(--phone-w), 80vw); margin-bottom: -72px; filter: drop-shadow(0 30px 40px rgba(0,0,0,.35)); }
 .after-hero { padding-top: clamp(104px, 12vw, 136px) !important; }
@@ -175,9 +180,9 @@ body:lang(zh) .hero h1 em { white-space: nowrap; }
 .crumbs li:not(:last-child)::after { content: '/'; margin-left: 6px; color: var(--on-dark-quiet); }
 .crumbs a { color: var(--on-dark-muted) !important; text-decoration: none; }
 
-/* Track-anything cards are plain items, not links */
 ul.cards { list-style: none; padding: 0; }
-li.card:hover { transform: none; border-color: var(--line); }
+ul.cards > li { display: flex; }
+ul.cards > li > .card { flex: 1; }
 .more-link { margin-top: 28px; font-weight: 600; }
 .container.narrow > * { max-width: 760px; }
 .version-line { margin-top: 18px; color: var(--on-dark-quiet); font-size: 15px; }
@@ -211,6 +216,42 @@ li.card:hover { transform: none; border-color: var(--line); }
 .goal-chart .line { fill: none; stroke: var(--primary); stroke-width: 2.5; stroke-linejoin: round; }
 .goal-chart .projection { fill: none; stroke: var(--primary); stroke-width: 2; stroke-dasharray: 5 5; }
 .goal-chart .target, .goal-chart .due { stroke: #8E8E93; stroke-width: 1; stroke-dasharray: 2 4; }
+
+/* New Year's resolution pages */
+.page-head .eyebrow { margin-bottom: 10px; }
+.page-head .cta-row { margin-top: 28px; }
+.template-cards .goal-icon { margin-bottom: 12px; }
+.steps { list-style: none; counter-reset: step; padding: 0; margin: 32px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px; }
+.steps li { counter-increment: step; }
+.steps li::before { content: counter(step); display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 700; margin-bottom: 14px; }
+.steps h3 { font-size: 19px; margin-bottom: 8px; }
+.steps p { color: var(--muted); }
+.guide-card { display: grid; gap: 8px; max-width: 760px; padding: clamp(24px, 4vw, 36px); border-radius: var(--radius-lg); background: #fff; border: 1px solid var(--line); color: var(--ink) !important; text-decoration: none; transition: border-color .15s; }
+.guide-card:hover { border-color: var(--blue); }
+.guide-card .kicker { margin: 0; }
+.guide-card strong { font-size: clamp(24px, 3vw, 30px); line-height: 1.15; letter-spacing: -0.02em; }
+.guide-card-body { color: var(--muted); font-size: 18px; }
+.guide-card-link { color: var(--link); font-weight: 600; margin-top: 6px; }
+.guide-steps { list-style: none; padding: 0; margin: 0; display: grid; gap: clamp(36px, 5vw, 48px); }
+.guide-steps h2 { display: flex; align-items: baseline; gap: 14px; font-size: clamp(24px, 3vw, 30px) !important; }
+.guide-steps .num { flex: none; display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--gold); color: var(--ink); font-size: 18px; font-weight: 800; transform: translateY(-3px); }
+.guide-steps .prose { margin-top: 12px; }
+.pace { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 32px 0 0; }
+.pace div { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; }
+.pace dt { color: var(--muted); font-size: 15px; font-weight: 600; }
+.pace dd { margin: 6px 0 0; font-size: clamp(26px, 3.2vw, 34px); font-weight: 800; letter-spacing: -0.02em; color: var(--ink); font-variant-numeric: tabular-nums; }
+body.script-cjk .pace dd { letter-spacing: 0; }
+.variant { margin-top: 40px; padding: 24px 28px; border-radius: var(--radius); background: var(--bg-soft); border-left: 4px solid var(--gold); max-width: 760px; }
+.variant h3 { font-size: 19px; margin-bottom: 8px; }
+.variant p { color: var(--muted); }
+/* The app's Add Tracker screen, drawn: grouped rows as on iPhone (light mode) */
+.setup-card { margin-top: 28px; max-width: 420px; padding: 20px 16px 8px; box-shadow: 0 16px 36px rgba(10, 20, 30, .16); }
+.setup-title { font-size: 17px; font-weight: 600; text-align: center; margin-bottom: 16px; }
+.setup-group { margin: 0 0 14px; background: #fff; border-radius: 12px; padding: 0 16px; }
+.setup-group div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 11px 0; font-size: 16px; }
+.setup-group div + div { border-top: .5px solid #C6C6C8; }
+.setup-group dt { color: #000; }
+.setup-group dd { margin: 0; color: #6C6C70; text-align: right; font-variant-numeric: tabular-nums; }
 
 /* Help Center */
 .help { padding-top: clamp(32px, 5vw, 56px); }

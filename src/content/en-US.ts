@@ -5,6 +5,7 @@
 // Links inside answers use [text](url); email addresses become links on their own.
 
 import type { SiteContent } from './types';
+import resolutions from './resolutions/en-US';
 
 const content: SiteContent = {
   home: {
@@ -187,6 +188,8 @@ const content: SiteContent = {
     contactBody: 'Email support@shayesapps.com with questions, bug reports or ideas. We read every message and reply within a few days.',
   },
 
+
+  resolutions,
 
   demo: {
     savings: 'Emergency Fund',

@@ -1,0 +1,19 @@
+---
+// Links to the resolution templates, each with its goal's icon.
+import GoalIcon from './GoalIcon.astro';
+import { TEMPLATE_KEYS, pathFor, templatePage } from '../i18n/routes';
+import { formatterFor } from '../lib/resolutions';
+import { contentFor } from '../content';
+import type { Locale } from '../i18n/locales';
+import type { TemplateKey } from '../content/types';
+
+interface Props { locale: Locale; except?: TemplateKey }
+const { locale, except } = Astro.props;
+const t = contentFor(locale).resolutions.templates;
+const { fill } = formatterFor(locale);
+---
+<ul class="cards template-cards">
+  {TEMPLATE_KEYS.filter((k) => k !== except).map((k) => (
+    <li><a class="card" href={pathFor(templatePage(k), locale)}><GoalIcon goal={k} size={22} /><strong>{t[k].name}</strong><span>{fill(t[k].card)}</span></a></li>
+  ))}
+</ul>

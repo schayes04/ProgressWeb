@@ -5,6 +5,7 @@
 // fr-CA is derived from this copy (fr-CA.ts).
 
 import type { SiteContent } from './types';
+import resolutions from './resolutions/fr';
 
 const content: SiteContent = {
   home: {
@@ -187,6 +188,8 @@ const content: SiteContent = {
     contactBody: 'Écrivez à support@shayesapps.com pour vos questions, bugs ou idées. Nous lisons chaque message et répondons sous quelques jours.',
   },
 
+
+  resolutions,
 
   demo: {
     savings: 'Épargne de précaution',

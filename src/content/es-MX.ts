@@ -4,6 +4,7 @@
 // contador de hábitos, metas, ahorro, deudas, alcancía, cochinito, retos.
 
 import type { SiteContent } from './types';
+import resolutions from './resolutions/es-MX';
 
 const content: SiteContent = {
   home: {
@@ -186,6 +187,8 @@ const content: SiteContent = {
     contactBody: 'Escribe a support@shayesapps.com con tus dudas, errores o ideas. Leemos todos los mensajes y respondemos en unos días.',
   },
 
+
+  resolutions,
 
   demo: {
     savings: 'Fondo de emergencia',

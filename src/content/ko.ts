@@ -4,6 +4,7 @@
 // 카운터.
 
 import type { SiteContent } from './types';
+import resolutions from './resolutions/ko';
 
 const content: SiteContent = {
   home: {
@@ -186,6 +187,8 @@ const content: SiteContent = {
     contactBody: '질문, 버그 신고, 아이디어는 support@shayesapps.com으로 보내 주세요. 모든 메시지를 읽고 며칠 안에 답장해 드려요.',
   },
 
+
+  resolutions,
 
   demo: {
     savings: '비상금',

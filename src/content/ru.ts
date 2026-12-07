@@ -5,6 +5,7 @@
 // трекер привычек, цели, копилка, долги, книги.
 
 import type { SiteContent } from './types';
+import resolutions from './resolutions/ru';
 
 const content: SiteContent = {
   home: {
@@ -187,6 +188,8 @@ const content: SiteContent = {
     contactBody: 'Пишите на support@shayesapps.com, если у вас есть вопросы, вы нашли ошибку или хотите что-то предложить. Мы читаем каждое письмо и отвечаем в течение нескольких дней.',
   },
 
+
+  resolutions,
 
   demo: {
     savings: 'Подушка безопасности',

@@ -4,6 +4,7 @@
 // Strichliste, Sparziel, Schulden.
 
 import type { SiteContent } from './types';
+import resolutions from './resolutions/de';
 
 const content: SiteContent = {
   home: {
@@ -186,6 +187,8 @@ const content: SiteContent = {
     contactBody: 'Schreib an support@shayesapps.com – mit Fragen, Fehlern oder Ideen, gern auf Deutsch. Wir lesen jede Nachricht und antworten innerhalb weniger Tage.',
   },
 
+
+  resolutions,
 
   demo: {
     savings: 'Notgroschen',

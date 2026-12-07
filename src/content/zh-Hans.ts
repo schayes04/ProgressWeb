@@ -6,6 +6,7 @@
 // 阅读, 体重记录.
 
 import type { SiteContent } from './types';
+import resolutions from './resolutions/zh-Hans';
 
 const content: SiteContent = {
   home: {
@@ -188,6 +189,8 @@ const content: SiteContent = {
     contactBody: '如有问题、错误反馈或建议，请发送邮件至 support@shayesapps.com。我们会阅读每一封邮件，并在几天内回复。',
   },
 
+
+  resolutions,
 
   demo: {
     savings: '应急基金',

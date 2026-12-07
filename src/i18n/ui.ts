@@ -8,8 +8,8 @@ export interface UiStrings {
   /** The app's name in this language, as shown under its icon (CFBundleDisplayName). */
   appName: string;
   skipToContent: string;
-  /** Labels for the main pages. `support` is the Help Center, named as in the app's More tab. `pressKit` links straight to the zip, as on the Countdowns site. */
-  nav: { features: string; support: string; pressKit: string };
+  /** Labels for the main pages. `support` is the Help Center, named as in the app's More tab. `resolutions` is the New Year's resolution tracker, in the top menu as the Countdowns site has its guides. `pressKit` links straight to the zip, as on the Countdowns site. */
+  nav: { features: string; resolutions: string; support: string; pressKit: string };
   download: string;
   downloadShort: string;
   platforms: string;
@@ -27,7 +27,7 @@ export interface UiStrings {
 const en: UiStrings = {
   appName: 'Progress',
   skipToContent: 'Skip to content',
-  nav: { features: 'Features', support: 'Help Center', pressKit: 'Press Kit' },
+  nav: { features: 'Features', resolutions: 'Resolutions', support: 'Help Center', pressKit: 'Press Kit' },
   download: 'Download on the App Store',
   downloadShort: 'Download',
   platforms: 'For iPhone, iPad and Mac',
@@ -44,7 +44,7 @@ const enCommonwealth: UiStrings = { ...en, nav: { ...en.nav, support: 'Help Cent
 const de: UiStrings = {
   appName: 'Fortschritt',
   skipToContent: 'Zum Inhalt springen',
-  nav: { features: 'Funktionen', support: 'Hilfecenter', pressKit: 'Pressemappe' },
+  nav: { features: 'Funktionen', resolutions: 'Neujahrsvorsätze', support: 'Hilfecenter', pressKit: 'Pressemappe' },
   download: 'Laden im App Store',
   downloadShort: 'Laden',
   platforms: 'Für iPhone, iPad und Mac',
@@ -59,7 +59,7 @@ const de: UiStrings = {
 const es: UiStrings = {
   appName: 'Progreso',
   skipToContent: 'Ir al contenido',
-  nav: { features: 'Funciones', support: 'Centro de ayuda', pressKit: 'Kit de prensa' },
+  nav: { features: 'Funciones', resolutions: 'Propósitos', support: 'Centro de ayuda', pressKit: 'Kit de prensa' },
   download: 'Descárgalo en el App Store',
   downloadShort: 'Descargar',
   platforms: 'Para iPhone, iPad y Mac',
@@ -82,7 +82,7 @@ const esMX: UiStrings = {
 const fr: UiStrings = {
   appName: 'Progrès',
   skipToContent: 'Aller au contenu',
-  nav: { features: 'Fonctionnalités', support: 'Centre d’aide', pressKit: 'Kit presse' },
+  nav: { features: 'Fonctionnalités', resolutions: 'Résolutions', support: 'Centre d’aide', pressKit: 'Kit presse' },
   download: 'Télécharger dans l’App Store',
   downloadShort: 'Télécharger',
   platforms: 'Pour iPhone, iPad et Mac',
@@ -97,7 +97,7 @@ const fr: UiStrings = {
 const ja: UiStrings = {
   appName: 'プログレス',
   skipToContent: 'コンテンツへスキップ',
-  nav: { features: '機能', support: 'ヘルプセンター', pressKit: 'プレスキット' },
+  nav: { features: '機能', resolutions: '新年の抱負', support: 'ヘルプセンター', pressKit: 'プレスキット' },
   download: 'App Storeからダウンロード',
   downloadShort: 'ダウンロード',
   platforms: 'iPhone・iPad・Mac対応',
@@ -112,7 +112,7 @@ const ja: UiStrings = {
 const ko: UiStrings = {
   appName: '프로그레스',
   skipToContent: '본문으로 건너뛰기',
-  nav: { features: '기능', support: '도움말 센터', pressKit: '프레스 키트' },
+  nav: { features: '기능', resolutions: '새해 목표', support: '도움말 센터', pressKit: '프레스 키트' },
   download: 'App Store에서 다운로드',
   downloadShort: '다운로드',
   platforms: 'iPhone, iPad, Mac용',
@@ -127,7 +127,7 @@ const ko: UiStrings = {
 const ptBR: UiStrings = {
   appName: 'Progresso',
   skipToContent: 'Pular para o conteúdo',
-  nav: { features: 'Recursos', support: 'Central de ajuda', pressKit: 'Kit de imprensa' },
+  nav: { features: 'Recursos', resolutions: 'Metas de Ano Novo', support: 'Central de ajuda', pressKit: 'Kit de imprensa' },
   download: 'Baixar na App Store',
   downloadShort: 'Baixar',
   platforms: 'Para iPhone, iPad e Mac',
@@ -142,7 +142,7 @@ const ptBR: UiStrings = {
 const ru: UiStrings = {
   appName: 'Прогресс',
   skipToContent: 'Перейти к содержанию',
-  nav: { features: 'Возможности', support: 'Справочный центр', pressKit: 'Пресс-кит' },
+  nav: { features: 'Возможности', resolutions: 'Цели на год', support: 'Справочный центр', pressKit: 'Пресс-кит' },
   download: 'Загрузите в App Store',
   downloadShort: 'Загрузить',
   platforms: 'Для iPhone, iPad и Mac',
@@ -159,7 +159,7 @@ const frCA: UiStrings = { ...fr, nav: { ...fr.nav, pressKit: 'Trousse de presse'
 const zhHans: UiStrings = {
   appName: '进度',
   skipToContent: '跳到正文',
-  nav: { features: '功能', support: '帮助中心', pressKit: '媒体资料' },
+  nav: { features: '功能', resolutions: '新年目标', support: '帮助中心', pressKit: '媒体资料' },
   download: '在 App Store 下载',
   downloadShort: '下载',
   platforms: '适用于 iPhone、iPad 和 Mac',
@@ -174,7 +174,7 @@ const zhHans: UiStrings = {
 const zhHant: UiStrings = {
   appName: '進度',
   skipToContent: '跳至主要內容',
-  nav: { features: '功能', support: '說明中心', pressKit: '媒體資料' },
+  nav: { features: '功能', resolutions: '新年目標', support: '說明中心', pressKit: '媒體資料' },
   download: '在 App Store 下載',
   downloadShort: '下載',
   platforms: '適用於 iPhone、iPad 和 Mac',

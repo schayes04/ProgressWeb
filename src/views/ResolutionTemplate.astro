@@ -1,0 +1,61 @@
+---
+// One resolution template: the goal, how to set it up in the app, the pace it
+// takes, tips, and the other templates.
+import PageHead from '../components/PageHead.astro';
+import AppStoreButton from '../components/AppStoreButton.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Screen from '../components/Screen.astro';
+import SetupCard from '../components/SetupCard.astro';
+import TemplateCards from '../components/TemplateCards.astro';
+import { pathFor, templatePage } from '../i18n/routes';
+import { formatterFor, TEMPLATES } from '../lib/resolutions';
+import type { Locale } from '../i18n/locales';
+import type { SiteContent, TemplateKey } from '../content/types';
+
+interface Props { locale: Locale; c: SiteContent; goal: TemplateKey }
+const { locale, c, goal } = Astro.props;
+const { deep } = formatterFor(locale);
+const t = deep(c.resolutions.templates[goal]);
+const hub = deep(c.resolutions.hub);
+const l = c.resolutions.labels;
+---
+<PageHead locale={locale} kicker={l.kicker} title={t.h1} lead={t.intro} crumbs={[{ name: hub.name, path: pathFor('resolutions', locale) }, { name: t.name, path: pathFor(templatePage(goal), locale) }]}>
+  <div class="cta-row"><AppStoreButton locale={locale} /></div>
+</PageHead>
+
+<section class="section">
+  <div class="container split top">
+    <div>
+      <h2>{l.setupTitle}</h2>
+      <p class="prose">{t.setup}</p>
+      <SetupCard locale={locale} goal={goal} />
+    </div>
+    <div class="shot"><Screen screen={TEMPLATES[goal].screen} locale={locale} width={300} /></div>
+  </div>
+</section>
+
+<section class="section soft">
+  <div class="container">
+    <h2>{l.paceTitle}</h2>
+    <dl class="pace">{t.pace.map((p) => <div><dt>{p.label}</dt><dd>{p.value}</dd></div>)}</dl>
+    <p class="sub">{t.paceNote}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2>{l.tipsTitle}</h2>
+    <div class="points">{t.tips.map((p) => <div><h3>{p.title}</h3><p>{p.body}</p></div>)}</div>
+    <div class="variant"><h3>{t.variant.title}</h3><p>{t.variant.body}</p></div>
+  </div>
+</section>
+
+<section class="section soft">
+  <div class="container">
+    <h2>{l.moreTitle}</h2>
+    <TemplateCards locale={locale} except={goal} />
+    <p class="more-link"><a href={pathFor('resolutions-guide', locale)}>{l.guideLink} →</a></p>
+  </div>
+</section>
+
+<CtaBand locale={locale} title={hub.ctaTitle} body={hub.ctaBody} />

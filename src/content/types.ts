@@ -114,10 +114,114 @@ export interface LegalDoc { id: string; title: string; updated: string; sections
 /** Privacy policy and terms of use on one page, like shayesapps.com/policies. */
 export interface PoliciesContent { meta: Meta; h1: string; docs: LegalDoc[] }
 
+/** The resolution templates, one per thing people track (the home hero's chips). */
+export type TemplateKey = 'savings' | 'debt' | 'reading' | 'running' | 'water' | 'weight' | 'habits';
+
+/**
+ * The app's own words for the Add Tracker screen, copied from Localizable.xcstrings
+ * in the app repo (es-MX uses es-419), so a template reads like the screen it describes.
+ */
+export interface AppTerms {
+  /** addTrackerTitle */
+  addTracker: string;
+  /** addTrackerName, unitTitle, addTrackerInitialValue, addTrackerTargetValue */
+  name: string;
+  unit: string;
+  initialValue: string;
+  targetValue: string;
+  /** addTrackerDueDate (the Timeframe row once a due date is picked) and addTrackerStartDate */
+  dueDate: string;
+  start: string;
+  /** resetTitle (the Timeframe row once a reset is picked), resetDaily, resetWeekly */
+  resets: string;
+  daily: string;
+  weekly: string;
+  /** addTrackerQuickActions, and quickActionAdd with {amount} for %@ */
+  quickActions: string;
+  addAmount: string;
+  /** unitBooks, unitGlasses, unitWorkouts, unitMiles, unitKilometers, unitPounds, unitKilograms */
+  units: { books: string; glasses: string; workouts: string; mile: string; kilometer: string; pound: string; kilogram: string };
+  /** Tracker names from onboarding: onboardingTrackerSavings, …DebtPaidOff, …BooksRead, …Water, …Workouts */
+  trackers: { savings: string; debt: string; books: string; water: string; workouts: string };
+}
+
+/**
+ * Copy can carry tokens that are filled in for the locale at build time
+ * (src/lib/resolutions.ts): {year} for the resolution year, {money:5000} in the
+ * locale's currency (scaled like the app's onboarding), {distance:1000} in miles
+ * or kilometres, {weight:15|7} as pounds or kilograms, {n:2920} as a number and
+ * {date:12-31} as a month and day.
+ */
+export interface ResolutionTemplate {
+  meta: Meta;
+  /** Short name for breadcrumbs and links: "Save money". */
+  name: string;
+  /** One line under the name on the template cards. */
+  card: string;
+  h1: string;
+  intro: string;
+  /** How the tracker in the setup card is set up, and why. */
+  setup: string;
+  /** What the goal takes, as three label and value pairs. */
+  pace: { label: string; value: string }[];
+  paceNote: string;
+  tips: Point[];
+  /** Another way to set up the same resolution. */
+  variant: Point;
+}
+
+export interface ResolutionsContent {
+  /** The landing page: the resolution tracker. */
+  hub: {
+    meta: Meta;
+    /** Breadcrumb and link name: "New Year’s resolutions". */
+    name: string;
+    h1: string;
+    intro: string;
+    whyTitle: string;
+    whyBody: string;
+    benefits: Point[];
+    templatesTitle: string;
+    templatesIntro: string;
+    stepsTitle: string;
+    steps: Point[];
+    guideKicker: string;
+    guideTitle: string;
+    guideBody: string;
+    guideLink: string;
+    faqTitle: string;
+    faq: Faq[];
+    ctaTitle: string;
+    ctaBody: string;
+  };
+  /** The guide to keeping resolutions. Paragraphs may hold [text](url) links. */
+  guide: {
+    meta: Meta;
+    name: string;
+    h1: string;
+    intro: string;
+    sections: { title: string; body: string[] }[];
+    templatesTitle: string;
+  };
+  templates: Record<TemplateKey, ResolutionTemplate>;
+  /** Headings shared by the template pages. */
+  labels: {
+    kicker: string;
+    setupTitle: string;
+    paceTitle: string;
+    tipsTitle: string;
+    moreTitle: string;
+    /** Link from a template page to the guide. */
+    guideLink: string;
+  };
+  app: AppTerms;
+}
+
 export interface SiteContent {
   home: HomeContent;
   features: FeaturesContent;
   support: SupportContent;
+  resolutions: ResolutionsContent;
   demo: DemoContent;
   /** Alt text for each screenshot. */
   screenAlt: Record<ScreenKey, string>;

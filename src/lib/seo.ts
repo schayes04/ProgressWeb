@@ -62,3 +62,19 @@ export const breadcrumbJsonLd = (items: { name: string; path: string }[]) => ({
   '@type': 'BreadcrumbList',
   itemListElement: items.map((item, i) => ({ '@type': 'ListItem', position: i + 1, name: item.name, item: absolute(item.path) })),
 });
+
+/** JSON-LD for a guide. Published with the resolution push (Dec 2026); bump dateModified when the copy changes. */
+export const articleJsonLd = (locale: Locale, key: PageKey, headline: string, description: string) => ({
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline,
+  description,
+  inLanguage: localeInfo(locale).htmlLang,
+  url: absolute(pathFor(key, locale)),
+  mainEntityOfPage: absolute(pathFor(key, locale)),
+  image: absolute(`/og/${locale}.png`),
+  datePublished: '2026-12-07',
+  dateModified: '2026-12-07',
+  author: PUBLISHER,
+  publisher: { ...PUBLISHER, logo: { '@type': 'ImageObject', url: absolute('/icon-512.png') } },
+});

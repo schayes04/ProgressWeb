@@ -1,0 +1,67 @@
+---
+// The New Year's resolution tracker: the landing page for the resolution push.
+import PageHead from '../components/PageHead.astro';
+import AppStoreButton from '../components/AppStoreButton.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Faq from '../components/Faq.astro';
+import Screen from '../components/Screen.astro';
+import TemplateCards from '../components/TemplateCards.astro';
+import { pathFor } from '../i18n/routes';
+import { formatterFor } from '../lib/resolutions';
+import type { Locale } from '../i18n/locales';
+import type { SiteContent } from '../content/types';
+
+interface Props { locale: Locale; c: SiteContent }
+const { locale, c } = Astro.props;
+const h = formatterFor(locale).deep(c.resolutions.hub);
+const guide = c.resolutions.guide;
+---
+<PageHead locale={locale} title={h.h1} lead={h.intro} crumbs={[{ name: h.name, path: pathFor('resolutions', locale) }]}>
+  <div class="cta-row"><AppStoreButton locale={locale} /></div>
+</PageHead>
+
+<section class="section">
+  <div class="container split">
+    <div>
+      <h2>{h.whyTitle}</h2>
+      <p class="prose">{h.whyBody}</p>
+      <div class="points two">{h.benefits.map((p) => <div><h3>{p.title}</h3><p>{p.body}</p></div>)}</div>
+    </div>
+    <div class="shot"><Screen screen="list" locale={locale} width={300} /></div>
+  </div>
+</section>
+
+<section class="section soft" id="templates">
+  <div class="container">
+    <h2>{h.templatesTitle}</h2>
+    <p class="sub">{h.templatesIntro}</p>
+    <TemplateCards locale={locale} />
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2>{h.stepsTitle}</h2>
+    <ol class="steps">{h.steps.map((s) => <li><h3>{s.title}</h3><p>{s.body}</p></li>)}</ol>
+  </div>
+</section>
+
+<section class="section soft">
+  <div class="container">
+    <a class="guide-card" href={pathFor('resolutions-guide', locale)}>
+      <span class="kicker">{h.guideKicker}</span>
+      <strong>{guide.h1}</strong>
+      <span class="guide-card-body">{h.guideBody}</span>
+      <span class="guide-card-link">{h.guideLink} →</span>
+    </a>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container narrow">
+    <h2>{h.faqTitle}</h2>
+    <Faq items={h.faq} />
+  </div>
+</section>
+
+<CtaBand locale={locale} title={h.ctaTitle} body={h.ctaBody} />

@@ -5,6 +5,7 @@
 // 借金返済, 読書, 筋トレ, 記録, グラフ.
 
 import type { SiteContent } from './types';
+import resolutions from './resolutions/ja';
 
 const content: SiteContent = {
   home: {
@@ -187,6 +188,8 @@ const content: SiteContent = {
     contactBody: 'ご質問、不具合の報告、ご意見は support@shayesapps.com までメールでお寄せください。すべてのメッセージに目を通し、数日以内に返信します。',
   },
 
+
+  resolutions,
 
   demo: {
     savings: '生活防衛資金',

@@ -2,15 +2,16 @@
 import { Image } from 'astro:assets';
 import icon from '../assets/brand/icon.png';
 import { LOCALES, localeInfo, appStoreUrl, type Locale } from '../i18n/locales';
-import { pathFor, isBuilt, type PageKey } from '../i18n/routes';
+import { pathFor, isBuilt, isResolutionPage, type PageKey } from '../i18n/routes';
 import { UI } from '../i18n/ui';
 
 interface Props { locale: Locale; pageKey?: PageKey; variant: 'dark' | 'light' }
 const { locale, pageKey, variant } = Astro.props;
 const ui = UI[locale];
 const current = (key: PageKey) => (pageKey === key ? 'page' : undefined);
-// Like the Countdowns site: the features, then the press kit zip itself (no
-// press page). The Help Center is in the footer.
+// Like the Countdowns site: the features, the guides (here the New Year's
+// resolution pages, as Countdowns links its ideas), then the press kit zip
+// itself (no press page). The Help Center is in the footer.
 const PRESS_KIT = '/press/Progress_Press_Kit.zip';
 ---
 <header class:list={['site-header', variant === 'dark' ? 'dark' : 'light']}>
@@ -20,6 +21,7 @@ const PRESS_KIT = '/press/Progress_Press_Kit.zip';
     </a>
     <nav class="nav" aria-label="Main">
       <a href={pathFor('features', locale)} aria-current={current('features')}>{ui.nav.features}</a>
+      <a href={pathFor('resolutions', locale)} aria-current={pageKey === 'resolutions' ? 'page' : isResolutionPage(pageKey) ? 'true' : undefined}>{ui.nav.resolutions}</a>
       <a href={PRESS_KIT}>{ui.nav.pressKit}</a>
       <details class="lang">
         <summary aria-label={`${ui.language}: ${localeInfo(locale).name}`}>

@@ -1,0 +1,21 @@
+---
+// The app's Add Tracker screen, drawn with a template's values in the app's own
+// words, so the page shows exactly what to enter.
+import { formatterFor } from '../lib/resolutions';
+import { contentFor } from '../content';
+import type { Locale } from '../i18n/locales';
+import type { TemplateKey } from '../content/types';
+
+interface Props { locale: Locale; goal: TemplateKey }
+const { locale, goal } = Astro.props;
+const c = contentFor(locale);
+const groups = formatterFor(locale).setupRows(goal, c.resolutions.app, c.demo);
+---
+<div class="app-card setup-card" role="group" aria-label={c.resolutions.app.addTracker}>
+  <p class="setup-title">{c.resolutions.app.addTracker}</p>
+  {groups.map((rows) => (
+    <dl class="setup-group">
+      {rows.map((r) => <div><dt>{r.label}</dt><dd>{r.value}</dd></div>)}
+    </dl>
+  ))}
+</div>

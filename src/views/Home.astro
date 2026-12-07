@@ -5,7 +5,7 @@ import Faq from '../components/Faq.astro';
 import HeroChips from '../components/HeroChips.astro';
 import Screen from '../components/Screen.astro';
 import StoreRating from '../components/StoreRating.astro';
-import { pathFor } from '../i18n/routes';
+import { pathFor, templatePage, TEMPLATE_KEYS, type PageKey } from '../i18n/routes';
 import { UI } from '../i18n/ui';
 import type { Locale } from '../i18n/locales';
 import type { SiteContent } from '../content/types';
@@ -14,6 +14,9 @@ interface Props { locale: Locale; c: SiteContent }
 const { locale, c } = Astro.props;
 const h = c.home;
 const ui = UI[locale];
+// Each thing people track links to its resolution template, in the order of
+// trackItems; the last card ("Anything else") goes to the resolution tracker.
+const trackLinks: PageKey[] = [...TEMPLATE_KEYS.map(templatePage), 'resolutions'];
 ---
 <section class="dark hero">
   <div class="container hero-grid">
@@ -46,7 +49,7 @@ const ui = UI[locale];
   <div class="container">
     <h2>{h.trackTitle}</h2>
     <p class="sub">{h.trackIntro}</p>
-    <ul class="cards">{h.trackItems.map((t) => <li class="card"><strong>{t.title}</strong><span>{t.body}</span></li>)}</ul>
+    <ul class="cards">{h.trackItems.map((t, i) => <li><a class="card" href={pathFor(trackLinks[i], locale)}><strong>{t.title}</strong><span>{t.body}</span></a></li>)}</ul>
   </div>
 </section>
 

@@ -1,7 +1,21 @@
-// Interface strings in this language. Undefined until translated: the pages
-// then show the English strings and are kept out of search (see src/content/index.ts).
+// Interface strings, Turkish. Voice: the polite "siz", as in Apple's Turkish
+// marketing and iOS. The app keeps its name, Progress; its own screens are in
+// English on Turkish devices. The download text is Apple's Turkish badge.
 import type { UiStrings } from '../ui';
 
-const ui: UiStrings | undefined = undefined;
+const ui: UiStrings = {
+  appName: 'Progress',
+  skipToContent: 'İçeriğe geç',
+  nav: { features: 'Özellikler', resolutions: 'Yeni Yıl Hedefleri', support: 'Yardım Merkezi', pressKit: 'Basın Kiti' },
+  download: 'App Store’dan İndirin',
+  downloadShort: 'İndirin',
+  platforms: 'iPhone, iPad ve Mac için',
+  rating: { label: 'App Store’da {rating}', spoken: 'App Store’da 5 üzerinden {rating} puan' },
+  language: 'Dil',
+  footer: { freeTools: 'Ücretsiz araçlar', helpSocial: 'Yardım ve sosyal medya', policies: 'Gizlilik ve koşullar', madeBy: 'Shayes Apps tarafından geliştirildi' },
+  notFound: { title: 'Sayfa bulunamadı', body: 'Aradığınız sayfa taşınmış ya da hiç var olmamış.', home: 'Ana sayfaya gidin' },
+  breadcrumbHome: 'Ana Sayfa',
+  opening: 'Progress açılıyor…',
+};
 
 export default ui;

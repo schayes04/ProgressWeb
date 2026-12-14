@@ -119,13 +119,14 @@ if (!existsSync(join(DIST, 'app-ads.txt'))) errors.push('app-ads.txt missing fro
 // marketing pages never label features as Premium. The Help Center and the
 // policies page may name Premium, for restoring purchases and subscription terms.
 const BUNDLE = ['Productivity Bundle', 'Produktivitätspaket', 'Pack Productivité', 'Paquete de productividad', 'Pacote de Produtividade', '生産性バンドル', '생산성 번들', 'Набор для продуктивности', '效率套装', '效率組合'];
-const PREMIUM = /Premium|プレミアム|프리미엄|Премиум|高级版|高級版/;
-const SUPPORT_PATHS = new Set(['/policies/', '/support/', '/en-gb/support/', '/en-au/support/', '/en-ca/support/', '/de/hilfe/', '/es/ayuda/', '/es-mx/ayuda/', '/fr/aide/', '/fr-ca/aide/', '/pt-br/ajuda/', '/ja/support/', '/ko/support/', '/ru/support/', '/zh-hans/support/', '/zh-hant/support/']);
+const PREMIUM = /Premium|プレミアム|프리미엄|Премиум|Преміум|Πρίμιουμ|高级版|高級版|بريميوم|פרימיום|พรีเมียม|प्रीमियम/;
+// Help Center pages are recognised by their section (src/views/Support.astro), so every language's slug counts.
+const isHelpOrPolicies = (url, html) => new URL(url).pathname === '/policies/' || html.includes('<section class="section help"');
 for (const [url, html] of pageHtml) {
   const text = (html.split('<body')[1] ?? '').replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ');
   const term = BUNDLE.find((t) => text.includes(t));
   if (term) errors.push(`${url}: mentions "${term}"`);
-  if (!SUPPORT_PATHS.has(new URL(url).pathname) && PREMIUM.test(text)) errors.push(`${url}: names Premium outside the Help Center and policies`);
+  if (!isHelpOrPolicies(url, html) && PREMIUM.test(text)) errors.push(`${url}: names Premium outside the Help Center and policies`);
 }
 
 const indexable = [...pages.values()].filter((p) => p.indexable).length;

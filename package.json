@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/check-seo.mjs",
+    "build": "node scripts/check-locales.mjs && astro build && node scripts/check-seo.mjs",
+    "check:locales": "node scripts/check-locales.mjs",
     "preview": "wrangler dev",
     "check:seo": "node scripts/check-seo.mjs"
   },

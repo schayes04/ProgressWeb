@@ -9,7 +9,7 @@ import CalcField from '../components/CalcField.astro';
 import CalculatorCards from '../components/CalculatorCards.astro';
 import Faq from '../components/Faq.astro';
 import RichText from '../components/RichText.astro';
-import { localeInfo, type Locale } from '../i18n/locales';
+import { localeInfo, intlLocale, forwardArrow, type Locale } from '../i18n/locales';
 import { calculatorPage, pathFor, templatePage } from '../i18n/routes';
 import { formatterFor } from '../lib/resolutions';
 import { fillIn } from '../lib/format';
@@ -20,7 +20,7 @@ import type { CalculatorKey, SiteContent } from '../content/types';
 interface Props { locale: Locale; c: SiteContent; calc: CalculatorKey }
 const { locale, c, calc: key } = Astro.props;
 const info = localeInfo(locale);
-const lang = info.htmlLang;
+const lang = intlLocale(locale);
 const { deep } = formatterFor(locale);
 const all = c.calculators;
 const l = all.labels;
@@ -219,7 +219,7 @@ const runsOptions = [1, 2, 3, 4, 5, 6, 7];
       <h2>{l.trackTitle}</h2>
       <p class="prose">{page.trackBody}</p>
       <div class="cta-row"><AppStoreButton locale={locale} variant="dark" /></div>
-      <p class="more-link"><a href={template}>{fillIn(l.templateLink, { name: templateName })} →</a></p>
+      <p class="more-link"><a href={template}>{fillIn(l.templateLink, { name: templateName })} {forwardArrow(locale)}</a></p>
     </div>
     <div class="calc-track" data-track hidden>
       <div class="app-card setup-card" role="group" aria-label={app.addTracker}>

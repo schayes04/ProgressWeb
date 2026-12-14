@@ -4,7 +4,7 @@
 // Money is scaled to the locale's currency as the app's onboarding does, and
 // every number, unit and date is formatted for the locale at build time.
 
-import { localeInfo, type Locale } from '../i18n/locales';
+import { localeInfo, intlLocale, type Locale } from '../i18n/locales';
 import type { DemoContent } from '../content/types';
 
 /** The app's standard tracker palettes (ColorPair.standardPalettes). `dark` = black text on the bar. */
@@ -39,7 +39,7 @@ const DEBT = { start: -120, value: 3150, target: 4800, dueIn: 75, needPerDay: 22
 
 export const sampleFor = (locale: Locale, demo: DemoContent, now = new Date()) => {
   const info = localeInfo(locale);
-  const lang = info.htmlLang;
+  const lang = intlLocale(locale);
   const { code: currency, scale } = info.currency;
   const money = (dollars: number) => new Intl.NumberFormat(lang, { style: 'currency', currency, maximumFractionDigits: 0 }).format(dollars * scale);
   const number = (n: number, digits = 0) => new Intl.NumberFormat(lang, { maximumFractionDigits: digits }).format(n);

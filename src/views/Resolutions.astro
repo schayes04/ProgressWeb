@@ -9,7 +9,7 @@ import TemplateCards from '../components/TemplateCards.astro';
 import CalculatorCards from '../components/CalculatorCards.astro';
 import { pathFor } from '../i18n/routes';
 import { formatterFor } from '../lib/resolutions';
-import type { Locale } from '../i18n/locales';
+import { forwardArrow, type Locale } from '../i18n/locales';
 import type { SiteContent } from '../content/types';
 
 interface Props { locale: Locale; c: SiteContent }
@@ -61,7 +61,7 @@ const guide = c.resolutions.guide;
       <span class="kicker">{h.guideKicker}</span>
       <strong>{guide.h1}</strong>
       <span class="guide-card-body">{h.guideBody}</span>
-      <span class="guide-card-link">{h.guideLink} →</span>
+      <span class="guide-card-link">{h.guideLink} {forwardArrow(locale)}</span>
     </a>
   </div>
 </section>

@@ -7,7 +7,7 @@ import Screen from '../components/Screen.astro';
 import StoreRating from '../components/StoreRating.astro';
 import { pathFor, templatePage, TEMPLATE_KEYS, type PageKey } from '../i18n/routes';
 import { UI } from '../i18n/ui';
-import type { Locale } from '../i18n/locales';
+import { forwardArrow, type Locale } from '../i18n/locales';
 import type { SiteContent } from '../content/types';
 
 interface Props { locale: Locale; c: SiteContent }
@@ -69,7 +69,7 @@ const trackLinks: PageKey[] = [...TEMPLATE_KEYS.map(templatePage), 'resolutions'
   <div class="container">
     <h2>{h.moreTitle}</h2>
     <div class="points">{h.more.map((p) => <div><h3>{p.title}</h3><p>{p.body}</p></div>)}</div>
-    <p class="more-link"><a href={pathFor('features', locale)}>{c.labels.readMore} →</a></p>
+    <p class="more-link"><a href={pathFor('features', locale)}>{c.labels.readMore} {forwardArrow(locale)}</a></p>
   </div>
 </section>
 

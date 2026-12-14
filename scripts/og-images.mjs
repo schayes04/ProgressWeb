@@ -2,7 +2,7 @@
 // (1200x630): the app icon, the app's name and the home page headline in the
 // locale's language, beside the locale's own tracker list screenshot.
 //
-//   npm run build && node scripts/og-images.mjs
+//   npm run build && node scripts/og-images.mjs [locale ...]
 //
 // It reads the headline and app name from the built home pages in dist/, so
 // run it after a build, and again whenever the headline or the list
@@ -21,19 +21,24 @@ import sharp from 'sharp';
 const { chromium } = createRequire(import.meta.url)('playwright');
 
 // Site locale, its URL prefix and its screenshot folder (see src/lib/screens.ts).
+// The languages the app isn't translated into show its English screens (Portugal: Brazilian Portuguese).
 const LOCALES = [
   ['en-US', '', 'en'], ['en-GB', 'en-gb', 'en-GB'], ['en-AU', 'en-au', 'en-AU'], ['en-CA', 'en-ca', 'en-CA'],
   ['de', 'de', 'de'], ['es', 'es', 'es'], ['es-MX', 'es-mx', 'es-MX'], ['fr', 'fr', 'fr'], ['fr-CA', 'fr-ca', 'fr-CA'],
   ['ja', 'ja', 'ja'], ['ko', 'ko', 'ko'], ['pt-BR', 'pt-br', 'pt-BR'], ['ru', 'ru', 'ru'],
   ['zh-Hans', 'zh-hans', 'zh-Hans'], ['zh-Hant', 'zh-hant', 'zh-Hant'],
+  ['pt-PT', 'pt', 'pt-BR'],
+  ...['ar', 'ca', 'cs', 'da', 'el', 'fi', 'fil', 'he', 'hi', 'hu', 'id', 'it', 'ms', 'nb', 'nl', 'pl', 'ro', 'sk', 'sv', 'th', 'tr', 'uk', 'vi'].map((code) => [code, code, 'en']),
 ];
+// Only locales whose home page is translated (not a noindex English stand-in) get an image.
+const ONLY = process.argv.slice(2);
 
 const root = resolve('.');
 const file = (path) => pathToFileURL(join(root, path)).href;
 const extraCss = process.env.OG_EXTRA_CSS ? `<link rel="stylesheet" href="${pathToFileURL(resolve(process.env.OG_EXTRA_CSS)).href}">` : '';
 
-const page = (lang, appName, headline, screen) => `<!doctype html>
-<html lang="${lang}"><head><meta charset="utf-8">${extraCss}<style>
+const page = (lang, dir, appName, headline, screen) => `<!doctype html>
+<html lang="${lang}" dir="${dir}"><head><meta charset="utf-8">${extraCss}<style>
   * { box-sizing: border-box; }
   html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
   body {
@@ -45,6 +50,15 @@ const page = (lang, appName, headline, screen) => `<!doctype html>
   :lang(zh-Hans) body, body:lang(zh-Hans) { font-family: -apple-system, 'PingFang SC', 'Noto Sans SC', Inter, sans-serif; }
   :lang(zh-Hant) body, body:lang(zh-Hant) { font-family: -apple-system, 'PingFang TC', 'Noto Sans TC', Inter, sans-serif; }
   :lang(ko) body, body:lang(ko) { font-family: -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', Inter, sans-serif; }
+  :lang(ar) body { font-family: -apple-system, 'SF Arabic', 'Geeza Pro', 'Noto Sans Arabic', Inter, sans-serif; }
+  :lang(he) body { font-family: -apple-system, 'SF Hebrew', 'Arial Hebrew', 'Noto Sans Hebrew', Inter, sans-serif; }
+  :lang(th) body { font-family: -apple-system, 'Thonburi', 'Noto Sans Thai', Inter, sans-serif; }
+  :lang(hi) body { font-family: -apple-system, 'Kohinoor Devanagari', 'Noto Sans Devanagari', Inter, sans-serif; }
+  :lang(ar) *, :lang(he) *, :lang(th) *, :lang(hi) * { letter-spacing: 0 !important; }
+  :lang(ar) h1, :lang(he) h1, :lang(th) h1, :lang(hi) h1 { line-height: 1.35; }
+  /* Right-to-left: the phone moves to the left and the copy to the right. */
+  [dir=rtl] .copy { left: auto; right: 72px; }
+  [dir=rtl] .phone { left: 60px; }
   .copy { position: absolute; left: 72px; top: 0; bottom: 0; width: 560px; display: flex; flex-direction: column; justify-content: center; }
   .brand { display: flex; align-items: center; gap: 22px; margin-bottom: 34px; }
   .brand img { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 10px 30px rgba(0, 0, 0, .3); }
@@ -74,12 +88,15 @@ const html = join(mkdtempSync(join(tmpdir(), 'og-')), 'og.html');
 const browser = await chromium.launch();
 const tab = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
 for (const [code, prefix, screen] of LOCALES) {
+  if (ONLY.length && !ONLY.includes(code)) continue;
   const home = readFileSync(join('dist', prefix, 'index.html'), 'utf8');
+  if (home.includes('content="noindex')) { console.log(`skipped ${code}: not translated yet`); continue; }
+  const dir = home.match(/<html[^>]* dir="([^"]*)"/)?.[1] ?? 'ltr';
   const appName = home.match(/<meta property="og:site_name" content="([^"]*)"/)[1];
   const headline = home.match(/<h1>(.*?)<\/h1>/s)[1];
   const lang = home.match(/<html lang="([^"]*)"/)[1];
   if (!existsSync(join('src/assets/screens', screen, 'list.png'))) throw new Error(`no list screenshot for ${code}`);
-  writeFileSync(html, page(lang, appName, headline, screen));
+  writeFileSync(html, page(lang, dir, appName, headline, screen));
   await tab.goto(pathToFileURL(html).href, { waitUntil: 'load' });
   await tab.evaluate(() => document.fonts.ready);
   // A 256-colour palette with dithering keeps each image near 80 kB with no visible banding.

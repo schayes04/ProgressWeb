@@ -19,21 +19,70 @@ import ptBR from './pt-BR';
 import ru from './ru';
 import zhHans from './zh-Hans';
 import zhHant from './zh-Hant';
+import ar from './ar';
+import ca from './ca';
+import cs from './cs';
+import da from './da';
+import el from './el';
+import fi from './fi';
+import fil from './fil';
+import he from './he';
+import hi from './hi';
+import hu from './hu';
+import id from './id';
+import it from './it';
+import ms from './ms';
+import nb from './nb';
+import nl from './nl';
+import pl from './pl';
+import ptPT from './pt-PT';
+import ro from './ro';
+import sk from './sk';
+import sv from './sv';
+import th from './th';
+import tr from './tr';
+import uk from './uk';
+import vi from './vi';
 
-const CONTENT: Partial<Record<Locale, SiteContent>> = {
+// A locale whose file still exports undefined is left out until its copy is written.
+const CONTENT: Partial<Record<Locale, SiteContent | undefined>> = {
   'en-US': enUS,
   'en-GB': enGB,
   'en-AU': enAU,
   'en-CA': enCA,
+  ar,
+  ca,
+  cs,
+  da,
   de,
+  el,
   es,
   'es-MX': esMX,
+  fi,
+  fil,
   fr,
   'fr-CA': frCA,
+  he,
+  hi,
+  hu,
+  id,
+  it,
   ja,
   ko,
+  ms,
+  nb,
+  nl,
+  pl,
   'pt-BR': ptBR,
+  'pt-PT': ptPT,
+  ro,
   ru,
+  sk,
+  sv,
+  th,
+  tr,
+  uk,
+  vi,
   'zh-Hans': zhHans,
   'zh-Hant': zhHant,
 };

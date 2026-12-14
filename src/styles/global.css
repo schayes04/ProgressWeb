@@ -23,6 +23,12 @@
   --gutter: clamp(1rem, 4vw, 1.5rem);
   --font: 'Inter Variable', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
   --font-cjk: -apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'PingFang SC', 'PingFang TC', 'Apple SD Gothic Neo', 'Noto Sans CJK', system-ui, sans-serif;
+  /* Scripts Inter doesn't cover: Inter still sets Latin words and digits, and
+     the rest falls through to the system's font for the script. */
+  --font-arabic: 'Inter Variable', Inter, -apple-system, BlinkMacSystemFont, 'SF Arabic', 'Geeza Pro', 'Segoe UI', 'Noto Sans Arabic', Tahoma, system-ui, sans-serif;
+  --font-hebrew: 'Inter Variable', Inter, -apple-system, BlinkMacSystemFont, 'SF Hebrew', 'Arial Hebrew', 'Segoe UI', 'Noto Sans Hebrew', system-ui, sans-serif;
+  --font-thai: 'Inter Variable', Inter, -apple-system, BlinkMacSystemFont, 'Thonburi', 'Leelawadee UI', 'Noto Sans Thai', system-ui, sans-serif;
+  --font-devanagari: 'Inter Variable', Inter, -apple-system, BlinkMacSystemFont, 'Kohinoor Devanagari', 'Devanagari Sangam MN', 'Nirmala UI', 'Noto Sans Devanagari', system-ui, sans-serif;
   /* No color-scheme: with "light" set, iOS Safari in dark mode drew the Smart App
      Banner's text white on a white background (Nov 2026). */
 }
@@ -38,6 +44,10 @@ body.script-cjk { font-family: var(--font-cjk); }
 /* Chinese: pick the matching regional fonts (PingFang SC/TC on Apple, YaHei/JhengHei on Windows). */
 body.script-cjk:lang(zh-Hans) { font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', 'Noto Sans CJK SC', system-ui, sans-serif; }
 body.script-cjk:lang(zh-Hant) { font-family: -apple-system, BlinkMacSystemFont, 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans TC', 'Noto Sans CJK TC', system-ui, sans-serif; }
+body.script-arabic { font-family: var(--font-arabic); }
+body.script-hebrew { font-family: var(--font-hebrew); }
+body.script-thai { font-family: var(--font-thai); }
+body.script-devanagari { font-family: var(--font-devanagari); }
 img { max-width: 100%; height: auto; display: block; }
 a { color: var(--link); }
 a:hover { color: #084E9C; }
@@ -47,12 +57,19 @@ h1, h2, h3 { line-height: 1.1; letter-spacing: -0.02em; margin: 0; text-wrap: ba
 /* Korean headings break only at spaces, so particles stay with their word. */
 :lang(ko) :is(h1, h2, h3) { word-break: keep-all; }
 body.script-cjk h1, body.script-cjk h2, body.script-cjk h3 { letter-spacing: 0; line-height: 1.3; }
+/* Arabic letters join, and Thai and Devanagari stack marks above and below the
+   line: no tracking anywhere (it breaks Arabic joins), and taller lines. */
+:is(body.script-arabic, body.script-hebrew, body.script-thai, body.script-devanagari) * { letter-spacing: 0 !important; }
+:is(body.script-arabic, body.script-hebrew, body.script-thai, body.script-devanagari) :is(h1, h2, h3) { line-height: 1.35; }
+:is(body.script-arabic, body.script-thai, body.script-devanagari) { line-height: 1.7; }
+/* Arabic and Hebrew don't have capitals; keep small labels from looking shouty elsewhere too. */
+:is(body.script-arabic, body.script-hebrew) .kicker { text-transform: none; }
 p { margin: 0; }
 :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; border-radius: 4px; }
 
 .container { max-width: var(--max); margin: 0 auto; padding-inline: var(--gutter); }
-.skip { position: absolute; left: -9999px; top: 0; background: var(--gold); color: var(--ink); padding: 12px 16px; z-index: 100; font-weight: 600; }
-.skip:focus { left: 12px; top: 12px; }
+.skip { position: absolute; inset-inline-start: -9999px; top: 0; background: var(--gold); color: var(--ink); padding: 12px 16px; z-index: 100; font-weight: 600; }
+.skip:focus { inset-inline-start: 12px; top: 12px; }
 
 /* Dark band (hero, footer, reviews) */
 .dark { background: var(--ink); color: var(--on-dark); }
@@ -78,7 +95,11 @@ p { margin: 0; }
 .lang summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 8px 14px; border: 1px solid var(--navy-line); border-radius: 999px; color: var(--on-dark-muted); font-size: 14px; }
 .lang summary::-webkit-details-marker { display: none; }
 .site-header.light .lang summary { border-color: var(--line); color: var(--muted); }
-.lang ul { position: absolute; right: 0; top: calc(100% + 6px); z-index: 20; list-style: none; margin: 0; padding: 8px; background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 16px 40px rgba(23, 42, 58, .16); min-width: 220px; max-height: 70vh; overflow: auto; }
+.lang ul { position: absolute; inset-inline-end: 0; top: calc(100% + 6px); z-index: 20; list-style: none; margin: 0; padding: 8px; background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 16px 40px rgba(23, 42, 58, .16); min-width: 220px; max-height: 70vh; overflow: auto; }
+/* Three columns on wide screens, filled top to bottom, so every language shows at once. */
+@media (min-width: 760px) {
+  .lang ul { display: grid; grid-auto-flow: column; grid-template-rows: repeat(var(--rows, 13), auto); grid-template-columns: repeat(3, minmax(170px, auto)); column-gap: 4px; max-height: none; }
+}
 .lang li a { display: block; padding: 9px 12px; border-radius: 8px; color: var(--ink) !important; text-decoration: none; font-size: 15px; }
 .lang li a:hover { background: var(--bg-soft); }
 .lang li a[aria-current='true'] { font-weight: 700; }
@@ -113,7 +134,7 @@ body:lang(zh) .hero h1 em { white-space: nowrap; }
 .store-rating strong { color: var(--on-dark); font-weight: 700; }
 /* Things people track, under the badge */
 .hero-chips { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; max-width: 640px; padding: 0; margin: 30px 0 0; }
-.hero-chips li { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px 7px 11px; border: 1px solid var(--navy-line); border-radius: 999px; font-size: 15px; line-height: 1.3; color: #E6EEF5; }
+.hero-chips li { display: inline-flex; align-items: center; gap: 8px; padding-block: 7px; padding-inline: 11px 14px; border: 1px solid var(--navy-line); border-radius: 999px; font-size: 15px; line-height: 1.3; color: #E6EEF5; }
 /* Goal icons: line icons in the app icon's colors, brighter on dark bands */
 .goal-icon { flex: none; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .goal-icon.chip-blue { stroke: var(--blue); }
@@ -177,7 +198,7 @@ body:lang(zh) .hero h1 em { white-space: nowrap; }
 .page-head .lead { color: var(--on-dark-muted); }
 .crumbs { font-size: 14px; color: var(--on-dark-quiet); margin-bottom: 18px; }
 .crumbs ol { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 0; }
-.crumbs li:not(:last-child)::after { content: '/'; margin-left: 6px; color: var(--on-dark-quiet); }
+.crumbs li:not(:last-child)::after { content: '/'; margin-inline-start: 6px; color: var(--on-dark-quiet); }
 .crumbs a { color: var(--on-dark-muted) !important; text-decoration: none; }
 
 ul.cards { list-style: none; padding: 0; }
@@ -194,6 +215,9 @@ ul.cards > li > .card { flex: 1; }
 /* Drawn app screens: the sample trackers, styled like the app (light mode) */
 .drawn { width: min(var(--phone-w), 86vw); }
 .hero-shot .drawn { margin-bottom: -72px; }
+/* The drawn app screens copy the app, which runs in English (left to right) for
+   the Arabic and Hebrew pages; text inside still follows its own direction. */
+[dir='rtl'] .app-card { direction: ltr; }
 .app-card { background: #F2F2F7; border-radius: 28px; padding: 22px 16px; box-shadow: 0 24px 48px rgba(10, 20, 30, .28); color: #000; font-family: -apple-system, BlinkMacSystemFont, 'Inter Variable', system-ui, sans-serif; }
 .app-title { font-size: 30px; font-weight: 800; letter-spacing: -0.02em; margin: 4px 6px 14px; }
 .bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
@@ -207,7 +231,7 @@ ul.cards > li > .card { flex: 1; }
 .goal-name { font-size: 22px; font-weight: 800; }
 .goal-values { margin-top: 4px; font-size: 17px; color: #3C3C43; font-variant-numeric: tabular-nums; }
 .goal-bar { position: relative; margin-top: 14px; height: 30px; border-radius: 10px; background: linear-gradient(90deg, var(--primary) var(--fill), var(--secondary) var(--fill)); }
-.goal-bar span { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #fff; font-size: 14px; font-weight: 700; }
+.goal-bar span { position: absolute; inset-inline-start: 12px; top: 50%; transform: translateY(-50%); color: #fff; font-size: 14px; font-weight: 700; }
 .goal-status { display: inline-block; margin-top: 16px; padding: 4px 12px; border-radius: 14px; background: #D8F1E3; color: #05683B; font-size: 14px; font-weight: 700; }
 .goal-due { margin-top: 12px; font-size: 15px; font-weight: 600; }
 .goal-line { margin-top: 6px; font-size: 15px; color: #3C3C43; }
@@ -241,7 +265,7 @@ ul.cards > li > .card { flex: 1; }
 .pace dt { color: var(--muted); font-size: 15px; font-weight: 600; }
 .pace dd { margin: 6px 0 0; font-size: clamp(26px, 3.2vw, 34px); font-weight: 800; letter-spacing: -0.02em; color: var(--ink); font-variant-numeric: tabular-nums; }
 body.script-cjk .pace dd { letter-spacing: 0; }
-.variant { margin-top: 40px; padding: 24px 28px; border-radius: var(--radius); background: var(--bg-soft); border-left: 4px solid var(--gold); max-width: 760px; }
+.variant { margin-top: 40px; padding: 24px 28px; border-radius: var(--radius); background: var(--bg-soft); border-inline-start: 4px solid var(--gold); max-width: 760px; }
 .variant h3 { font-size: 19px; margin-bottom: 8px; }
 .variant p { color: var(--muted); }
 /* The app's Add Tracker screen, drawn: grouped rows as on iPhone (light mode) */
@@ -251,7 +275,7 @@ body.script-cjk .pace dd { letter-spacing: 0; }
 .setup-group div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 11px 0; font-size: 16px; }
 .setup-group div + div { border-top: .5px solid #C6C6C8; }
 .setup-group dt { color: #000; }
-.setup-group dd { margin: 0; color: #6C6C70; text-align: right; font-variant-numeric: tabular-nums; }
+.setup-group dd { margin: 0; color: #6C6C70; text-align: end; font-variant-numeric: tabular-nums; }
 
 /* Free calculators: the form on white beside a dark results panel */
 .calc-section { padding-top: clamp(32px, 5vw, 56px); }
@@ -268,11 +292,12 @@ body.script-cjk .pace dd { letter-spacing: 0; }
 .calc-input:focus-within { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(1, 125, 247, .2); }
 .calc-input input, .calc-input select { flex: 1; min-width: 0; width: 100%; border: 0; background: transparent; font: inherit; font-size: 17px; color: var(--text); padding: 11px 14px; font-variant-numeric: tabular-nums; }
 .calc-input input:focus-visible, .calc-input select:focus-visible { outline: none; }
-.calc-input select { appearance: none; -webkit-appearance: none; cursor: pointer; padding-right: 38px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%234A5B68' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center; }
-.calc-input .affix { flex: none; color: var(--muted); font-size: 16px; padding-left: 14px; white-space: nowrap; }
-.calc-input.affix-end .affix { padding: 0 14px 0 0; }
-.calc-input.affix-start input { padding-left: 6px; }
-.calc-input.affix-end input { padding-right: 6px; }
+.calc-input select { appearance: none; -webkit-appearance: none; cursor: pointer; padding-inline-end: 38px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%234A5B68' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center; }
+[dir='rtl'] .calc-input select { background-position: left 14px center; }
+.calc-input .affix { flex: none; color: var(--muted); font-size: 16px; padding-inline-start: 14px; white-space: nowrap; }
+.calc-input.affix-end .affix { padding-inline: 0 14px; }
+.calc-input.affix-start input { padding-inline-start: 6px; }
+.calc-input.affix-end input { padding-inline-end: 6px; }
 .calc-check { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; font-size: 16px; cursor: pointer; }
 .calc-check input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--blue); }
 .calc-out { display: flex; flex-direction: column; justify-content: center; min-height: 320px; padding: clamp(24px, 4vw, 40px); background: var(--ink); color: #fff; }
@@ -284,7 +309,7 @@ body.script-cjk .calc-big { letter-spacing: 0; font-size: clamp(34px, 5vw, 50px)
 .calc-rows { margin: 22px 0 0; }
 .calc-rows div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; padding: 11px 0; border-top: 1px solid rgba(255, 255, 255, .14); }
 .calc-rows dt { color: var(--on-dark-muted); }
-.calc-rows dd { margin: 0 0 0 auto; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+.calc-rows dd { margin: 0; margin-inline-start: auto; font-weight: 700; text-align: end; font-variant-numeric: tabular-nums; }
 .calc-note { margin-top: 18px; padding: 14px 16px; border-radius: 12px; background: rgba(255, 255, 255, .07); color: var(--on-dark-muted); font-size: 15px; }
 .calc-error { color: #FFD47A; font-weight: 600; font-size: 17px; }
 .calc-track { display: flex; justify-content: center; }
@@ -308,7 +333,7 @@ body.script-cjk .calc-big { letter-spacing: 0; font-size: clamp(34px, 5vw, 50px)
 .debt-method .calc-hint { margin-top: 4px; color: var(--on-dark-quiet); }
 .debt-method .calc-rows { margin-top: 12px; }
 .order-label { margin-top: 14px; font-size: 14px; font-weight: 600; color: var(--on-dark-muted); }
-.debt-order { display: grid; gap: 4px; margin: 6px 0 0; padding-left: 22px; }
+.debt-order { display: grid; gap: 4px; margin: 6px 0 0; padding-inline-start: 22px; }
 .calc-cards .goal-icon { margin-bottom: 12px; }
 .calc-cards.all { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
 .page-head + .section .calc-cards.all { margin-top: 0; }
@@ -325,14 +350,14 @@ body.script-cjk .calc-big { letter-spacing: 0; font-size: clamp(34px, 5vw, 50px)
   .debt-row { position: relative; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; padding: 14px; border: 1px solid var(--line); border-radius: 14px; }
   .debt-cell { display: grid; gap: 4px; }
   .debt-cell label { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: normal; font-size: 13px; font-weight: 600; color: var(--muted); }
-  .debt-cell:first-child { grid-column: 1 / -1; padding-right: 52px; }
-  .debt-remove { position: absolute; top: 12px; right: 12px; }
+  .debt-cell:first-child { grid-column: 1 / -1; padding-inline-end: 52px; }
+  .debt-remove { position: absolute; top: 12px; inset-inline-end: 12px; }
 }
 
 /* Help Center */
 .help { padding-top: clamp(32px, 5vw, 56px); }
 .jump { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 15px; }
-.jump span { color: var(--muted); margin-right: 4px; }
+.jump span { color: var(--muted); margin-inline-end: 4px; }
 .jump a { padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); text-decoration: none; }
 .jump a:hover { border-color: var(--blue); color: var(--ink); }
 .help-section { margin-top: clamp(40px, 5vw, 56px); scroll-margin-top: 16px; }

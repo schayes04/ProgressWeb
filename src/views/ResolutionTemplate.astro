@@ -9,7 +9,7 @@ import SetupCard from '../components/SetupCard.astro';
 import TemplateCards from '../components/TemplateCards.astro';
 import { calculatorFor, calculatorPage, pathFor, templatePage } from '../i18n/routes';
 import { formatterFor, TEMPLATES } from '../lib/resolutions';
-import type { Locale } from '../i18n/locales';
+import { forwardArrow, type Locale } from '../i18n/locales';
 import type { SiteContent, TemplateKey } from '../content/types';
 
 interface Props { locale: Locale; c: SiteContent; goal: TemplateKey }
@@ -40,7 +40,7 @@ const calc = calculatorFor(goal);
     <h2>{l.paceTitle}</h2>
     <dl class="pace">{t.pace.map((p) => <div><dt>{p.label}</dt><dd>{p.value}</dd></div>)}</dl>
     <p class="sub">{t.paceNote}</p>
-    {calc && <p class="more-link"><a href={pathFor(calculatorPage(calc), locale)}>{c.calculators[calc].templateCta} →</a></p>}
+    {calc && <p class="more-link"><a href={pathFor(calculatorPage(calc), locale)}>{c.calculators[calc].templateCta} {forwardArrow(locale)}</a></p>}
   </div>
 </section>
 
@@ -56,7 +56,7 @@ const calc = calculatorFor(goal);
   <div class="container">
     <h2>{l.moreTitle}</h2>
     <TemplateCards locale={locale} except={goal} />
-    <p class="more-link"><a href={pathFor('resolutions-guide', locale)}>{l.guideLink} →</a></p>
+    <p class="more-link"><a href={pathFor('resolutions-guide', locale)}>{l.guideLink} {forwardArrow(locale)}</a></p>
   </div>
 </section>
 

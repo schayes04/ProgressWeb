@@ -5,6 +5,9 @@ import '@fontsource-variable/inter';
 import '../styles/global.css';
 import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 import interCyrillic from '@fontsource-variable/inter/files/inter-cyrillic-wght-normal.woff2?url';
+import interGreek from '@fontsource-variable/inter/files/inter-greek-wght-normal.woff2?url';
+import interLatinExt from '@fontsource-variable/inter/files/inter-latin-ext-wght-normal.woff2?url';
+import interVietnamese from '@fontsource-variable/inter/files/inter-vietnamese-wght-normal.woff2?url';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { localeInfo, APP_STORE_ID, type Locale } from '../i18n/locales';
@@ -37,8 +40,15 @@ const ogImage = existsSync(join(process.cwd(), 'public', 'og', `${locale}.png`))
 // The Help Center and policies are mostly opened from inside the app, so skip Safari's "Get the app" banner there.
 const showAppBanner = pageKey !== 'support' && pageKey !== 'policies';
 // Preload the font file each script needs so text doesn't wait for the CSS to
-// discover it. Latin covers headings and numbers in every locale.
-const fontPreloads = info.script === 'cyrillic' ? [interLatin, interCyrillic] : [interLatin];
+// discover it. Latin covers headings and numbers in every locale. Arabic,
+// Hebrew, Thai, Devanagari and CJK text use the system's fonts (global.css).
+const INTER_SUBSETS = { 'latin-ext': interLatinExt, vietnamese: interVietnamese };
+const fontPreloads = [
+  interLatin,
+  ...(info.script === 'cyrillic' ? [interCyrillic] : []),
+  ...(info.script === 'greek' ? [interGreek] : []),
+  ...(info.inter ?? []).map((subset) => INTER_SUBSETS[subset]),
+];
 // Fetch same-site pages when a link is hovered or pressed, so clicks feel
 // instant. Browsers without Speculation Rules ignore this. Only page URLs
 // (ending in /) qualify, so the press kit zip is never prefetched, and /open/
@@ -51,7 +61,7 @@ const speculationRules = JSON.stringify({
 });
 ---
 <!doctype html>
-<html lang={info.htmlLang} dir="ltr">
+<html lang={info.htmlLang} dir={info.dir}>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />

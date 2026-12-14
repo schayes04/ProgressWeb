@@ -3,6 +3,31 @@
 // Localizable.xcstrings and docs/TRANSLATION_GLOSSARY.md in the app repo.
 
 import type { Locale } from './locales';
+// The languages added in December 2026 keep their strings in one file each.
+import ar from './ui/ar';
+import ca from './ui/ca';
+import cs from './ui/cs';
+import da from './ui/da';
+import el from './ui/el';
+import fi from './ui/fi';
+import fil from './ui/fil';
+import he from './ui/he';
+import hi from './ui/hi';
+import hu from './ui/hu';
+import id from './ui/id';
+import it from './ui/it';
+import ms from './ui/ms';
+import nb from './ui/nb';
+import nl from './ui/nl';
+import pl from './ui/pl';
+import ptPT from './ui/pt-PT';
+import ro from './ui/ro';
+import sk from './ui/sk';
+import sv from './ui/sv';
+import th from './ui/th';
+import tr from './ui/tr';
+import uk from './ui/uk';
+import vi from './ui/vi';
 
 export interface UiStrings {
   /** The app's name in this language, as shown under its icon (CFBundleDisplayName). */
@@ -186,20 +211,45 @@ const zhHant: UiStrings = {
   opening: '正在打開「進度」…',
 };
 
+/** Strings for every locale; a language still being translated shows the English ones. */
 export const UI: Record<Locale, UiStrings> = {
   'en-US': en,
   'en-GB': enCommonwealth,
   'en-AU': enCommonwealth,
   'en-CA': enCommonwealth,
+  ar: ar ?? en,
+  ca: ca ?? en,
+  cs: cs ?? en,
+  da: da ?? en,
   de,
+  el: el ?? en,
   es,
   'es-MX': esMX,
+  fi: fi ?? en,
+  fil: fil ?? en,
   fr,
   'fr-CA': frCA,
+  he: he ?? en,
+  hi: hi ?? en,
+  hu: hu ?? en,
+  id: id ?? en,
+  it: it ?? en,
   ja,
   ko,
+  ms: ms ?? en,
+  nb: nb ?? en,
+  nl: nl ?? en,
+  pl: pl ?? en,
   'pt-BR': ptBR,
+  'pt-PT': ptPT ?? en,
+  ro: ro ?? en,
   ru,
+  sk: sk ?? en,
+  sv: sv ?? en,
+  th: th ?? en,
+  tr: tr ?? en,
+  uk: uk ?? en,
+  vi: vi ?? en,
   'zh-Hans': zhHans,
   'zh-Hant': zhHant,
 };

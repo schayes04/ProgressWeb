@@ -4,7 +4,7 @@
 // Money is scaled to the locale's currency the way the app's onboarding does it,
 // and distances and weights follow the locale's units, as the sample trackers do.
 
-import { localeInfo, type Locale } from '../i18n/locales';
+import { localeInfo, intlLocale, type Locale } from '../i18n/locales';
 import type { AppTerms, DemoContent, ScreenKey, TemplateKey } from '../content/types';
 import { tidyFor } from './format';
 
@@ -44,7 +44,7 @@ export const TEMPLATES: Record<TemplateKey, TemplateSpec> = {
 /** Formats numbers, money, units and dates for a locale, and fills a string's tokens. */
 export const formatterFor = (locale: Locale, now = new Date()) => {
   const info = localeInfo(locale);
-  const lang = info.htmlLang;
+  const lang = intlLocale(locale);
   const year = resolutionYear(now);
   const { code: currency, scale } = info.currency;
   const distanceUnit = info.measures.distance;

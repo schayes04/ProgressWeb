@@ -2,7 +2,7 @@
 // The App Store rating beside the download badge: five full stars, then the
 // rating. By decision it's the app's worldwide average, the same in every
 // language, and never shows the number of ratings.
-import { localeInfo, type Locale } from '../i18n/locales';
+import { intlLocale, type Locale } from '../i18n/locales';
 import { UI } from '../i18n/ui';
 
 /** The worldwide App Store average. Update by hand when it changes. */
@@ -10,7 +10,7 @@ const RATING = 4.8;
 
 interface Props { locale: Locale }
 const { locale } = Astro.props;
-const text = new Intl.NumberFormat(localeInfo(locale).htmlLang, { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(RATING);
+const text = new Intl.NumberFormat(intlLocale(locale), { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(RATING);
 const strings = UI[locale].rating;
 const [before, after] = strings.label.split('{rating}');
 

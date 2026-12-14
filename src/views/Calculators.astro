@@ -6,7 +6,7 @@ import CtaBand from '../components/CtaBand.astro';
 import CalculatorCards from '../components/CalculatorCards.astro';
 import { pathFor } from '../i18n/routes';
 import { formatterFor } from '../lib/resolutions';
-import type { Locale } from '../i18n/locales';
+import { forwardArrow, type Locale } from '../i18n/locales';
 import type { SiteContent } from '../content/types';
 
 interface Props { locale: Locale; c: SiteContent }
@@ -27,7 +27,7 @@ const h = formatterFor(locale).deep(c.calculators.hub);
       <span class="kicker">{c.resolutions.hub.name}</span>
       <strong>{h.resolutionsTitle}</strong>
       <span class="guide-card-body">{h.resolutionsBody}</span>
-      <span class="guide-card-link">{h.resolutionsLink} →</span>
+      <span class="guide-card-link">{h.resolutionsLink} {forwardArrow(locale)}</span>
     </a>
   </div>
 </section>

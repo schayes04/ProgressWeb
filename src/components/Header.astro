@@ -28,7 +28,7 @@ const PRESS_KIT = '/press/Progress_Press_Kit.zip';
           <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
           {localeInfo(locale).name}
         </summary>
-        <ul>
+        <ul style={`--rows:${Math.ceil(LOCALES.length / 3)}`}>
           {LOCALES.map((l) => (
             <li><a href={pathFor(pageKey && isBuilt(pageKey, l.code) ? pageKey : 'home', l.code)} hreflang={l.hreflang[0]} lang={l.htmlLang} aria-current={l.code === locale ? 'true' : undefined}>{l.name}</a></li>
           ))}

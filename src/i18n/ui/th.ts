@@ -1,7 +1,21 @@
-// Interface strings in this language. Undefined until translated: the pages
-// then show the English strings and are kept out of search (see src/content/index.ts).
+// Thai interface strings. Voice: "คุณ" where a pronoun is needed, no polite
+// particles, no full stops, as Apple Thailand writes. The app itself shows English
+// on Thai devices.
 import type { UiStrings } from '../ui';
 
-const ui: UiStrings | undefined = undefined;
+const ui: UiStrings = {
+  appName: 'Progress',
+  skipToContent: 'ข้ามไปยังเนื้อหา',
+  nav: { features: 'ฟีเจอร์', resolutions: 'เป้าหมายปีใหม่', support: 'ศูนย์ช่วยเหลือ', pressKit: 'ชุดข้อมูลสื่อ' },
+  download: 'ดาวน์โหลดบน App Store',
+  downloadShort: 'ดาวน์โหลด',
+  platforms: 'สำหรับ iPhone, iPad และ Mac',
+  rating: { label: 'คะแนน {rating} บน App Store', spoken: 'ได้คะแนน {rating} จาก 5 บน App Store' },
+  language: 'ภาษา',
+  footer: { freeTools: 'เครื่องมือฟรี', helpSocial: 'ความช่วยเหลือและโซเชียล', policies: 'ความเป็นส่วนตัวและข้อกำหนด', madeBy: 'สร้างโดย Shayes Apps' },
+  notFound: { title: 'ไม่พบหน้านี้', body: 'หน้าที่คุณกำลังหาอาจถูกย้ายไปแล้ว หรือไม่เคยมีอยู่', home: 'ไปที่หน้าแรก' },
+  breadcrumbHome: 'หน้าแรก',
+  opening: 'กำลังเปิด Progress…',
+};
 
 export default ui;

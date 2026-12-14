@@ -1,7 +1,22 @@
-// Interface strings in this language. Undefined until translated: the pages
-// then show the English strings and are kept out of search (see src/content/index.ts).
+// Interface strings, Norwegian Bokmål. Voice ("du") as in Apple's Norwegian
+// marketing. The app itself shows English on Norwegian devices, so its name
+// stays Progress. The badge text and Apple's system words follow Apple's
+// Norwegian wording.
 import type { UiStrings } from '../ui';
 
-const ui: UiStrings | undefined = undefined;
+const ui: UiStrings = {
+  appName: 'Progress',
+  skipToContent: 'Hopp til innholdet',
+  nav: { features: 'Funksjoner', resolutions: 'Nyttårsforsetter', support: 'Hjelpesenter', pressKit: 'Pressemateriell' },
+  download: 'Last ned fra App Store',
+  downloadShort: 'Last ned',
+  platforms: 'For iPhone, iPad og Mac',
+  rating: { label: '{rating} i App Store', spoken: 'Vurdert til {rating} av 5 i App Store' },
+  language: 'Språk',
+  footer: { freeTools: 'Gratis verktøy', helpSocial: 'Hjelp og sosiale medier', policies: 'Personvern og vilkår', madeBy: 'Laget av Shayes Apps' },
+  notFound: { title: 'Fant ikke siden', body: 'Siden du lette etter, er flyttet eller har aldri eksistert.', home: 'Gå til forsiden' },
+  breadcrumbHome: 'Hjem',
+  opening: 'Åpner Progress…',
+};
 
 export default ui;

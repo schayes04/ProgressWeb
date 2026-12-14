@@ -1,7 +1,21 @@
-// Interface strings in this language. Undefined until translated: the pages
-// then show the English strings and are kept out of search (see src/content/index.ts).
+// Interface strings, Swedish. Voice ("du") as in Apple's Swedish marketing.
+// The app itself shows English on Swedish devices, so its name stays Progress.
+// The badge text and Apple's system words follow Apple's Swedish wording.
 import type { UiStrings } from '../ui';
 
-const ui: UiStrings | undefined = undefined;
+const ui: UiStrings = {
+  appName: 'Progress',
+  skipToContent: 'Hoppa till innehållet',
+  nav: { features: 'Funktioner', resolutions: 'Nyårslöften', support: 'Hjälpcenter', pressKit: 'Pressmaterial' },
+  download: 'Hämta i App Store',
+  downloadShort: 'Hämta',
+  platforms: 'För iPhone, iPad och Mac',
+  rating: { label: '{rating} i App Store', spoken: 'Betyg {rating} av 5 i App Store' },
+  language: 'Språk',
+  footer: { freeTools: 'Gratis verktyg', helpSocial: 'Hjälp och sociala medier', policies: 'Integritet och villkor', madeBy: 'Skapad av Shayes Apps' },
+  notFound: { title: 'Sidan hittades inte', body: 'Sidan du letade efter har flyttats eller har aldrig funnits.', home: 'Gå till startsidan' },
+  breadcrumbHome: 'Start',
+  opening: 'Öppnar Progress…',
+};
 
 export default ui;

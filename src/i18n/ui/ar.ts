@@ -7,6 +7,7 @@ import type { UiStrings } from '../ui';
 const ui: UiStrings = {
   appName: 'Progress',
   skipToContent: 'الانتقال إلى المحتوى',
+  landmarks: { main: 'القائمة الرئيسية', breadcrumb: 'مسار التنقل' },
   nav: { features: 'الميزات', resolutions: 'أهداف السنة الجديدة', support: 'مركز المساعدة', pressKit: 'الحقيبة الإعلامية' },
   download: 'تنزيل من App Store',
   downloadShort: 'تنزيل',

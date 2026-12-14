@@ -6,6 +6,7 @@ import type { UiStrings } from '../ui';
 const ui: UiStrings = {
   appName: 'Progress',
   skipToContent: 'Ugrás a tartalomra',
+  landmarks: { main: 'Főmenü', breadcrumb: 'Navigációs útvonal' },
   nav: { features: 'Funkciók', resolutions: 'Újévi fogadalmak', support: 'Súgó', pressKit: 'Sajtócsomag' },
   download: 'Letölthető az App Store-ból',
   downloadShort: 'Letöltés',

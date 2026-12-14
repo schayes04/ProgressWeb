@@ -10,7 +10,7 @@ const trail = [{ name: UI[locale].breadcrumbHome, path: pathFor('home', locale) 
 <section class="dark page-head">
   <div class="container">
     {crumbs.length > 0 && (
-      <nav class="crumbs" aria-label="Breadcrumb">
+      <nav class="crumbs" aria-label={UI[locale].landmarks.breadcrumb}>
         <ol>{trail.map((c, i) => <li>{i < trail.length - 1 ? <a href={c.path}>{c.name}</a> : <span aria-current="page">{c.name}</span>}</li>)}</ol>
       </nav>
     )}

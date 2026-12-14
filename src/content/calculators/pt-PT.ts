@@ -10,17 +10,17 @@ import type { CalculatorsContent } from '../types';
 const content: CalculatorsContent = {
   hub: {
     meta: {
-      title: 'Calculadoras gratuitas: poupança, dívidas e mais | Progress',
+      title: 'Calculadoras gratuitas: poupança, dívidas e mais | Progresso',
       description: 'Calculadoras gratuitas para os seus objetivos: quanto poupar, quando fica sem dívidas, páginas por dia, quilómetros por semana, água por dia e peso ideal.',
     },
     name: 'Calculadoras',
     h1: 'Calculadoras gratuitas para os seus objetivos',
-    intro: 'Transforme um objetivo num plano. Cada calculadora mostra o que é preciso por mês, semana ou dia, e como acompanhar tudo no Progress.',
+    intro: 'Transforme um objetivo num plano. Cada calculadora mostra o que é preciso por mês, semana ou dia, e como acompanhar tudo no Progresso.',
     resolutionsTitle: 'A planear as resoluções de Ano Novo?',
-    resolutionsBody: 'Cada calculadora tem um modelo de resolução correspondente, com os valores a introduzir no Progress e dicas para não desistir.',
+    resolutionsBody: 'Cada calculadora tem um modelo de resolução correspondente, com os valores a introduzir no Progresso e dicas para não desistir.',
     resolutionsLink: 'Ver os modelos de resoluções',
-    ctaTitle: 'Atinja os seus objetivos com o Progress',
-    ctaBody: 'Progress para iPhone, iPad e Mac.',
+    ctaTitle: 'Atinja os seus objetivos com o Progresso',
+    ctaBody: 'Progresso para iPhone, iPad e Mac.',
   },
 
   fromResolutions: {
@@ -30,15 +30,15 @@ const content: CalculatorsContent = {
 
   savings: {
     meta: {
-      title: 'Calculadora de poupança: quanto poupar por mês | Progress',
-      description: 'Calcule quanto poupar por mês, semana e dia para atingir o seu objetivo de poupança até uma data, com ou sem juros. Depois, acompanhe-o no Progress.',
+      title: 'Calculadora de poupança: quanto poupar por mês | Progresso',
+      description: 'Calcule quanto poupar por mês, semana e dia para atingir o seu objetivo de poupança até uma data, com ou sem juros. Depois, acompanhe-o no Progresso.',
     },
     name: 'Calculadora de poupança',
     card: 'Quanto poupar por mês para atingir um objetivo até uma data',
     h1: 'Calculadora de poupança',
     intro: 'Introduza quanto quer poupar e quando precisa do dinheiro. Veja o que é preciso por mês, semana e dia, e crie um rastreador para lá chegar.',
     templateCta: 'Calcule o seu próprio plano de poupança com a calculadora',
-    trackBody: 'Adicione um rastreador com estes valores. O Progress mostra quanto pôr de parte por dia, atualiza esse valor sempre que regista um depósito e diz-lhe se está no bom caminho.',
+    trackBody: 'Adicione um rastreador com estes valores. O Progresso mostra quanto pôr de parte por dia, atualiza esse valor sempre que regista um depósito e diz-lhe se está no bom caminho.',
     howTitle: 'Como funciona a calculadora',
     how: [
       'Pega no que falta poupar, ou seja, o seu objetivo menos o que já poupou, e distribui-o pelo tempo que falta até à data do objetivo. Poupar {money:5000} de {date:01-01} a {date:12-31} dá cerca de {money:417} por mês, {money:96} por semana ou {money:14} por dia.',
@@ -46,8 +46,8 @@ const content: CalculatorsContent = {
     ],
     faq: [
       { q: 'Quanto devo poupar por mês?', a: 'Pegue no seu objetivo, subtraia o que já poupou e divida pelos meses que faltam. A calculadora faz isto por si e mostra também os valores por semana e por dia, que podem parecer mais fáceis de gerir.' },
-      { q: 'Como poupar {money:5000} num ano?', a: 'Ponha de parte cerca de {money:417} por mês, {money:96} por semana ou {money:14} por dia. Uma transferência automática no dia do ordenado faz da poupança um hábito, e um rastreador no Progress mostra se está adiantado ou atrasado.' },
-      { q: 'E se começar mais tarde ou falhar um mês?', a: 'Altere a data de início e a calculadora calcula o novo valor a partir do tempo que falta. No Progress, o ritmo diário atualiza-se sempre que regista, por isso sabe sempre o que é preciso para recuperar.' },
+      { q: 'Como poupar {money:5000} num ano?', a: 'Ponha de parte cerca de {money:417} por mês, {money:96} por semana ou {money:14} por dia. Uma transferência automática no dia do ordenado faz da poupança um hábito, e um rastreador no Progresso mostra se está adiantado ou atrasado.' },
+      { q: 'E se começar mais tarde ou falhar um mês?', a: 'Altere a data de início e a calculadora calcula o novo valor a partir do tempo que falta. No Progresso, o ritmo diário atualiza-se sempre que regista, por isso sabe sempre o que é preciso para recuperar.' },
     ],
     fields: {
       goal: 'Objetivo de poupança',
@@ -65,7 +65,7 @@ const content: CalculatorsContent = {
 
   debt: {
     meta: {
-      title: 'Calculadora de dívidas: bola de neve ou avalanche | Progress',
+      title: 'Calculadora de dívidas: bola de neve ou avalanche | Progresso',
       description: 'Compare os métodos bola de neve e avalanche: veja quando fica sem dívidas, quanto vai pagar de juros e que dívida deve pagar primeiro.',
     },
     name: 'Calculadora de dívidas',
@@ -73,7 +73,7 @@ const content: CalculatorsContent = {
     h1: 'Calculadora de dívidas: bola de neve ou avalanche',
     intro: 'Indique as suas dívidas e quanto pode pagar por mês. Veja quando fica sem dívidas com cada método, quanto vai pagar de juros e que dívida atacar primeiro.',
     templateCta: 'Compare a bola de neve e a avalanche na calculadora de dívidas',
-    trackBody: 'Adicione um rastreador com estes valores e registe cada pagamento quando o fizer. O Progress mostra quanto já avançou e se está no bom caminho para a data em que fica sem dívidas. Prefere acompanhar cada dívida em separado? Adicione um rastreador por dívida e agrupe-os numa categoria.',
+    trackBody: 'Adicione um rastreador com estes valores e registe cada pagamento quando o fizer. O Progresso mostra quanto já avançou e se está no bom caminho para a data em que fica sem dívidas. Prefere acompanhar cada dívida em separado? Adicione um rastreador por dívida e agrupe-os numa categoria.',
     howTitle: 'Bola de neve ou avalanche?',
     how: [
       'Os dois métodos pagam o mínimo de cada dívida e põem o resto do seu orçamento mensal numa dívida de cada vez. Quando essa dívida fica paga, a prestação dela passa para a seguinte, por isso paga o mesmo valor todos os meses até ficar sem dívidas.',
@@ -120,7 +120,7 @@ const content: CalculatorsContent = {
 
   reading: {
     meta: {
-      title: 'Objetivo de leitura: quantas páginas por dia? | Progress',
+      title: 'Objetivo de leitura: quantas páginas por dia? | Progresso',
       description: 'Descubra quantas páginas por dia precisa de ler para atingir o seu objetivo de leitura, seja de 12, 24 ou 52 livros este ano, e quanto tempo isso leva.',
     },
     name: 'Calculadora de leitura',
@@ -128,7 +128,7 @@ const content: CalculatorsContent = {
     h1: 'Calculadora de objetivo de leitura',
     intro: 'Introduza quantos livros quer ler e até quando. Veja quantas páginas por dia são precisas, quanto tempo isso leva e de quanto em quanto tempo termina um livro.',
     templateCta: 'Calcule as suas páginas por dia com a calculadora de leitura',
-    trackBody: 'Adicione um rastreador com estes valores e toque na ação rápida sempre que terminar um livro. O Progress mostra se está adiantado no seu objetivo de leitura ou se precisa de acelerar.',
+    trackBody: 'Adicione um rastreador com estes valores e toque na ação rápida sempre que terminar um livro. O Progresso mostra se está adiantado no seu objetivo de leitura ou se precisa de acelerar.',
     howTitle: 'Como funciona a calculadora',
     how: [
       'Multiplica os livros que faltam pela sua extensão média e divide as páginas pelos dias até à data do objetivo. Ler 24 livros de 300 páginas num ano são {n:7200} páginas, ou cerca de 20 páginas por dia.',
@@ -158,7 +158,7 @@ const content: CalculatorsContent = {
 
   running: {
     meta: {
-      title: 'Calculadora de corrida: quilómetros por semana | Progress',
+      title: 'Calculadora de corrida: quilómetros por semana | Progresso',
       description: 'Transforme um objetivo anual de corrida, como {distance:1000}, numa distância por semana e por corrida, com um plano para lá chegar em segurança.',
     },
     name: 'Calculadora de corrida',
@@ -166,7 +166,7 @@ const content: CalculatorsContent = {
     h1: 'Calculadora de objetivo de corrida',
     intro: 'Introduza o seu objetivo de distância e quantas vezes corre. Veja quanto correr por semana e por corrida, e como aumentar até lá.',
     templateCta: 'Planeie a sua distância semanal com a calculadora de corrida',
-    trackBody: 'Adicione um rastreador com estes valores e registe cada corrida com uma ação rápida. O Progress mostra o seu ritmo e se está no bom caminho para terminar a tempo.',
+    trackBody: 'Adicione um rastreador com estes valores e registe cada corrida com uma ação rápida. O Progresso mostra o seu ritmo e se está no bom caminho para terminar a tempo.',
     howTitle: 'Como funciona a calculadora',
     how: [
       'Divide a distância que falta pelas semanas até à data do objetivo e depois pelas corridas que faz por semana. Correr {distance:1000} num ano são cerca de {distance:19.2} por semana, ou {distance:6.4} por corrida com três corridas por semana.',
@@ -198,8 +198,8 @@ const content: CalculatorsContent = {
 
   water: {
     meta: {
-      title: 'Calculadora de água: quanta água beber por dia | Progress',
-      description: 'Calcule quanta água beber por dia de acordo com o seu peso e o exercício que faz, e quantos copos isso dá. Depois, acompanhe tudo no Progress.',
+      title: 'Calculadora de água: quanta água beber por dia | Progresso',
+      description: 'Calcule quanta água beber por dia de acordo com o seu peso e o exercício que faz, e quantos copos isso dá. Depois, acompanhe tudo no Progresso.',
     },
     name: 'Calculadora de água',
     card: 'Quanta água beber por dia',
@@ -216,7 +216,7 @@ const content: CalculatorsContent = {
     faq: [
       { q: 'Quanta água devo beber por dia?', a: 'Depende do seu tamanho, do seu nível de atividade e do tempo que faz. Uma estimativa comum é cerca de 33 ml por quilo de peso: cerca de {volume:80|2300} para quem pesa {weight:160|70}, e mais quando faz exercício.' },
       { q: 'O café e o chá contam?', a: 'Sim. Água, leite, chá e café contam para os líquidos de que precisa, tal como a água dos alimentos, como a fruta, os legumes e a sopa.' },
-      { q: 'Como posso beber mais água?', a: 'Tenha uma garrafa à vista, beba um copo a cada refeição e registe cada um no Progress. Ver quantos copos faltam no dia é um incentivo para beber o seguinte.' },
+      { q: 'Como posso beber mais água?', a: 'Tenha uma garrafa à vista, beba um copo a cada refeição e registe cada um no Progresso. Ver quantos copos faltam no dia é um incentivo para beber o seguinte.' },
     ],
     fields: {
       weight: 'O seu peso',
@@ -238,15 +238,15 @@ const content: CalculatorsContent = {
 
   weight: {
     meta: {
-      title: 'Calculadora de peso ideal: quando vou lá chegar? | Progress',
-      description: 'Descubra a data em que atinge o seu peso ideal a um ritmo constante. Introduza o seu peso, o objetivo e um ritmo semanal, e acompanhe tudo no Progress.',
+      title: 'Calculadora de peso ideal: quando vou lá chegar? | Progresso',
+      description: 'Descubra a data em que atinge o seu peso ideal a um ritmo constante. Introduza o seu peso, o objetivo e um ritmo semanal, e acompanhe tudo no Progresso.',
     },
     name: 'Calculadora de peso ideal',
     card: 'A data em que atinge o seu peso ideal',
     h1: 'Quando vou atingir o meu peso ideal?',
     intro: 'Introduza o seu peso atual, o seu objetivo e um ritmo semanal. Veja a data em que lá chega e crie um rastreador para acompanhar o seu progresso.',
     templateCta: 'Descubra a sua data com a calculadora de peso ideal',
-    trackBody: 'Adicione um rastreador com estes valores e registe o seu peso uma vez por semana. O Progress mostra quanto já avançou e se está no bom caminho para a data do seu objetivo.',
+    trackBody: 'Adicione um rastreador com estes valores e registe o seu peso uma vez por semana. O Progresso mostra quanto já avançou e se está no bom caminho para a data do seu objetivo.',
     howTitle: 'Como funciona a calculadora',
     how: [
       'Divide o peso que quer perder pelo seu ritmo semanal para obter o número de semanas e conta-as a partir da data de início. Perder {weight:20|10} a {weight:1|0.5} por semana demora 20 semanas, cerca de quatro meses e meio.',
@@ -256,7 +256,7 @@ const content: CalculatorsContent = {
     faq: [
       { q: 'Quanto tempo demora a perder {weight:20|10}?', a: 'A {weight:1|0.5} por semana, cerca de 20 semanas, ou quatro meses e meio. A {weight:2|1} por semana, cerca de 10 semanas.' },
       { q: 'Posso usá-la para ganhar peso?', a: 'Sim. Introduza um objetivo acima do seu peso atual e a calculadora mostra quando lá chega ao seu ritmo semanal.' },
-      { q: 'Porque é que o meu peso não desce todas as semanas?', a: 'As variações diárias de água, sal e comida podem esconder o seu progresso durante uma ou duas semanas. Olhe para a tendência ao longo de um mês; o gráfico no Progress mostra a direção que está a seguir.' },
+      { q: 'Porque é que o meu peso não desce todas as semanas?', a: 'As variações diárias de água, sal e comida podem esconder o seu progresso durante uma ou duas semanas. Olhe para a tendência ao longo de um mês; o gráfico no Progresso mostra a direção que está a seguir.' },
     ],
     fields: {
       current: 'Peso atual',
@@ -281,7 +281,7 @@ const content: CalculatorsContent = {
     unit: 'Unidade',
     optional: '(opcional)',
     resultTitle: 'O seu plano',
-    trackTitle: 'Acompanhe no Progress',
+    trackTitle: 'Acompanhe no Progresso',
     templateLink: 'Modelo de resolução: {name}',
     moreTitle: 'Mais calculadoras gratuitas',
     faqTitle: 'Perguntas',

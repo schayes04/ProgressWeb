@@ -126,13 +126,13 @@ const FIL: Slugs = {
   features: 'mga-feature', support: 'tulong', resolutions: 'new-year-resolution', guide: 'paano-tuparin',
   templates: { savings: 'mag-ipon', debt: 'magbayad-ng-utang', reading: 'magbasa-nang-mas-marami', running: 'pagtakbo', water: 'uminom-ng-mas-maraming-tubig', weight: 'magpapayat', habits: 'bumuo-ng-ugali' },
   calculators: 'mga-calculator',
-  calculator: { savings: 'layunin-sa-ipon', debt: 'pagbabayad-ng-utang', reading: 'layunin-sa-pagbabasa', running: 'layunin-sa-pagtakbo', water: 'tubig-bawat-araw', weight: 'target-na-timbang' },
+  calculator: { savings: 'ipon-calculator', debt: 'pagbabayad-ng-utang', reading: 'reading-goal', running: 'running-goal', water: 'tubig-bawat-araw', weight: 'target-na-timbang' },
 };
 const HU: Slugs = {
   features: 'funkciok', support: 'sugo', resolutions: 'ujevi-fogadalmak', guide: 'igy-tartsd-be',
-  templates: { savings: 'penzt-sporolni', debt: 'adossag-torlesztese', reading: 'tobbet-olvasni', running: 'futas', water: 'tobb-vizet-inni', weight: 'fogyas', habits: 'szokas-kialakitasa' },
+  templates: { savings: 'sporolas', debt: 'adossag-torlesztese', reading: 'tobbet-olvasni', running: 'futas', water: 'tobb-vizet-inni', weight: 'fogyas', habits: 'szokas-kialakitasa' },
   calculators: 'kalkulatorok',
-  calculator: { savings: 'megtakaritasi-cel', debt: 'hiteltorlesztes', reading: 'olvasasi-cel', running: 'futasi-cel', water: 'napi-vizszukseglet', weight: 'celsuly' },
+  calculator: { savings: 'megtakaritasi-cel', debt: 'adossagtorlesztes', reading: 'olvasasi-cel', running: 'futasi-cel', water: 'napi-vizszukseglet', weight: 'celsuly' },
 };
 const ID: Slugs = {
   features: 'fitur', support: 'bantuan', resolutions: 'resolusi-tahun-baru', guide: 'cara-menepatinya',
@@ -162,7 +162,7 @@ const NL: Slugs = {
   features: 'functies', support: 'help', resolutions: 'goede-voornemens', guide: 'zo-hou-je-ze-vol',
   templates: { savings: 'geld-sparen', debt: 'schulden-aflossen', reading: 'meer-lezen', running: 'hardlopen', water: 'meer-water-drinken', weight: 'afvallen', habits: 'gewoonte-opbouwen' },
   calculators: 'calculators',
-  calculator: { savings: 'spaardoel', debt: 'schulden-afbetalen', reading: 'leesdoel', running: 'hardloopdoel', water: 'water-per-dag', weight: 'streefgewicht' },
+  calculator: { savings: 'spaardoel', debt: 'schulden-aflossen', reading: 'leesdoel', running: 'hardloopdoel', water: 'water-per-dag', weight: 'streefgewicht' },
 };
 const PL: Slugs = {
   features: 'funkcje', support: 'pomoc', resolutions: 'postanowienia-noworoczne', guide: 'jak-ich-dotrzymac',
@@ -189,16 +189,16 @@ const SV: Slugs = {
   calculator: { savings: 'sparmal', debt: 'avbetalning-av-skulder', reading: 'lasmal', running: 'lopmal', water: 'vatten-per-dag', weight: 'malvikt' },
 };
 const TR: Slugs = {
-  features: 'ozellikler', support: 'yardim', resolutions: 'yeni-yil-hedefleri', guide: 'hedeflerine-sadik-kal',
+  features: 'ozellikler', support: 'yardim', resolutions: 'yeni-yil-hedefleri', guide: 'hedeflerinize-sadik-kalin',
   templates: { savings: 'para-biriktirme', debt: 'borc-kapatma', reading: 'daha-cok-kitap-okuma', running: 'kosu', water: 'daha-cok-su-icme', weight: 'kilo-verme', habits: 'aliskanlik-edinme' },
   calculators: 'hesaplayicilar',
   calculator: { savings: 'birikim-hedefi', debt: 'borc-odeme', reading: 'okuma-hedefi', running: 'kosu-hedefi', water: 'gunluk-su', weight: 'hedef-kilo' },
 };
 const VI: Slugs = {
-  features: 'tinh-nang', support: 'tro-giup', resolutions: 'muc-tieu-nam-moi', guide: 'cach-giu-vung',
+  features: 'tinh-nang', support: 'tro-giup', resolutions: 'muc-tieu-nam-moi', guide: 'cach-giu-muc-tieu',
   templates: { savings: 'tiet-kiem-tien', debt: 'tra-no', reading: 'doc-sach-nhieu-hon', running: 'chay-bo', water: 'uong-nhieu-nuoc', weight: 'giam-can', habits: 'tao-thoi-quen' },
   calculators: 'cong-cu-tinh',
-  calculator: { savings: 'muc-tieu-tiet-kiem', debt: 'tra-no-the-tin-dung', reading: 'muc-tieu-doc-sach', running: 'muc-tieu-chay-bo', water: 'luong-nuoc-moi-ngay', weight: 'can-nang-muc-tieu' },
+  calculator: { savings: 'muc-tieu-tiet-kiem', debt: 'ke-hoach-tra-no', reading: 'muc-tieu-doc-sach', running: 'muc-tieu-chay-bo', water: 'luong-nuoc-moi-ngay', weight: 'can-nang-muc-tieu' },
 };
 
 const SLUGS: Record<Locale, Slugs> = {

@@ -6,6 +6,7 @@ import type { UiStrings } from '../ui';
 const ui: UiStrings = {
   appName: 'Progress',
   skipToContent: 'Salt la conținut',
+  landmarks: { main: 'Meniu principal', breadcrumb: 'Traseu de navigare' },
   nav: { features: 'Funcții', resolutions: 'Rezoluții de Anul Nou', support: 'Centrul de ajutor', pressKit: 'Kit de presă' },
   download: 'Descarcă din App Store',
   downloadShort: 'Descarcă',

@@ -120,6 +120,9 @@ export const intlLocale = (code: Locale): string => {
   return info.intl ?? info.htmlLang;
 };
 
+/** The locale the app's own words are in (the drawn Add Tracker card's currency name): its own, or the language the app falls back to. */
+export const appLocale = (code: Locale): string => localeInfo(code).appLanguage ?? intlLocale(code);
+
 /** An arrow pointing forward in the locale's reading direction, for "Read more →" links. */
 export const forwardArrow = (code: Locale): string => (localeInfo(code).dir === 'rtl' ? '←' : '→');
 

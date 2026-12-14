@@ -19,7 +19,7 @@ const PRESS_KIT = '/press/Progress_Press_Kit.zip';
     <a class="brand" href={pathFor('home', locale)}>
       <Image src={icon} alt="" width={36} height={36} loading="eager" />{ui.appName}
     </a>
-    <nav class="nav" aria-label="Main">
+    <nav class="nav" aria-label={ui.landmarks.main}>
       <a href={pathFor('features', locale)} aria-current={current('features')}>{ui.nav.features}</a>
       <a href={pathFor('resolutions', locale)} aria-current={pageKey === 'resolutions' ? 'page' : isResolutionPage(pageKey) ? 'true' : undefined}>{ui.nav.resolutions}</a>
       <a href={PRESS_KIT}>{ui.nav.pressKit}</a>

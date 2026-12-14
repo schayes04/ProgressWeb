@@ -6,6 +6,7 @@ import type { UiStrings } from '../ui';
 const ui: UiStrings = {
   appName: 'Progress',
   skipToContent: 'Přejít na obsah',
+  landmarks: { main: 'Hlavní menu', breadcrumb: 'Drobečková navigace' },
   nav: { features: 'Funkce', resolutions: 'Předsevzetí', support: 'Centrum nápovědy', pressKit: 'Tiskové materiály' },
   download: 'Stáhnout v App Store',
   downloadShort: 'Stáhnout',

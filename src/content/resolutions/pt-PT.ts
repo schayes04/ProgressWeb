@@ -13,21 +13,21 @@ import ptBR from './pt-BR';
 const content: ResolutionsContent = {
   hub: {
     meta: {
-      title: 'Resoluções de Ano Novo {year}: acompanhe e cumpra | Progress',
+      title: 'Resoluções de Ano Novo {year}: acompanhe e cumpra | Progresso',
       description: 'Transforme as resoluções para {year} em objetivos que consegue ver: uma meta, uma data-limite e o ritmo certo. Modelos para poupar, ler, correr e mais.',
     },
     name: 'Resoluções de Ano Novo',
     h1: 'Resoluções de Ano Novo que duram o ano inteiro',
-    intro: 'Dê a cada resolução um número e uma data. O Progress mostra quanto já avançou, quanto precisa de fazer por dia e se está no ritmo certo para terminar até {date:12-31}.',
+    intro: 'Dê a cada resolução um número e uma data. O Progresso mostra quanto já avançou, quanto precisa de fazer por dia e se está no ritmo certo para terminar até {date:12-31}.',
     whyTitle: 'Porque é que as resoluções se perdem, e como ajuda acompanhá-las',
     whyBody: 'A maioria das resoluções não acaba com uma decisão de desistir. Vão-se perdendo, alguns dias falhados de cada vez, porque nada mostra que está a ficar para trás até parecer tarde demais para recuperar. Acompanhar o progresso põe-no à sua frente todos os dias.',
     benefits: [
       { title: 'Um número, não um desejo', body: '«Ler mais» passa a ser 24 livros até {date:12-31}. Uma meta clara diz-lhe exatamente quando chegou lá.' },
-      { title: 'O ritmo de hoje', body: 'O Progress calcula quanto precisa de fazer por dia para terminar a tempo e atualiza esse valor sempre que regista.' },
+      { title: 'O ritmo de hoje', body: 'O Progresso calcula quanto precisa de fazer por dia para terminar a tempo e atualiza esse valor sempre que regista.' },
       { title: 'Sempre à vista', body: 'Os widgets no ecrã principal e no ecrã bloqueado mantêm as suas resoluções onde as vê todos os dias.' },
     ],
     templatesTitle: 'Modelos de resoluções',
-    templatesIntro: 'Comece com um objetivo já pronto, com os valores a introduzir no Progress e o que é preciso fazer em cada mês, semana e dia.',
+    templatesIntro: 'Comece com um objetivo já pronto, com os valores a introduzir no Progresso e o que é preciso fazer em cada mês, semana e dia.',
     stepsTitle: 'Prepare as suas resoluções em três passos',
     steps: [
       { title: 'Escolha de uma a três resoluções', body: 'Menos objetivos recebem mais atenção. Comece pelos que mais importam este ano.' },
@@ -40,19 +40,19 @@ const content: ResolutionsContent = {
     guideLink: 'Ler o guia',
     faqTitle: 'Perguntas',
     faq: [
-      { q: 'Como acompanho as minhas resoluções de Ano Novo?', a: 'Adicione um rastreador no Progress para cada resolução. Dê-lhe um valor da meta, como 24 livros ou {money:5000}, e uma data-limite no fim do ano. Registe o progresso à medida que o faz e o Progress mostra quanto já avançou e quanto falta fazer por dia.' },
+      { q: 'Como acompanho as minhas resoluções de Ano Novo?', a: 'Adicione um rastreador no Progresso para cada resolução. Dê-lhe um valor da meta, como 24 livros ou {money:5000}, e uma data-limite no fim do ano. Registe o progresso à medida que o faz e o Progresso mostra quanto já avançou e quanto falta fazer por dia.' },
       { q: 'O que faz uma boa resolução de Ano Novo?', a: 'Uma que se possa medir. Em vez de «poupar mais», escolha um valor e uma data. Um grande estudo sobre resoluções concluiu também que os objetivos de começar a fazer algo resultam melhor do que os de deixar de fazer algo: «caminhar todos os dias» ganha a «passar menos tempo sentado».' },
       { q: 'E se ficar para trás?', a: 'Continue. O seu ritmo diário atualiza-se à medida que regista, por isso sabe sempre o que é preciso para recuperar. Se a meta já não se ajustar ao seu ano, altere-a ou adie a data-limite. Um objetivo mais pequeno que cumpre vale mais do que um grande que abandona.' },
       { q: 'Posso acompanhar uma resolução que se repete todos os dias ou todas as semanas?', a: 'Sim. Defina o rastreador para se reiniciar diária, semanal ou mensalmente, como 8 copos de água por dia ou 3 treinos por semana. Recomeça sozinho e guarda cada período anterior no histórico.' },
       { q: 'Tenho de começar a {date:01-01}?', a: 'Não. Um rastreador pode começar em qualquer dia, e o ritmo é calculado a partir dos dias que faltam. Começar a meio de janeiro, ou em março, funciona igualmente bem.' },
     ],
     ctaTitle: 'Comece as suas resoluções para {year}',
-    ctaBody: 'Progress para iPhone, iPad e Mac.',
+    ctaBody: 'Progresso para iPhone, iPad e Mac.',
   },
 
   guide: {
     meta: {
-      title: 'Como cumprir as resoluções de Ano Novo em {year} | Progress',
+      title: 'Como cumprir as resoluções de Ano Novo em {year} | Progresso',
       description: 'Oito dicas, com base em estudos, para cumprir as resoluções de Ano Novo para lá de janeiro: torne-as mensuráveis, planeie o ritmo e registe o progresso.',
     },
     name: 'Como cumpri-las',
@@ -73,7 +73,7 @@ const content: ResolutionsContent = {
       },
       {
         title: 'Calcule o ritmo',
-        body: ['Divida a meta pelas semanas ou pelos dias que tem. Poupar {money:5000} num ano dá cerca de {money:96} por semana, e ler 24 livros dá cerca de 20 páginas por dia. Um número diário ou semanal é muito mais fácil de pôr em prática do que um anual. O Progress faz estas contas por si e atualiza-as sempre que regista.'],
+        body: ['Divida a meta pelas semanas ou pelos dias que tem. Poupar {money:5000} num ano dá cerca de {money:96} por semana, e ler 24 livros dá cerca de 20 páginas por dia. Um número diário ou semanal é muito mais fácil de pôr em prática do que um anual. O Progresso faz estas contas por si e atualiza-as sempre que regista.'],
       },
       {
         title: 'Registe o seu progresso',
@@ -98,22 +98,22 @@ const content: ResolutionsContent = {
   templates: {
     savings: {
       meta: {
-        title: 'Objetivo de poupança: poupe {money:5000} em {year} | Progress',
-        description: 'Modelo de resolução para poupar {money:5000} em {year}, cerca de {money:96} por semana. Conheça o plano, configure-o no Progress e veja as poupanças crescer.',
+        title: 'Objetivo de poupança: poupe {money:5000} em {year} | Progresso',
+        description: 'Modelo de resolução para poupar {money:5000} em {year}, cerca de {money:96} por semana. Conheça o plano, configure-o no Progresso e veja as poupanças crescer.',
       },
       name: 'Poupar dinheiro',
       card: 'Poupar {money:5000} até ao fim do ano',
       h1: 'Poupe {money:5000} em {year}',
       intro: 'Um objetivo de poupança é das resoluções mais fáceis de acompanhar, porque cada depósito é um número. Veja como o configurar e o que é preciso em cada mês, semana e dia.',
-      setup: 'Adicione um rastreador na sua moeda com um valor da meta de {money:5000} e uma data-limite a {date:12-31}. O Progress mostra quanto precisa de pôr de parte por dia para lá chegar, e duas ações rápidas registam um depósito com um toque.',
+      setup: 'Adicione um rastreador na sua moeda com um valor da meta de {money:5000} e uma data-limite a {date:12-31}. O Progresso mostra quanto precisa de pôr de parte por dia para lá chegar, e duas ações rápidas registam um depósito com um toque.',
       pace: [
         { label: 'Por mês', value: '{money:417}' },
         { label: 'Por semana', value: '{money:96}' },
         { label: 'Por dia', value: '{money:14}' },
       ],
-      paceNote: 'Vai começar depois de {date:01-01}? O Progress calcula o ritmo a partir dos dias que faltam.',
+      paceNote: 'Vai começar depois de {date:01-01}? O Progresso calcula o ritmo a partir dos dias que faltam.',
       tips: [
-        { title: 'Pague-se a si primeiro', body: 'Programe uma transferência automática para o dia em que recebe o ordenado e registe-a no Progress no mesmo dia.' },
+        { title: 'Pague-se a si primeiro', body: 'Programe uma transferência automática para o dia em que recebe o ordenado e registe-a no Progresso no mesmo dia.' },
         { title: 'Registe as pequenas vitórias', body: 'O dinheiro que poupou ao evitar uma compra por impulso também conta. Passe-o para a poupança e registe-o.' },
         { title: 'Dê-lhe o nome do motivo', body: 'Chame ao rastreador aquilo para que serve, como Fundo de emergência ou Viagem de verão. Um objetivo com um propósito é mais fácil de manter.' },
       ],
@@ -121,7 +121,7 @@ const content: ResolutionsContent = {
     },
     debt: {
       meta: {
-        title: 'Pagar dívidas: liquide {money:6000} em {year} | Progress',
+        title: 'Pagar dívidas: liquide {money:6000} em {year} | Progresso',
         description: 'Modelo de resolução para pagar dívidas: liquide {money:6000} em {year} com {money:500} por mês. Registe cada pagamento e veja o dia em que fica sem dívidas.',
       },
       name: 'Pagar dívidas',
@@ -140,11 +140,11 @@ const content: ResolutionsContent = {
         { title: 'Um rastreador por dívida', body: 'Acompanhe cada cartão ou crédito em separado e agrupe-os numa categoria para os ver todos juntos.' },
         { title: 'Registe os pagamentos no dia do ordenado', body: 'Um lembrete mensal no dia em que recebe mantém o hábito.' },
       ],
-      variant: { title: 'Sem dívidas até uma data', body: 'Tem uma data em mente, como antes de uma mudança de casa ou de um casamento? Use-a como data-limite e o Progress mostra quanto precisa de pagar por dia para lá chegar.' },
+      variant: { title: 'Sem dívidas até uma data', body: 'Tem uma data em mente, como antes de uma mudança de casa ou de um casamento? Use-a como data-limite e o Progresso mostra quanto precisa de pagar por dia para lá chegar.' },
     },
     reading: {
       meta: {
-        title: 'Objetivo de leitura: leia 24 livros em {year} | Progress',
+        title: 'Objetivo de leitura: leia 24 livros em {year} | Progresso',
         description: 'Modelo de resolução de leitura: leia 24 livros em {year}, dois por mês. Registe cada livro, veja o seu ritmo e saiba se está a cumprir o objetivo de leitura.',
       },
       name: 'Ler mais livros',
@@ -167,7 +167,7 @@ const content: ResolutionsContent = {
     },
     running: {
       meta: {
-        title: 'Corra {distance:1000} em {year}: objetivo de corrida | Progress',
+        title: 'Corra {distance:1000} em {year}: objetivo de corrida | Progresso',
         description: 'Modelo de resolução: corra {distance:1000} em {year}, cerca de {distance:19.2} por semana. Registe cada corrida, veja o seu ritmo e quando vai terminar.',
       },
       name: 'Correr mais',
@@ -190,7 +190,7 @@ const content: ResolutionsContent = {
     },
     water: {
       meta: {
-        title: 'Beber mais água: 8 copos por dia, todos os dias | Progress',
+        title: 'Beber mais água: 8 copos por dia, todos os dias | Progresso',
         description: 'Modelo de resolução para beber mais água: 8 copos por dia, com um rastreador que recomeça todas as manhãs. Registe cada copo com um toque no widget ou na app.',
       },
       name: 'Beber mais água',
@@ -213,13 +213,13 @@ const content: ResolutionsContent = {
     },
     weight: {
       meta: {
-        title: 'Perder peso: perca {weight:15|7} em seis meses | Progress',
+        title: 'Perder peso: perca {weight:15|7} em seis meses | Progresso',
         description: 'Modelo de resolução para perder peso: {weight:15|7} até {date:06-30} a um ritmo constante. Registe o seu peso e veja se está no bom caminho para o seu objetivo.',
       },
       name: 'Perder peso',
       card: 'Perder {weight:15|7} em seis meses',
       h1: 'Perca {weight:15|7} em seis meses',
-      intro: 'Um objetivo de peso resulta melhor a um ritmo constante. Registe o seu peso uma vez por semana e o Progress mostra quanto já avançou e se está no bom caminho para a data que definiu.',
+      intro: 'Um objetivo de peso resulta melhor a um ritmo constante. Registe o seu peso uma vez por semana e o Progresso mostra quanto já avançou e se está no bom caminho para a data que definiu.',
       setup: 'Defina o valor inicial como o seu peso de hoje e o valor da meta como o peso que quer atingir. A meta é mais baixa, por isso o rastreador conta para baixo. Dê-lhe uma data-limite a {date:06-30} e registe cada pesagem com «Atualizar valor».',
       pace: [
         { label: 'Em seis meses', value: '{weight:15|7}' },
@@ -236,7 +236,7 @@ const content: ResolutionsContent = {
     },
     habits: {
       meta: {
-        title: 'App de hábitos: treinar 3 vezes por semana em {year} | Progress',
+        title: 'App de hábitos: treinar 3 vezes por semana em {year} | Progresso',
         description: 'Crie um hábito: treine três vezes por semana com um rastreador que recomeça a cada semana. Serve para qualquer hábito, da meditação ao piano.',
       },
       name: 'Criar um hábito',
@@ -261,7 +261,7 @@ const content: ResolutionsContent = {
 
   labels: {
     kicker: 'Modelo de resolução',
-    setupTitle: 'Configure no Progress',
+    setupTitle: 'Configure no Progresso',
     paceTitle: 'O que é preciso',
     tipsTitle: 'Dicas para não desistir',
     moreTitle: 'Mais modelos de resoluções',

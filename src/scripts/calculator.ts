@@ -126,6 +126,7 @@ function start(root: HTMLElement, config: CalculatorConfig) {
         const div = document.createElement('div');
         const dt = document.createElement('dt');
         const dd = document.createElement('dd');
+        dd.dir = 'auto';
         dt.textContent = r.label;
         dd.textContent = r.value;
         div.append(dt, dd);
@@ -134,7 +135,9 @@ function start(root: HTMLElement, config: CalculatorConfig) {
       return dl;
     }));
   };
-  const addAmount = (value: string) => app.addAmount.replace('{amount}', value);
+  // On right-to-left pages the card stays left to right, so each amount is isolated to keep its own order.
+  const isolate = (v: string) => (document.documentElement.dir === 'rtl' ? `\u2068${v}\u2069` : v);
+  const addAmount = (value: string) => app.addAmount.replace('{amount}', isolate(value));
   /** Start and goal dates, or an error. */
   const span = (): { start: Date; due: Date; days: number } | undefined => {
     const s = date('start');

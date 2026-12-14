@@ -15,7 +15,7 @@ const groups = formatterFor(locale).setupRows(goal, c.resolutions.app, c.demo);
   <p class="setup-title">{c.resolutions.app.addTracker}</p>
   {groups.map((rows) => (
     <dl class="setup-group">
-      {rows.map((r) => <div><dt>{r.label}</dt><dd>{r.value}</dd></div>)}
+      {rows.map((r) => <div><dt>{r.label}</dt><dd dir="auto">{r.value}</dd></div>)}
     </dl>
   ))}
 </div>

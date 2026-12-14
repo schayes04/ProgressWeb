@@ -6,6 +6,7 @@ import type { UiStrings } from '../ui';
 const ui: UiStrings = {
   appName: 'Progress',
   skipToContent: 'Hoppa till innehållet',
+  landmarks: { main: 'Huvudmeny', breadcrumb: 'Brödsmulor' },
   nav: { features: 'Funktioner', resolutions: 'Nyårslöften', support: 'Hjälpcenter', pressKit: 'Pressmaterial' },
   download: 'Hämta i App Store',
   downloadShort: 'Hämta',

@@ -91,16 +91,24 @@ p { margin: 0; }
 .nav a.nav-cta:hover, .site-header.light .nav a.nav-cta, .site-header.light .nav a.nav-cta:hover { color: var(--ink); }
 
 /* Language menu */
-.lang { position: relative; }
+/* The menu hangs from the header bar, not the button, so it stays on screen
+   wherever the button lands when the nav wraps. */
+.site-header .bar { position: relative; }
+.lang { position: static; }
 .lang summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 8px 14px; border: 1px solid var(--navy-line); border-radius: 999px; color: var(--on-dark-muted); font-size: 14px; }
 .lang summary::-webkit-details-marker { display: none; }
 .site-header.light .lang summary { border-color: var(--line); color: var(--muted); }
-.lang ul { position: absolute; inset-inline-end: 0; top: calc(100% + 6px); z-index: 20; list-style: none; margin: 0; padding: 8px; background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 16px 40px rgba(23, 42, 58, .16); min-width: 220px; max-height: 70vh; overflow: auto; }
+.lang ul { position: absolute; inset-inline-end: var(--gutter); top: auto; margin-top: 6px; max-width: calc(100% - 2 * var(--gutter)); z-index: 20; list-style: none; margin: 0; padding: 8px; background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 16px 40px rgba(23, 42, 58, .16); min-width: 220px; max-height: 70vh; overflow: auto; }
+/* Phones: the width of the page, two columns. */
+@media (max-width: 759px) {
+  .lang ul { inset-inline-start: var(--gutter); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 4px; }
+  .lang li a { white-space: normal; }
+}
 /* Three columns on wide screens, filled top to bottom, so every language shows at once. */
 @media (min-width: 760px) {
   .lang ul { display: grid; grid-auto-flow: column; grid-template-rows: repeat(var(--rows, 13), auto); grid-template-columns: repeat(3, minmax(170px, auto)); column-gap: 4px; max-height: none; }
 }
-.lang li a { display: block; padding: 9px 12px; border-radius: 8px; color: var(--ink) !important; text-decoration: none; font-size: 15px; }
+.lang li a { display: block; padding: 9px 12px; border-radius: 8px; color: var(--ink) !important; text-decoration: none; font-size: 15px; white-space: nowrap; }
 .lang li a:hover { background: var(--bg-soft); }
 .lang li a[aria-current='true'] { font-weight: 700; }
 
@@ -276,6 +284,8 @@ body.script-cjk .pace dd { letter-spacing: 0; }
 .setup-group div + div { border-top: .5px solid #C6C6C8; }
 .setup-group dt { color: #000; }
 .setup-group dd { margin: 0; color: #6C6C70; text-align: end; font-variant-numeric: tabular-nums; }
+/* Values take their own direction (dir="auto"); on right-to-left pages the card itself stays left to right. */
+[dir='rtl'] .app-card .setup-group dd { text-align: right; }
 
 /* Free calculators: the form on white beside a dark results panel */
 .calc-section { padding-top: clamp(32px, 5vw, 56px); }

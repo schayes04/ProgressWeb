@@ -6,6 +6,7 @@ import type { UiStrings } from '../ui';
 const ui: UiStrings = {
   appName: 'Progress',
   skipToContent: 'Lumaktaw sa nilalaman',
+  landmarks: { main: 'Pangunahing menu', breadcrumb: 'Breadcrumb' },
   nav: { features: 'Mga Feature', resolutions: 'New Year’s Resolution', support: 'Help Center', pressKit: 'Press Kit' },
   download: 'I-download sa App Store',
   downloadShort: 'I-download',

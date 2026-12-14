@@ -6,6 +6,7 @@ import type { UiStrings } from '../ui';
 const ui: UiStrings = {
   appName: 'Progress',
   skipToContent: 'Μετάβαση στο περιεχόμενο',
+  landmarks: { main: 'Κύριο μενού', breadcrumb: 'Διαδρομή πλοήγησης' },
   nav: { features: 'Δυνατότητες', resolutions: 'Στόχοι νέας χρονιάς', support: 'Κέντρο βοήθειας', pressKit: 'Υλικό Τύπου' },
   download: 'Λήψη από το App Store',
   downloadShort: 'Λήψη',

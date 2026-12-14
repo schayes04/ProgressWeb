@@ -4,7 +4,7 @@
 // Money is scaled to the locale's currency the way the app's onboarding does it,
 // and distances and weights follow the locale's units, as the sample trackers do.
 
-import { localeInfo, intlLocale, type Locale } from '../i18n/locales';
+import { localeInfo, intlLocale, appLocale, type Locale } from '../i18n/locales';
 import type { AppTerms, DemoContent, ScreenKey, TemplateKey } from '../content/types';
 import { tidyFor } from './format';
 
@@ -110,7 +110,7 @@ export const formatterFor = (locale: Locale, now = new Date()) => {
   const setupRows = (key: TemplateKey, terms: AppTerms, demo: DemoContent): { label: string; value: string }[][] => {
     const spec = TEMPLATES[key];
     const unitName = {
-      currency: new Intl.DisplayNames(lang, { type: 'currency' }).of(currency) ?? currency,
+      currency: new Intl.DisplayNames(appLocale(locale), { type: 'currency' }).of(currency) ?? currency,
       distance: terms.units[distanceUnit],
       weight: terms.units[weightUnit],
       books: terms.units.books,
@@ -135,7 +135,9 @@ export const formatterFor = (locale: Locale, now = new Date()) => {
       timeframe,
     ];
     if (spec.quickActions.length) {
-      groups.push([{ label: terms.quickActions, value: spec.quickActions.map((a) => terms.addAmount.replace('{amount}', valueIn(spec, a))).join(' · ') }]);
+      // On right-to-left pages the card stays left to right, so each amount is isolated to keep its own order.
+      const isolate = (v: string) => (info.dir === 'rtl' ? `\u2068${v}\u2069` : v);
+      groups.push([{ label: terms.quickActions, value: spec.quickActions.map((a) => terms.addAmount.replace('{amount}', isolate(valueIn(spec, a)))).join(' · ') }]);
     }
     return groups;
   };

@@ -6,6 +6,7 @@ import type { UiStrings } from '../ui';
 const ui: UiStrings = {
   appName: 'Progress',
   skipToContent: 'Siirry sisältöön',
+  landmarks: { main: 'Päävalikko', breadcrumb: 'Murupolku' },
   nav: { features: 'Ominaisuudet', resolutions: 'Uudenvuodenlupaukset', support: 'Ohjekeskus', pressKit: 'Lehdistöpaketti' },
   download: 'Lataa App Storesta',
   downloadShort: 'Lataa',

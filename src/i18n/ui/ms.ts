@@ -6,6 +6,7 @@ import type { UiStrings } from '../ui';
 const ui: UiStrings = {
   appName: 'Progress',
   skipToContent: 'Langkau ke kandungan',
+  landmarks: { main: 'Menu utama', breadcrumb: 'Laluan navigasi' },
   nav: { features: 'Ciri', resolutions: 'Azam Tahun Baharu', support: 'Pusat Bantuan', pressKit: 'Kit Media' },
   download: 'Muat turun di App Store',
   downloadShort: 'Muat Turun',

@@ -5,6 +5,7 @@ import type { UiStrings } from '../ui';
 const ui: UiStrings = {
   appName: 'Progress',
   skipToContent: 'Перейти до вмісту',
+  landmarks: { main: 'Головне меню', breadcrumb: 'Навігаційний ланцюжок' },
   nav: { features: 'Можливості', resolutions: 'Цілі на рік', support: 'Довідковий центр', pressKit: 'Прес-кит' },
   download: 'Завантажте в App Store',
   downloadShort: 'Завантажити',

@@ -1,7 +1,20 @@
-// Interface strings in this language. Undefined until translated: the pages
-// then show the English strings and are kept out of search (see src/content/index.ts).
+// Interface strings, Ukrainian. Formal "ви", as in Apple’s Ukrainian copy. The
+// app runs in English here, so its name stays Progress.
 import type { UiStrings } from '../ui';
 
-const ui: UiStrings | undefined = undefined;
+const ui: UiStrings = {
+  appName: 'Progress',
+  skipToContent: 'Перейти до вмісту',
+  nav: { features: 'Можливості', resolutions: 'Цілі на рік', support: 'Довідковий центр', pressKit: 'Прес-кит' },
+  download: 'Завантажте в App Store',
+  downloadShort: 'Завантажити',
+  platforms: 'Для iPhone, iPad і Mac',
+  rating: { label: '{rating} в App Store', spoken: 'Оцінка {rating} з 5 в App Store' },
+  language: 'Мова',
+  footer: { freeTools: 'Безкоштовні інструменти', helpSocial: 'Допомога й соцмережі', policies: 'Конфіденційність і умови', madeBy: 'Розробник: Shayes Apps' },
+  notFound: { title: 'Сторінку не знайдено', body: 'Сторінку, яку ви шукаєте, перенесено, або її ніколи не існувало.', home: 'На головну сторінку' },
+  breadcrumbHome: 'Головна',
+  opening: 'Відкриваємо Progress…',
+};
 
 export default ui;

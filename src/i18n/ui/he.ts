@@ -1,7 +1,22 @@
-// Interface strings in this language. Undefined until translated: the pages
-// then show the English strings and are kept out of search (see src/content/index.ts).
+// Hebrew interface strings. The app runs in English on Hebrew devices, so its
+// name stays Progress. The reader is addressed in the plural (אתם), as Apple's
+// Israeli site does; the badge text is Apple's own («להורדה ב‑App Store»). A
+// Hebrew prefix before a Latin word or a number takes a non-breaking hyphen (ב‑iPhone).
 import type { UiStrings } from '../ui';
 
-const ui: UiStrings | undefined = undefined;
+const ui: UiStrings = {
+  appName: 'Progress',
+  skipToContent: 'דילוג לתוכן',
+  nav: { features: 'תכונות', resolutions: 'החלטות לשנה החדשה', support: 'מרכז העזרה', pressKit: 'ערכת עיתונות' },
+  download: 'להורדה ב‑App Store',
+  downloadShort: 'הורדה',
+  platforms: 'ל‑iPhone, ל‑iPad ול‑Mac',
+  rating: { label: '{rating} ב‑App Store', spoken: 'דירוג {rating} מתוך 5 ב‑App Store' },
+  language: 'שפה',
+  footer: { freeTools: 'כלים חינמיים', helpSocial: 'עזרה ורשתות חברתיות', policies: 'פרטיות ותנאי שימוש', madeBy: 'פותח על ידי Shayes Apps' },
+  notFound: { title: 'הדף לא נמצא', body: 'הדף שחיפשתם הועבר או שלא היה קיים מעולם.', home: 'מעבר לדף הבית' },
+  breadcrumbHome: 'דף הבית',
+  opening: 'פותחים את Progress…',
+};
 
 export default ui;

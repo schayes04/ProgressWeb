@@ -1,5 +1,6 @@
 // Kalkulator gratis, Indonesian. Formal "Anda", and the same terms as the rest of
-// the site: pelacak, target, nilai target, tenggat, laju, tindakan cepat. Debt
+// the site: app Kemajuan (the app's Indonesian name, bare in titles), pelacak,
+// target, nilai target, tenggat, laju, tindakan cepat. Debt
 // methods keep the names Indonesian finance writing uses (snowball, avalanche),
 // glossed once. Units and amounts are metric and in rupiah through the tokens.
 // Search terms: kalkulator tabungan, target tabungan, kalkulator utang, metode
@@ -10,17 +11,17 @@ import type { CalculatorsContent } from '../types';
 const content: CalculatorsContent = {
   hub: {
     meta: {
-      title: 'Kalkulator Target Gratis: Tabungan, Utang & Lainnya | Progress',
+      title: 'Kalkulator Target Gratis: Tabungan, Utang & Lainnya | Kemajuan',
       description: 'Kalkulator gratis untuk target Anda: berapa yang harus ditabung, kapan bebas utang, halaman per hari, jarak lari mingguan, kebutuhan air, dan berat badan target.',
     },
     name: 'Kalkulator',
     h1: 'Kalkulator target gratis',
-    intro: 'Ubah target menjadi rencana. Setiap kalkulator menghitung apa yang dibutuhkan per bulan, minggu, atau hari, dan menunjukkan cara melacaknya di Progress.',
+    intro: 'Ubah target menjadi rencana. Setiap kalkulator menghitung apa yang dibutuhkan per bulan, minggu, atau hari, dan menunjukkan cara melacaknya di app Kemajuan.',
     resolutionsTitle: 'Sedang merencanakan resolusi tahun baru?',
-    resolutionsBody: 'Setiap kalkulator punya template resolusi pasangannya, lengkap dengan nilai yang perlu dimasukkan ke Progress dan tips agar tetap konsisten.',
+    resolutionsBody: 'Setiap kalkulator punya template resolusi pasangannya, lengkap dengan nilai yang perlu dimasukkan ke app Kemajuan dan tips agar tetap konsisten.',
     resolutionsLink: 'Lihat template resolusi',
-    ctaTitle: 'Capai target Anda dengan Progress',
-    ctaBody: 'Progress untuk iPhone, iPad, dan Mac.',
+    ctaTitle: 'Capai target Anda dengan app Kemajuan',
+    ctaBody: 'App Kemajuan untuk iPhone, iPad, dan Mac.',
   },
 
   fromResolutions: {
@@ -30,15 +31,15 @@ const content: CalculatorsContent = {
 
   savings: {
     meta: {
-      title: 'Kalkulator Tabungan: Berapa Harus Ditabung per Bulan? | Progress',
-      description: 'Hitung berapa yang harus ditabung per bulan, minggu, dan hari agar target tabungan tercapai tepat waktu, dengan atau tanpa bunga. Lalu lacak di Progress.',
+      title: 'Kalkulator Tabungan: Berapa Harus Ditabung per Bulan? | Kemajuan',
+      description: 'Hitung berapa yang harus ditabung per bulan, minggu, dan hari agar target tabungan tercapai tepat waktu, dengan atau tanpa bunga. Lalu lacak di app Kemajuan.',
     },
     name: 'Kalkulator target tabungan',
     card: 'Berapa yang harus ditabung per bulan untuk mencapai target tepat waktu',
     h1: 'Kalkulator target tabungan',
     intro: 'Masukkan berapa yang ingin Anda tabung dan kapan Anda membutuhkannya. Lihat apa yang dibutuhkan per bulan, minggu, dan hari, lalu buat pelacak untuk mencapainya.',
     templateCta: 'Hitung rencana tabungan Anda sendiri dengan kalkulator',
-    trackBody: 'Tambahkan pelacak dengan nilai-nilai ini. Progress menunjukkan berapa yang perlu disisihkan setiap hari, memperbaruinya setiap kali Anda mencatat setoran, dan memberi tahu apakah Anda di jalur yang tepat.',
+    trackBody: 'Tambahkan pelacak dengan nilai-nilai ini. App Kemajuan menunjukkan berapa yang perlu disisihkan setiap hari, memperbaruinya setiap kali Anda mencatat setoran, dan memberi tahu apakah Anda di jalur yang tepat.',
     howTitle: 'Cara kerja kalkulator',
     how: [
       'Kalkulator mengambil sisa yang perlu ditabung, yaitu target Anda dikurangi yang sudah ditabung, lalu membaginya ke waktu yang tersisa hingga tanggal target. Menabung {money:5000} dari {date:01-01} hingga {date:12-31} berarti sekitar {money:417} per bulan, {money:96} per minggu, atau {money:14} per hari.',
@@ -46,8 +47,8 @@ const content: CalculatorsContent = {
     ],
     faq: [
       { q: 'Berapa yang sebaiknya saya tabung setiap bulan?', a: 'Kurangi target Anda dengan yang sudah ditabung, lalu bagi dengan jumlah bulan yang tersisa. Kalkulator ini menghitungnya untuk Anda, dan juga menampilkan jumlah per minggu dan per hari, yang mungkin terasa lebih ringan.' },
-      { q: 'Bagaimana cara menabung {money:5000} dalam setahun?', a: 'Sisihkan sekitar {money:417} per bulan, {money:96} per minggu, atau {money:14} per hari. Transfer otomatis setiap gajian menjadikan menabung sebagai kebiasaan, dan pelacak di Progress menunjukkan apakah Anda lebih cepat atau tertinggal dari jadwal.' },
-      { q: 'Bagaimana jika saya mulai terlambat atau melewatkan satu bulan?', a: 'Ubah tanggal mulai, dan kalkulator menghitung jumlah baru dari waktu yang tersisa. Di Progress, laju harian diperbarui setiap kali Anda mencatat, jadi Anda selalu tahu apa yang dibutuhkan untuk mengejar.' },
+      { q: 'Bagaimana cara menabung {money:5000} dalam setahun?', a: 'Sisihkan sekitar {money:417} per bulan, {money:96} per minggu, atau {money:14} per hari. Transfer otomatis setiap gajian menjadikan menabung sebagai kebiasaan, dan pelacak di app Kemajuan menunjukkan apakah Anda lebih cepat atau tertinggal dari jadwal.' },
+      { q: 'Bagaimana jika saya mulai terlambat atau melewatkan satu bulan?', a: 'Ubah tanggal mulai, dan kalkulator menghitung jumlah baru dari waktu yang tersisa. Di app Kemajuan, laju harian diperbarui setiap kali Anda mencatat, jadi Anda selalu tahu apa yang dibutuhkan untuk mengejar.' },
     ],
     fields: {
       goal: 'Target tabungan',
@@ -65,7 +66,7 @@ const content: CalculatorsContent = {
 
   debt: {
     meta: {
-      title: 'Kalkulator Pelunasan Utang: Snowball vs Avalanche | Progress',
+      title: 'Kalkulator Pelunasan Utang: Snowball vs Avalanche | Kemajuan',
       description: 'Bandingkan metode snowball dan avalanche: lihat kapan Anda bebas utang, berapa total bunga yang dibayar, dan utang mana yang sebaiknya dilunasi lebih dulu.',
     },
     name: 'Kalkulator pelunasan utang',
@@ -73,7 +74,7 @@ const content: CalculatorsContent = {
     h1: 'Kalkulator pelunasan utang: snowball vs avalanche',
     intro: 'Masukkan daftar utang Anda dan berapa yang bisa Anda bayar setiap bulan. Lihat kapan Anda bebas utang dengan setiap metode, berapa bunga yang Anda bayar, dan utang mana yang dilunasi lebih dulu.',
     templateCta: 'Bandingkan snowball dan avalanche dengan kalkulator pelunasan utang',
-    trackBody: 'Tambahkan pelacak dengan nilai-nilai ini dan catat setiap pembayaran saat Anda melakukannya. Progress menunjukkan sejauh mana kemajuan Anda dan apakah Anda di jalur yang tepat untuk bebas utang tepat waktu. Lebih suka memantau setiap utang secara terpisah? Tambahkan satu pelacak per utang dan kelompokkan dalam satu kategori.',
+    trackBody: 'Tambahkan pelacak dengan nilai-nilai ini dan catat setiap pembayaran saat Anda melakukannya. App Kemajuan menunjukkan sejauh mana kemajuan Anda dan apakah Anda di jalur yang tepat untuk bebas utang tepat waktu. Lebih suka memantau setiap utang secara terpisah? Tambahkan satu pelacak per utang dan kelompokkan dalam satu kategori.',
     howTitle: 'Snowball atau avalanche?',
     how: [
       'Kedua metode membayar cicilan minimum setiap utang dan mengarahkan sisa anggaran bulanan Anda ke satu utang pada satu waktu. Setelah utang itu lunas, pembayarannya dialihkan ke utang berikutnya, jadi Anda membayar jumlah yang sama setiap bulan sampai bebas utang.',
@@ -120,7 +121,7 @@ const content: CalculatorsContent = {
 
   reading: {
     meta: {
-      title: 'Kalkulator Target Membaca: Berapa Halaman Sehari? | Progress',
+      title: 'Kalkulator Target Membaca: Berapa Halaman Sehari? | Kemajuan',
       description: 'Cari tahu berapa halaman sehari yang perlu dibaca untuk mencapai target membaca Anda, entah 12, 24, atau 52 buku tahun ini, dan berapa lama waktunya setiap hari.',
     },
     name: 'Kalkulator target membaca',
@@ -128,7 +129,7 @@ const content: CalculatorsContent = {
     h1: 'Kalkulator target membaca',
     intro: 'Masukkan berapa buku yang ingin Anda baca dan kapan tenggatnya. Lihat berapa halaman sehari yang dibutuhkan, berapa lama waktunya, dan seberapa sering Anda menamatkan satu buku.',
     templateCta: 'Hitung halaman harian Anda dengan kalkulator target membaca',
-    trackBody: 'Tambahkan pelacak dengan nilai-nilai ini dan ketuk tindakan cepat setiap kali Anda menamatkan buku. Progress menunjukkan apakah Anda lebih cepat dari target membaca atau perlu mempercepat langkah.',
+    trackBody: 'Tambahkan pelacak dengan nilai-nilai ini dan ketuk tindakan cepat setiap kali Anda menamatkan buku. App Kemajuan menunjukkan apakah Anda lebih cepat dari target membaca atau perlu mempercepat langkah.',
     howTitle: 'Cara kerja kalkulator',
     how: [
       'Kalkulator mengalikan sisa buku dengan rata-rata tebalnya, lalu membagi jumlah halaman dengan sisa hari hingga tanggal target. Membaca 24 buku setebal 300 halaman dalam setahun berarti {n:7200} halaman, atau sekitar 20 halaman sehari.',
@@ -158,7 +159,7 @@ const content: CalculatorsContent = {
 
   running: {
     meta: {
-      title: 'Kalkulator Target Lari: Rencanakan Jarak Tahunan | Progress',
+      title: 'Kalkulator Target Lari: Rencanakan Jarak Tahunan | Kemajuan',
       description: 'Ubah target lari tahunan, misalnya {distance:1000}, menjadi jarak per minggu dan per sesi lari, dengan rencana untuk meningkatkannya secara aman.',
     },
     name: 'Kalkulator target lari',
@@ -166,7 +167,7 @@ const content: CalculatorsContent = {
     h1: 'Kalkulator target lari',
     intro: 'Masukkan target jarak dan seberapa sering Anda lari. Lihat seberapa jauh Anda perlu lari setiap minggu dan setiap sesi, serta cara meningkatkannya secara bertahap.',
     templateCta: 'Rencanakan jarak mingguan dengan kalkulator target lari',
-    trackBody: 'Tambahkan pelacak dengan nilai-nilai ini dan catat setiap lari dengan tindakan cepat. Progress menunjukkan laju Anda dan apakah Anda di jalur yang tepat untuk selesai tepat waktu.',
+    trackBody: 'Tambahkan pelacak dengan nilai-nilai ini dan catat setiap lari dengan tindakan cepat. App Kemajuan menunjukkan laju Anda dan apakah Anda di jalur yang tepat untuk selesai tepat waktu.',
     howTitle: 'Cara kerja kalkulator',
     how: [
       'Kalkulator membagi sisa jarak dengan jumlah minggu hingga tanggal target, lalu dengan jumlah lari Anda per minggu. Lari {distance:1000} dalam setahun berarti sekitar {distance:19.2} per minggu, atau {distance:6.4} per sesi jika Anda lari tiga kali seminggu.',
@@ -198,8 +199,8 @@ const content: CalculatorsContent = {
 
   water: {
     meta: {
-      title: 'Kalkulator Kebutuhan Air Minum: Berapa Liter Sehari? | Progress',
-      description: 'Perkirakan berapa banyak air yang perlu Anda minum sehari berdasarkan berat badan dan olahraga, serta berapa gelas jumlahnya. Lalu lacak di Progress.',
+      title: 'Kalkulator Kebutuhan Air Minum: Berapa Liter Sehari? | Kemajuan',
+      description: 'Perkirakan berapa banyak air yang perlu Anda minum sehari berdasarkan berat badan dan olahraga, serta berapa gelas jumlahnya. Lalu lacak di app Kemajuan.',
     },
     name: 'Kalkulator kebutuhan air',
     card: 'Berapa banyak air yang perlu diminum sehari',
@@ -216,7 +217,7 @@ const content: CalculatorsContent = {
     faq: [
       { q: 'Berapa banyak air yang sebaiknya saya minum sehari?', a: 'Tergantung ukuran tubuh, seberapa aktif Anda, dan cuaca. Perkiraan yang umum adalah sekitar 33 mL per kilogram berat badan: sekitar {volume:80|2300} untuk orang dengan berat {weight:160|70}, ditambah lebih banyak saat berolahraga.' },
       { q: 'Apakah kopi dan teh dihitung?', a: 'Ya. Air putih, susu, teh, dan kopi semuanya dihitung sebagai cairan yang Anda butuhkan, begitu pula air dalam makanan seperti buah, sayur, dan sup.' },
-      { q: 'Bagaimana cara minum lebih banyak air?', a: 'Taruh botol di tempat yang terlihat, minum segelas setiap kali makan, dan catat setiap gelas di Progress. Melihat berapa gelas yang tersisa hari ini mendorong Anda untuk minum gelas berikutnya.' },
+      { q: 'Bagaimana cara minum lebih banyak air?', a: 'Taruh botol di tempat yang terlihat, minum segelas setiap kali makan, dan catat setiap gelas di app Kemajuan. Melihat berapa gelas yang tersisa hari ini mendorong Anda untuk minum gelas berikutnya.' },
     ],
     fields: {
       weight: 'Berat badan Anda',
@@ -238,15 +239,15 @@ const content: CalculatorsContent = {
 
   weight: {
     meta: {
-      title: 'Kalkulator Target Berat Badan: Kapan Tercapai? | Progress',
-      description: 'Cari tahu kapan Anda mencapai berat badan target dengan laju yang stabil. Masukkan berat badan, target, dan laju mingguan, lalu lacak kemajuan Anda di Progress.',
+      title: 'Kalkulator Target Berat Badan: Kapan Tercapai? | Kemajuan',
+      description: 'Cari tahu kapan Anda mencapai berat badan target dengan laju yang stabil. Masukkan berat badan, target, dan laju mingguan, lalu lacak kemajuan Anda di app Kemajuan.',
     },
     name: 'Kalkulator target berat badan',
     card: 'Tanggal Anda mencapai berat badan target',
     h1: 'Kapan berat badan target saya tercapai?',
     intro: 'Masukkan berat badan saat ini, target Anda, dan laju mingguan. Lihat tanggal Anda mencapainya, lalu buat pelacak untuk memantau kemajuan Anda.',
     templateCta: 'Temukan tanggal target Anda dengan kalkulator target berat badan',
-    trackBody: 'Tambahkan pelacak dengan nilai-nilai ini dan catat berat badan Anda seminggu sekali. Progress menunjukkan sejauh mana kemajuan Anda dan apakah Anda di jalur yang tepat untuk tanggal target.',
+    trackBody: 'Tambahkan pelacak dengan nilai-nilai ini dan catat berat badan Anda seminggu sekali. App Kemajuan menunjukkan sejauh mana kemajuan Anda dan apakah Anda di jalur yang tepat untuk tanggal target.',
     howTitle: 'Cara kerja kalkulator',
     how: [
       'Kalkulator membagi berat badan yang ingin diturunkan dengan laju mingguan Anda untuk mendapatkan jumlah minggu, lalu menghitungnya dari tanggal mulai. Menurunkan {weight:20|10} dengan laju {weight:1|0.5} per minggu butuh 20 minggu, sekitar empat setengah bulan.',
@@ -256,7 +257,7 @@ const content: CalculatorsContent = {
     faq: [
       { q: 'Berapa lama waktu untuk menurunkan {weight:20|10}?', a: 'Dengan laju {weight:1|0.5} per minggu, sekitar 20 minggu, atau empat setengah bulan. Dengan laju {weight:2|1} per minggu, sekitar 10 minggu.' },
       { q: 'Bisakah dipakai untuk menaikkan berat badan?', a: 'Bisa. Masukkan target di atas berat badan Anda saat ini, dan kalkulator menunjukkan kapan Anda mencapainya dengan laju mingguan Anda.' },
-      { q: 'Mengapa berat badan saya tidak turun setiap minggu?', a: 'Perubahan harian kadar air, garam, dan makanan bisa menyamarkan kemajuan Anda selama satu atau dua minggu. Lihat trennya selama sebulan; grafik di Progress menunjukkan ke mana arah Anda.' },
+      { q: 'Mengapa berat badan saya tidak turun setiap minggu?', a: 'Perubahan harian kadar air, garam, dan makanan bisa menyamarkan kemajuan Anda selama satu atau dua minggu. Lihat trennya selama sebulan; grafik di app Kemajuan menunjukkan ke mana arah Anda.' },
     ],
     fields: {
       current: 'Berat badan saat ini',
@@ -281,7 +282,7 @@ const content: CalculatorsContent = {
     unit: 'Satuan',
     optional: '(opsional)',
     resultTitle: 'Rencana Anda',
-    trackTitle: 'Lacak di Progress',
+    trackTitle: 'Lacak di app Kemajuan',
     templateLink: 'Template resolusi: {name}',
     moreTitle: 'Kalkulator gratis lainnya',
     faqTitle: 'Pertanyaan',

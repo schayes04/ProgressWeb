@@ -1,11 +1,12 @@
 // Arabic interface strings (Modern Standard Arabic for a Gulf/Saudi audience).
-// The app runs in English on Arabic devices, so its name stays Progress. The
-// badge text is Apple's own («تنزيل من App Store»); widgets are «أدوات», as Apple
-// calls them in Arabic, so the calculators are «حاسبات» rather than «أدوات».
+// The app's Arabic name is تقدّم, bare as a name and تطبيق «تقدّم» in a sentence,
+// as the app's glossary writes it. The badge text is Apple's own («تنزيل من
+// App Store»); widgets are «أدوات», as Apple calls them in Arabic, so the
+// calculators are «حاسبات» rather than «أدوات».
 import type { UiStrings } from '../ui';
 
 const ui: UiStrings = {
-  appName: 'Progress',
+  appName: 'تقدّم',
   skipToContent: 'الانتقال إلى المحتوى',
   landmarks: { main: 'القائمة الرئيسية', breadcrumb: 'مسار التنقل' },
   nav: { features: 'الميزات', resolutions: 'أهداف السنة الجديدة', support: 'مركز المساعدة', pressKit: 'الحقيبة الإعلامية' },
@@ -17,7 +18,7 @@ const ui: UiStrings = {
   footer: { freeTools: 'حاسبات مجانية', helpSocial: 'المساعدة والتواصل', policies: 'الخصوصية والشروط', madeBy: 'من تطوير Shayes Apps' },
   notFound: { title: 'الصفحة غير موجودة', body: 'الصفحة التي تبحث عنها نُقلت أو لم تكن موجودة أصلًا.', home: 'الذهاب إلى الصفحة الرئيسية' },
   breadcrumbHome: 'الرئيسية',
-  opening: 'جارٍ فتح Progress…',
+  opening: 'جارٍ فتح تطبيق «تقدّم»…',
 };
 
 export default ui;

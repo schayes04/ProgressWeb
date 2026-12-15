@@ -1,8 +1,9 @@
 // Kalkulačky zdarma, Czech. Formal "vy", as in the rest of the Czech copy.
-// Terms match the other Czech files (tracker, cílová hodnota, termín, rychlé
-// akce); the Add Tracker card keeps the app's English labels. Plain-text amounts
-// are metric. Result strings are worded so the counts and amounts the script
-// fills in read naturally in Czech. Search terms: spořicí kalkulačka, kolik
+// Terms match the other Czech files and the app (tracker, cílová hodnota, termín,
+// rychlé akce; „aplikace Pokrok“); the Add Tracker card uses the app's Czech
+// strings, and the running tracker names are its onboarding samples. Plain-text
+// amounts are metric. Result strings are worded so the counts and amounts the
+// script fills in read naturally in Czech. Search terms: spořicí kalkulačka, kolik
 // spořit měsíčně, splácení dluhů, metoda sněhové koule, lavinová metoda,
 // čtenářský cíl, kalkulačka pitného režimu, kolik vody denně, kalkulačka hubnutí.
 
@@ -11,17 +12,17 @@ import type { CalculatorsContent } from '../types';
 const content: CalculatorsContent = {
   hub: {
     meta: {
-      title: 'Kalkulačky zdarma: spoření, dluhy, čtení a další | Progress',
+      title: 'Kalkulačky zdarma: spoření, dluhy, čtení a další | Pokrok',
       description: 'Kalkulačky pro vaše cíle zdarma: kolik spořit, kdy budete bez dluhů, kolik stran denně číst, kolik týdně naběhat, kolik vody pít a kdy zhubnete.',
     },
     name: 'Kalkulačky',
     h1: 'Kalkulačky pro vaše cíle zdarma',
-    intro: 'Udělejte z cíle plán. Každá kalkulačka spočítá, co obnáší každý měsíc, týden nebo den, a ukáže, jak to sledovat v aplikaci Progress.',
+    intro: 'Udělejte z cíle plán. Každá kalkulačka spočítá, co obnáší každý měsíc, týden nebo den, a ukáže, jak to sledovat v aplikaci Pokrok.',
     resolutionsTitle: 'Plánujete novoroční předsevzetí?',
-    resolutionsBody: 'Ke každé kalkulačce patří šablona předsevzetí s hodnotami, které zadáte do aplikace Progress, a s tipy, jak vydržet.',
+    resolutionsBody: 'Ke každé kalkulačce patří šablona předsevzetí s hodnotami, které zadáte do aplikace Pokrok, a s tipy, jak vydržet.',
     resolutionsLink: 'Zobrazit šablony předsevzetí',
-    ctaTitle: 'Dosáhněte svých cílů s aplikací Progress',
-    ctaBody: 'Progress pro iPhone, iPad a Mac.',
+    ctaTitle: 'Dosáhněte svých cílů s aplikací Pokrok',
+    ctaBody: 'Aplikace Pokrok pro iPhone, iPad a Mac.',
   },
 
   fromResolutions: {
@@ -31,15 +32,15 @@ const content: CalculatorsContent = {
 
   savings: {
     meta: {
-      title: 'Spořicí kalkulačka: kolik spořit měsíčně | Progress',
-      description: 'Spočítejte si, kolik měsíčně, týdně a denně spořit, abyste spořicího cíle dosáhli k určitému datu, s úroky i bez nich. Pak ho sledujte v aplikaci Progress.',
+      title: 'Spořicí kalkulačka: kolik spořit měsíčně | Pokrok',
+      description: 'Spočítejte si, kolik měsíčně, týdně a denně spořit, abyste spořicího cíle dosáhli k určitému datu, s úroky i bez nich. Pak ho sledujte v aplikaci Pokrok.',
     },
     name: 'Spořicí kalkulačka',
     card: 'Kolik měsíčně spořit, abyste cíle dosáhli včas',
     h1: 'Spořicí kalkulačka',
     intro: 'Zadejte, kolik chcete našetřit a kdy to potřebujete. Uvidíte, co to obnáší každý měsíc, týden a den, a nastavíte si tracker, který vás k cíli dovede.',
     templateCta: 'Spočítejte si vlastní spořicí plán v kalkulačce',
-    trackBody: 'Přidejte tracker s těmito hodnotami. Progress ukáže, kolik si každý den odložit, s každým zapsaným vkladem to přepočítá a řekne vám, jestli cíl stíháte.',
+    trackBody: 'Přidejte tracker s těmito hodnotami. Aplikace Pokrok ukáže, kolik si každý den odložit, s každým zapsaným vkladem to přepočítá a řekne vám, jestli cíl stíháte.',
     howTitle: 'Jak kalkulačka počítá',
     how: [
       'Vezme to, co vám zbývá našetřit, tedy cíl minus to, co už máte, a rozloží to do doby, která zbývá do cílového data. Našetřit {money:5000} od {date:01-01} do {date:12-31} vychází zhruba na {money:417} měsíčně, {money:96} týdně nebo {money:14} denně.',
@@ -47,8 +48,8 @@ const content: CalculatorsContent = {
     ],
     faq: [
       { q: 'Kolik měsíčně spořit?', a: 'Od cíle odečtěte, co už máte našetřeno, a zbytek vydělte počtem měsíců, které vám zbývají. Kalkulačka to udělá za vás a ukáže i týdenní a denní částky, které se mohou zdát snáz zvládnutelné.' },
-      { q: 'Jak našetřit {money:5000} za rok?', a: 'Odkládejte si zhruba {money:417} měsíčně, {money:96} týdně nebo {money:14} denně. Trvalý příkaz v den výplaty udělá ze spoření samozřejmost a tracker v aplikaci Progress ukáže, jestli jste v předstihu, nebo ve skluzu.' },
-      { q: 'Co když začnu pozdě nebo měsíc vynechám?', a: 'Změňte datum začátku a kalkulačka spočítá novou částku podle času, který vám zbývá. V aplikaci Progress se denní tempo přepočítá s každým záznamem, takže vždycky víte, co je potřeba, abyste to dohnali.' },
+      { q: 'Jak našetřit {money:5000} za rok?', a: 'Odkládejte si zhruba {money:417} měsíčně, {money:96} týdně nebo {money:14} denně. Trvalý příkaz v den výplaty udělá ze spoření samozřejmost a tracker v aplikaci Pokrok ukáže, jestli jste v předstihu, nebo ve skluzu.' },
+      { q: 'Co když začnu pozdě nebo měsíc vynechám?', a: 'Změňte datum začátku a kalkulačka spočítá novou částku podle času, který vám zbývá. V aplikaci Pokrok se denní tempo přepočítá s každým záznamem, takže vždycky víte, co je potřeba, abyste to dohnali.' },
     ],
     fields: {
       goal: 'Spořicí cíl',
@@ -66,7 +67,7 @@ const content: CalculatorsContent = {
 
   debt: {
     meta: {
-      title: 'Splácení dluhů: sněhová koule, nebo lavina? | Progress',
+      title: 'Splácení dluhů: sněhová koule, nebo lavina? | Pokrok',
       description: 'Porovnejte metodu sněhové koule a lavinovou metodu: zjistěte, kdy budete bez dluhů, kolik zaplatíte na úrocích a který dluh splatit jako první.',
     },
     name: 'Kalkulačka splácení dluhů',
@@ -74,7 +75,7 @@ const content: CalculatorsContent = {
     h1: 'Kalkulačka splácení dluhů: sněhová koule, nebo lavina?',
     intro: 'Zadejte své dluhy a kolik můžete každý měsíc splácet. Uvidíte, kdy budete s každou z metod bez dluhů, kolik zaplatíte na úrocích a který dluh vzít jako první.',
     templateCta: 'Porovnejte sněhovou kouli a lavinu v kalkulačce splácení dluhů',
-    trackBody: 'Přidejte tracker s těmito hodnotami a každou splátku zapište, jakmile ji zaplatíte. Progress ukáže, kam jste se dostali a jestli stíháte datum, kdy budete bez dluhů. Chcete sledovat každý dluh zvlášť? Přidejte pro každý vlastní tracker a seskupte je do kategorie.',
+    trackBody: 'Přidejte tracker s těmito hodnotami a každou splátku zapište, jakmile ji zaplatíte. Aplikace Pokrok ukáže, kam jste se dostali a jestli stíháte datum, kdy budete bez dluhů. Chcete sledovat každý dluh zvlášť? Přidejte pro každý vlastní tracker a seskupte je do kategorie.',
     howTitle: 'Sněhová koule, nebo lavina?',
     how: [
       'Obě metody platí minimální splátku u všech dluhů a zbytek měsíčního rozpočtu posílají vždy na jeden dluh. Když je splacený, jeho splátka se převede na další, takže každý měsíc platíte stejnou částku, dokud nejste bez dluhů.',
@@ -121,7 +122,7 @@ const content: CalculatorsContent = {
 
   reading: {
     meta: {
-      title: 'Čtenářský cíl: kolik stran denně číst? | Progress',
+      title: 'Čtenářský cíl: kolik stran denně číst? | Pokrok',
       description: 'Zjistěte, kolik stran denně musíte číst, abyste splnili čtenářský cíl, ať je to 12, 24 nebo 52 knih za rok, a kolik času vám to každý den zabere.',
     },
     name: 'Kalkulačka čtenářského cíle',
@@ -129,7 +130,7 @@ const content: CalculatorsContent = {
     h1: 'Kalkulačka čtenářského cíle',
     intro: 'Zadejte, kolik knih chcete přečíst a do kdy. Uvidíte, kolik stran denně to obnáší, jak dlouho vám to zabere a jak často dočtete knihu.',
     templateCta: 'Spočítejte si strany na den v kalkulačce čtenářského cíle',
-    trackBody: 'Přidejte tracker s těmito hodnotami a pokaždé, když dočtete knihu, klepněte na rychlou akci. Progress ukáže, jestli jste se čtenářským cílem v předstihu, nebo musíte přidat.',
+    trackBody: 'Přidejte tracker s těmito hodnotami a pokaždé, když dočtete knihu, klepněte na rychlou akci. Aplikace Pokrok ukáže, jestli jste se čtenářským cílem v předstihu, nebo musíte přidat.',
     howTitle: 'Jak kalkulačka počítá',
     how: [
       'Vynásobí počet knih, které vám zbývají, jejich průměrnou délkou a počet stran vydělí počtem dní do cílového data. 24 knih po 300 stranách za rok je {n:7200} stran, tedy zhruba 20 stran denně.',
@@ -159,7 +160,7 @@ const content: CalculatorsContent = {
 
   running: {
     meta: {
-      title: 'Běžecká kalkulačka: naplánujte si roční kilometry | Progress',
+      title: 'Běžecká kalkulačka: naplánujte si roční kilometry | Pokrok',
       description: 'Proměňte roční běžecký cíl, třeba {distance:1000}, v týdenní vzdálenost a vzdálenost na jeden běh, s plánem, jak objem bezpečně navyšovat.',
     },
     name: 'Kalkulačka běžeckého cíle',
@@ -167,7 +168,7 @@ const content: CalculatorsContent = {
     h1: 'Kalkulačka běžeckého cíle',
     intro: 'Zadejte svůj cíl a jak často běháte. Uvidíte, kolik uběhnout každý týden a při každém běhu a jak se k tomu postupně dopracovat.',
     templateCta: 'Naplánujte si týdenní vzdálenost v kalkulačce běžeckého cíle',
-    trackBody: 'Přidejte tracker s těmito hodnotami a každý běh zapište rychlou akcí. Progress ukáže vaše tempo a jestli to do termínu stihnete.',
+    trackBody: 'Přidejte tracker s těmito hodnotami a každý běh zapište rychlou akcí. Aplikace Pokrok ukáže vaše tempo a jestli to do termínu stihnete.',
     howTitle: 'Jak kalkulačka počítá',
     how: [
       'Vydělí vzdálenost, která vám zbývá, počtem týdnů do cílového data a pak počtem běhů za týden. Uběhnout {distance:1000} za rok znamená zhruba {distance:19.2} týdně, tedy {distance:6.4} na běh při třech bězích týdně.',
@@ -194,13 +195,13 @@ const content: CalculatorsContent = {
       already: 'Při {now} týdně už běháte dost na to, abyste to stihli včas.',
       done: 'Už máte naběháno {goal}. Co takhle větší cíl?',
     },
-    tracker: { mile: 'Naběhané míle', kilometer: 'Naběhané kilometry' },
+    tracker: { mile: 'Uběhnuté míle', kilometer: 'Uběhnuté kilometry' },
   },
 
   water: {
     meta: {
-      title: 'Pitný režim: kolik vody denně vypít? | Progress',
-      description: 'Odhadněte, kolik vody denně pít podle své váhy a toho, kolik se hýbete, a kolik sklenic to je. Pak svůj pitný režim sledujte v aplikaci Progress.',
+      title: 'Pitný režim: kolik vody denně vypít? | Pokrok',
+      description: 'Odhadněte, kolik vody denně pít podle své váhy a toho, kolik se hýbete, a kolik sklenic to je. Pak svůj pitný režim sledujte v aplikaci Pokrok.',
     },
     name: 'Kalkulačka pitného režimu',
     card: 'Kolik vody denně vypít',
@@ -217,7 +218,7 @@ const content: CalculatorsContent = {
     faq: [
       { q: 'Kolik vody denně pít?', a: 'Záleží na vaší postavě, na tom, jak jste aktivní, a na počasí. Běžný odhad je zhruba 33 ml na kilogram tělesné hmotnosti: asi {volume:80|2300} pro člověka, který váží {weight:160|70}, a víc, když sportujete.' },
       { q: 'Počítá se káva a čaj?', a: 'Ano. Do příjmu tekutin se počítá voda, mléko, čaj i káva, stejně jako voda v jídle, například v ovoci, zelenině a polévce.' },
-      { q: 'Jak pít víc vody?', a: 'Mějte láhev na očích, ke každému jídlu si dejte sklenici a každou zapište do aplikace Progress. Když vidíte, kolik sklenic vám dnes ještě zbývá, snáz sáhnete po další.' },
+      { q: 'Jak pít víc vody?', a: 'Mějte láhev na očích, ke každému jídlu si dejte sklenici a každou zapište do aplikace Pokrok. Když vidíte, kolik sklenic vám dnes ještě zbývá, snáz sáhnete po další.' },
     ],
     fields: {
       weight: 'Vaše váha',
@@ -239,15 +240,15 @@ const content: CalculatorsContent = {
 
   weight: {
     meta: {
-      title: 'Kalkulačka hubnutí: kdy dosáhnu cílové váhy? | Progress',
-      description: 'Zjistěte, kdy při stálém tempu dosáhnete cílové váhy. Zadejte svou váhu, cíl a týdenní tempo a pak sledujte svůj pokrok v aplikaci Progress.',
+      title: 'Kalkulačka hubnutí: kdy dosáhnu cílové váhy? | Pokrok',
+      description: 'Zjistěte, kdy při stálém tempu dosáhnete cílové váhy. Zadejte svou váhu, cíl a týdenní tempo a pak sledujte svůj pokrok v aplikaci Pokrok.',
     },
     name: 'Kalkulačka cílové váhy',
     card: 'Kdy dosáhnete cílové váhy',
     h1: 'Kdy dosáhnu cílové váhy?',
     intro: 'Zadejte svou současnou váhu, cíl a týdenní tempo. Uvidíte, kdy budete v cíli, a nastavíte si tracker, se kterým budete svůj pokrok sledovat.',
     templateCta: 'Zjistěte své cílové datum v kalkulačce cílové váhy',
-    trackBody: 'Přidejte tracker s těmito hodnotami a jednou týdně zapište svou váhu. Progress ukáže, kam jste se dostali a jestli cílové datum stíháte.',
+    trackBody: 'Přidejte tracker s těmito hodnotami a jednou týdně zapište svou váhu. Aplikace Pokrok ukáže, kam jste se dostali a jestli cílové datum stíháte.',
     howTitle: 'Jak kalkulačka počítá',
     how: [
       'Vydělí váhu, kterou chcete zhubnout, vaším týdenním tempem, zjistí tak počet týdnů a ty připočte k datu začátku. Zhubnout {weight:20|10} při {weight:1|0.5} týdně trvá 20 týdnů, tedy zhruba čtyři a půl měsíce.',
@@ -257,7 +258,7 @@ const content: CalculatorsContent = {
     faq: [
       { q: 'Jak dlouho trvá zhubnout {weight:20|10}?', a: 'Při {weight:1|0.5} týdně zhruba 20 týdnů, tedy čtyři a půl měsíce. Při {weight:2|1} týdně zhruba 10 týdnů.' },
       { q: 'Dá se kalkulačka použít i na přibírání?', a: 'Ano. Zadejte cíl vyšší, než je vaše současná váha, a kalkulačka ukáže, kdy ho při svém týdenním tempu dosáhnete.' },
-      { q: 'Proč moje váha neklesá každý týden?', a: 'Výkyvy v množství vody, soli a jídla mohou váš pokrok na týden či dva zakrýt. Sledujte trend za měsíc; graf v aplikaci Progress ukazuje, kterým směrem se ubíráte.' },
+      { q: 'Proč moje váha neklesá každý týden?', a: 'Výkyvy v množství vody, soli a jídla mohou váš pokrok na týden či dva zakrýt. Sledujte trend za měsíc; graf v aplikaci Pokrok ukazuje, kterým směrem se ubíráte.' },
     ],
     fields: {
       current: 'Současná váha',
@@ -282,7 +283,7 @@ const content: CalculatorsContent = {
     unit: 'Jednotka',
     optional: '(nepovinné)',
     resultTitle: 'Váš plán',
-    trackTitle: 'Sledujte to v aplikaci Progress',
+    trackTitle: 'Sledujte to v aplikaci Pokrok',
     templateLink: 'Šablona předsevzetí: {name}',
     moreTitle: 'Další kalkulačky zdarma',
     faqTitle: 'Otázky',

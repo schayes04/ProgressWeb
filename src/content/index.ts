@@ -19,6 +19,7 @@ import ptBR from './pt-BR';
 import ru from './ru';
 import zhHans from './zh-Hans';
 import zhHant from './zh-Hant';
+import zhHK from './zh-HK';
 import ar from './ar';
 import ca from './ca';
 import cs from './cs';
@@ -85,6 +86,7 @@ const CONTENT: Partial<Record<Locale, SiteContent | undefined>> = {
   vi,
   'zh-Hans': zhHans,
   'zh-Hant': zhHant,
+  'zh-HK': zhHK,
 };
 
 export const hasContent = (locale: Locale): boolean => Boolean(CONTENT[locale]);

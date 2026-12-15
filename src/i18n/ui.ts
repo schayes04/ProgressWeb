@@ -223,8 +223,14 @@ const zhHant: UiStrings = {
   opening: '正在打開「進度」…',
 };
 
-// Hong Kong: Taiwan's Traditional Chinese with Hong Kong wording (私隱, not 隱私權).
-const zhHK: UiStrings = { ...zhHant, footer: { ...zhHant.footer, policies: '私隱與條款' } };
+// Hong Kong: Taiwan's Traditional Chinese with Hong Kong wording (私隱, not 隱私權;
+// 傳媒資料, as on the Countdowns site) and the app's 開啟 for open.
+const zhHK: UiStrings = {
+  ...zhHant,
+  nav: { ...zhHant.nav, pressKit: '傳媒資料' },
+  footer: { ...zhHant.footer, policies: '私隱與條款' },
+  opening: '正在開啟「進度」…',
+};
 
 /** Strings for every locale; a language still being translated shows the English ones. */
 export const UI: Record<Locale, UiStrings> = {

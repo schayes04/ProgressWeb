@@ -1,10 +1,11 @@
-// Interface strings, Greek. Voice: the polite plural ("εσείς"), as in Apple's
-// Greek marketing and iOS. The app keeps its name, Progress; its own screens
-// are in English on Greek devices. The download text is Apple's Greek badge.
+// Interface strings, Greek. Voice: the polite plural ("εσείς"), as in the app
+// and in Apple's Greek marketing and iOS. The app's Greek name is Πρόοδος, in
+// sentences "η εφαρμογή Πρόοδος" (never declined). The download text is Apple's
+// Greek badge.
 import type { UiStrings } from '../ui';
 
 const ui: UiStrings = {
-  appName: 'Progress',
+  appName: 'Πρόοδος',
   skipToContent: 'Μετάβαση στο περιεχόμενο',
   landmarks: { main: 'Κύριο μενού', breadcrumb: 'Διαδρομή πλοήγησης' },
   nav: { features: 'Δυνατότητες', resolutions: 'Στόχοι νέας χρονιάς', support: 'Κέντρο βοήθειας', pressKit: 'Υλικό Τύπου' },
@@ -16,7 +17,7 @@ const ui: UiStrings = {
   footer: { freeTools: 'Δωρεάν εργαλεία', helpSocial: 'Βοήθεια και κοινωνικά δίκτυα', policies: 'Απόρρητο και όροι', madeBy: 'Από τη Shayes Apps' },
   notFound: { title: 'Η σελίδα δεν βρέθηκε', body: 'Η σελίδα που αναζητάτε έχει μετακινηθεί ή δεν υπήρξε ποτέ.', home: 'Μετάβαση στην αρχική σελίδα' },
   breadcrumbHome: 'Αρχική',
-  opening: 'Άνοιγμα του Progress…',
+  opening: 'Άνοιγμα της εφαρμογής Πρόοδος…',
 };
 
 export default ui;

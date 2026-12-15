@@ -1,10 +1,11 @@
-// Interface strings, Turkish. Voice: the polite "siz", as in Apple's Turkish
-// marketing and iOS. The app keeps its name, Progress; its own screens are in
-// English on Turkish devices. The download text is Apple's Turkish badge.
+// Interface strings, Turkish. Voice: the polite "siz", as in the app and in
+// Apple's Turkish marketing and iOS. The app's Turkish name is İlerleme, in
+// sentences "İlerleme uygulaması" (suffixes go on uygulaması). The download
+// text is Apple's Turkish badge.
 import type { UiStrings } from '../ui';
 
 const ui: UiStrings = {
-  appName: 'Progress',
+  appName: 'İlerleme',
   skipToContent: 'İçeriğe geç',
   landmarks: { main: 'Ana menü', breadcrumb: 'Sayfa yolu' },
   nav: { features: 'Özellikler', resolutions: 'Yeni Yıl Hedefleri', support: 'Yardım Merkezi', pressKit: 'Basın Kiti' },
@@ -16,7 +17,7 @@ const ui: UiStrings = {
   footer: { freeTools: 'Ücretsiz araçlar', helpSocial: 'Yardım ve sosyal medya', policies: 'Gizlilik ve koşullar', madeBy: 'Shayes Apps tarafından geliştirildi' },
   notFound: { title: 'Sayfa bulunamadı', body: 'Aradığınız sayfa taşınmış ya da hiç var olmamış.', home: 'Ana sayfaya gidin' },
   breadcrumbHome: 'Ana Sayfa',
-  opening: 'Progress açılıyor…',
+  opening: 'İlerleme uygulaması açılıyor…',
 };
 
 export default ui;

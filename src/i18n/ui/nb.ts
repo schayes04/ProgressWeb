@@ -1,11 +1,11 @@
 // Interface strings, Norwegian Bokmål. Voice ("du") as in Apple's Norwegian
-// marketing. The app itself shows English on Norwegian devices, so its name
-// stays Progress. The badge text and Apple's system words follow Apple's
-// Norwegian wording.
+// marketing. The app's name is its Norwegian one, Fremgang
+// (CFBundleDisplayName), and «appen Fremgang» in running text. The badge text
+// and Apple's system words follow Apple's Norwegian wording.
 import type { UiStrings } from '../ui';
 
 const ui: UiStrings = {
-  appName: 'Progress',
+  appName: 'Fremgang',
   skipToContent: 'Hopp til innholdet',
   landmarks: { main: 'Hovedmeny', breadcrumb: 'Brødsmulesti' },
   nav: { features: 'Funksjoner', resolutions: 'Nyttårsforsetter', support: 'Hjelpesenter', pressKit: 'Pressemateriell' },
@@ -17,7 +17,7 @@ const ui: UiStrings = {
   footer: { freeTools: 'Gratis verktøy', helpSocial: 'Hjelp og sosiale medier', policies: 'Personvern og vilkår', madeBy: 'Laget av Shayes Apps' },
   notFound: { title: 'Fant ikke siden', body: 'Siden du lette etter, er flyttet eller har aldri eksistert.', home: 'Gå til forsiden' },
   breadcrumbHome: 'Hjem',
-  opening: 'Åpner Progress…',
+  opening: 'Åpner appen Fremgang…',
 };
 
 export default ui;

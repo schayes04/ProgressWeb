@@ -1,5 +1,7 @@
-// Ilmaiset laskurit, Finnish. Voice: informal "sinä"; tracker words (seuranta,
-// tavoitearvo, määräpäivä, pikatoiminnot) match the rest of the Finnish site.
+// Ilmaiset laskurit, Finnish. Voice: informal "sinä"; the app's name (Edistys,
+// in running text ”Edistys-appi”) and tracker words (mittari, tavoitearvo,
+// takaraja, pikatoiminnot) follow the app's Finnish strings, as on the rest of
+// the Finnish site.
 // Result sentences put the script's dates ("31. joulukuuta 2027") before
 // "mennessä" and "alkaen", so they need no case endings, and use counts in the
 // nominative or partitive the number already gives them.
@@ -11,17 +13,17 @@ import type { CalculatorsContent } from '../types';
 const content: CalculatorsContent = {
   hub: {
     meta: {
-      title: 'Ilmaiset tavoitelaskurit: säästö, velka, lukeminen | Progress',
+      title: 'Ilmaiset tavoitelaskurit: säästö, velka, lukeminen | Edistys',
       description: 'Ilmaiset laskurit tavoitteillesi: paljonko säästää, milloin olet veloista vapaa, sivuja päivässä, viikon juoksumatka, vettä päivässä ja tavoitepainon päivä.',
     },
     name: 'Laskurit',
     h1: 'Ilmaiset tavoitelaskurit',
-    intro: 'Tee tavoitteesta suunnitelma. Jokainen laskuri kertoo, mitä tavoite vaatii kuukaudessa, viikossa tai päivässä, ja näyttää, miten seuraat sitä Progressissa.',
+    intro: 'Tee tavoitteesta suunnitelma. Jokainen laskuri kertoo, mitä tavoite vaatii kuukaudessa, viikossa tai päivässä, ja näyttää, miten seuraat sitä Edistys-apissa.',
     resolutionsTitle: 'Suunnitteletko uudenvuodenlupauksiasi?',
-    resolutionsBody: 'Jokaista laskuria vastaa lupauspohja, jossa on Progressiin syötettävät arvot ja vinkit, joilla pysyt mukana.',
+    resolutionsBody: 'Jokaista laskuria vastaa lupauspohja, jossa on Edistys-appiin syötettävät arvot ja vinkit, joilla pysyt mukana.',
     resolutionsLink: 'Katso lupauspohjat',
-    ctaTitle: 'Saavuta tavoitteesi Progressilla',
-    ctaBody: 'Progress iPhonelle, iPadille ja Macille.',
+    ctaTitle: 'Saavuta tavoitteesi Edistys-apilla',
+    ctaBody: 'Edistys-appi iPhonelle, iPadille ja Macille.',
   },
 
   fromResolutions: {
@@ -31,15 +33,15 @@ const content: CalculatorsContent = {
 
   savings: {
     meta: {
-      title: 'Säästölaskuri: paljonko säästää kuukaudessa? | Progress',
-      description: 'Laske, paljonko sinun pitää säästää kuukaudessa, viikossa ja päivässä, jotta saavutat säästötavoitteesi ajoissa, korkoineen tai ilman. Seuraa sitä Progressissa.',
+      title: 'Säästölaskuri: paljonko säästää kuukaudessa? | Edistys',
+      description: 'Laske, paljonko sinun pitää säästää kuukaudessa, viikossa ja päivässä, jotta saavutat säästötavoitteesi ajoissa, korkoineen tai ilman. Seuraa sitä Edistys-apissa.',
     },
     name: 'Säästölaskuri',
     card: 'Paljonko säästää kuukaudessa, jotta tavoite täyttyy ajoissa',
     h1: 'Säästölaskuri',
-    intro: 'Syötä, paljonko haluat säästää ja milloin tarvitset rahat. Näet, mitä se vaatii kuukaudessa, viikossa ja päivässä, ja voit ottaa käyttöön seurannan, joka vie sinut perille.',
+    intro: 'Syötä, paljonko haluat säästää ja milloin tarvitset rahat. Näet, mitä se vaatii kuukaudessa, viikossa ja päivässä, ja voit ottaa käyttöön mittarin, joka vie sinut perille.',
     templateCta: 'Laske oma säästösuunnitelmasi säästölaskurilla',
-    trackBody: 'Lisää seuranta näillä arvoilla. Progress näyttää, paljonko laittaa sivuun päivässä, päivittää luvun aina, kun kirjaat talletuksen, ja kertoo, oletko aikataulussa.',
+    trackBody: 'Lisää mittari näillä arvoilla. Edistys-appi näyttää, paljonko laittaa sivuun päivässä, päivittää luvun aina, kun kirjaat talletuksen, ja kertoo, oletko aikataulussa.',
     howTitle: 'Näin laskuri toimii',
     how: [
       'Laskuri ottaa jäljellä olevan säästettävän summan eli tavoitteesi miinus jo säästämäsi rahat ja jakaa sen tavoitepäivään jäljellä olevalle ajalle. Kun säästät {money:5000} {date:01-01} ja {date:12-31} välisenä aikana, se tekee noin {money:417} kuukaudessa, {money:96} viikossa tai {money:14} päivässä.',
@@ -47,8 +49,8 @@ const content: CalculatorsContent = {
     ],
     faq: [
       { q: 'Paljonko minun pitäisi säästää kuukaudessa?', a: 'Vähennä tavoitteestasi jo säästämäsi summa ja jaa loppu jäljellä olevilla kuukausilla. Laskuri tekee tämän puolestasi ja näyttää myös viikko- ja päiväsummat, jotka voivat tuntua helpommilta.' },
-      { q: 'Miten säästän {money:5000} vuodessa?', a: 'Laita sivuun noin {money:417} kuukaudessa, {money:96} viikossa tai {money:14} päivässä. Automaattinen siirto palkkapäivänä tekee säästämisestä oletuksen, ja seuranta Progressissa näyttää, oletko edellä vai jäljessä.' },
-      { q: 'Entä jos aloitan myöhässä tai yksi kuukausi jää väliin?', a: 'Muuta aloituspäivää, niin laskuri laskee uuden summan jäljellä olevasta ajasta. Progressissa päivätahti päivittyy aina, kun kirjaat, joten tiedät aina, mitä kiriminen vaatii.' },
+      { q: 'Miten säästän {money:5000} vuodessa?', a: 'Laita sivuun noin {money:417} kuukaudessa, {money:96} viikossa tai {money:14} päivässä. Automaattinen siirto palkkapäivänä tekee säästämisestä oletuksen, ja mittari Edistys-apissa näyttää, oletko edellä vai jäljessä.' },
+      { q: 'Entä jos aloitan myöhässä tai yksi kuukausi jää väliin?', a: 'Muuta aloituspäivää, niin laskuri laskee uuden summan jäljellä olevasta ajasta. Edistys-apissa päivätahti päivittyy aina, kun kirjaat, joten tiedät aina, mitä kiriminen vaatii.' },
     ],
     fields: {
       goal: 'Säästötavoite',
@@ -66,7 +68,7 @@ const content: CalculatorsContent = {
 
   debt: {
     meta: {
-      title: 'Velkalaskuri: lumipallo- vai lumivyörymenetelmä? | Progress',
+      title: 'Velkalaskuri: lumipallo- vai lumivyörymenetelmä? | Edistys',
       description: 'Vertaa velkojen maksun lumipallo- ja lumivyörymenetelmää: näe, milloin olet veloista vapaa, paljonko maksat korkoa ja minkä velan maksat ensin.',
     },
     name: 'Velkalaskuri',
@@ -74,7 +76,7 @@ const content: CalculatorsContent = {
     h1: 'Velkalaskuri: lumipallo vai lumivyöry?',
     intro: 'Listaa velkasi ja se, paljonko pystyt maksamaan kuukaudessa. Näet, milloin olet kummallakin menetelmällä veloista vapaa, paljonko maksat korkoa ja mihin velkaan kannattaa tarttua ensin.',
     templateCta: 'Vertaa lumipalloa ja lumivyöryä velkalaskurilla',
-    trackBody: 'Lisää seuranta näillä arvoilla ja kirjaa jokainen maksu, kun maksat sen. Progress näyttää, kuinka pitkälle olet päässyt ja ehditkö veloista vapaaksi tavoitepäivään mennessä. Haluatko seurata jokaista velkaa erikseen? Lisää jokaiselle velalle oma seuranta ja ryhmittele ne samaan kategoriaan.',
+    trackBody: 'Lisää mittari näillä arvoilla ja kirjaa jokainen maksu, kun maksat sen. Edistys-appi näyttää, kuinka pitkälle olet päässyt ja ehditkö veloista vapaaksi tavoitepäivään mennessä. Haluatko seurata jokaista velkaa erikseen? Lisää jokaiselle velalle oma mittari ja ryhmittele ne samaan kategoriaan.',
     howTitle: 'Lumipallo vai lumivyöry?',
     how: [
       'Molemmissa menetelmissä maksat jokaisesta velasta vähimmäiserän ja ohjaat loput kuukausibudjetistasi yhteen velkaan kerrallaan. Kun se on maksettu, sen erä siirtyy seuraavaan, joten maksat joka kuukausi saman summan, kunnes olet veloista vapaa.',
@@ -121,7 +123,7 @@ const content: CalculatorsContent = {
 
   reading: {
     meta: {
-      title: 'Lukutavoitelaskuri: montako sivua päivässä? | Progress',
+      title: 'Lukutavoitelaskuri: montako sivua päivässä? | Edistys',
       description: 'Laske, montako sivua päivässä sinun pitää lukea saavuttaaksesi lukutavoitteesi, oli se 12, 24 tai 52 kirjaa vuodessa, ja kauanko se vie päivittäin.',
     },
     name: 'Lukutavoitelaskuri',
@@ -129,7 +131,7 @@ const content: CalculatorsContent = {
     h1: 'Lukutavoitelaskuri',
     intro: 'Syötä, montako kirjaa haluat lukea ja mihin mennessä. Näet, montako sivua päivässä se vaatii, kauanko siihen menee ja kuinka usein saat kirjan luettua.',
     templateCta: 'Laske päivän sivumääräsi lukutavoitelaskurilla',
-    trackBody: 'Lisää seuranta näillä arvoilla ja napauta pikatoimintoa aina, kun saat kirjan luettua. Progress näyttää, oletko lukutavoitteesi edellä vai pitääkö tahtia kiristää.',
+    trackBody: 'Lisää mittari näillä arvoilla ja napauta pikatoimintoa aina, kun saat kirjan luettua. Edistys-appi näyttää, oletko lukutavoitteesi edellä vai pitääkö tahtia kiristää.',
     howTitle: 'Näin laskuri toimii',
     how: [
       'Laskuri laskee, montako sivua jäljellä olevissa kirjoissa on yhteensä (kirjojen määrä kertaa keskimääräinen sivumäärä), ja jakaa sivut tavoitepäivään jäljellä olevilla päivillä. Kun luet vuodessa 24 kirjaa, joissa on 300 sivua, sivuja kertyy {n:7200} eli noin 20 päivässä.',
@@ -138,7 +140,7 @@ const content: CalculatorsContent = {
     faq: [
       { q: 'Montako sivua päivässä, jotta lukee 52 kirjaa vuodessa?', a: 'Noin 43 sivua päivässä, jos kirjoissasi on keskimäärin 300 sivua. Kun luet 40 sivua tunnissa, se on vähän yli tunti päivässä.' },
       { q: 'Montako kirjaa voin lukea vuodessa?', a: 'Kun luet 20 sivua päivässä, vuodessa kertyy noin 24 kirjaa, joissa on 300 sivua. Kymmenen sivua päivässä tekee noin 12 kirjaa.' },
-      { q: 'Lasketaanko äänikirjat?', a: 'Se on sinun tavoitteesi, joten sinä päätät. Monet lukijat laskevat ne mukaan. Kirjaa ne samaan seurantaan tai lisää kuuntelulle oma seuranta.' },
+      { q: 'Lasketaanko äänikirjat?', a: 'Se on sinun tavoitteesi, joten sinä päätät. Monet lukijat laskevat ne mukaan. Kirjaa ne samaan mittariin tai lisää kuuntelulle oma mittari.' },
     ],
     fields: {
       books: 'Luettavia kirjoja',
@@ -159,7 +161,7 @@ const content: CalculatorsContent = {
 
   running: {
     meta: {
-      title: 'Juoksutavoitelaskuri: suunnittele vuoden kilometrit | Progress',
+      title: 'Juoksutavoitelaskuri: suunnittele vuoden kilometrit | Edistys',
       description: 'Muuta vuoden juoksutavoite, kuten {distance:1000}, viikkomatkaksi ja lenkin pituudeksi ja saat suunnitelman, jolla kasvatat määrää turvallisesti.',
     },
     name: 'Juoksutavoitelaskuri',
@@ -167,7 +169,7 @@ const content: CalculatorsContent = {
     h1: 'Juoksutavoitelaskuri',
     intro: 'Syötä matkatavoitteesi ja se, kuinka usein juokset. Näet, paljonko pitää juosta viikossa ja lenkillä ja miten kasvatat määrää sinne asti.',
     templateCta: 'Suunnittele viikkomatkasi juoksutavoitelaskurilla',
-    trackBody: 'Lisää seuranta näillä arvoilla ja kirjaa jokainen lenkki pikatoiminnolla. Progress näyttää tahtisi ja sen, ehditkö maaliin ajoissa.',
+    trackBody: 'Lisää mittari näillä arvoilla ja kirjaa jokainen lenkki pikatoiminnolla. Edistys-appi näyttää tahtisi ja sen, ehditkö maaliin ajoissa.',
     howTitle: 'Näin laskuri toimii',
     how: [
       'Laskuri jakaa jäljellä olevan matkan tavoitepäivään jäljellä olevilla viikoilla ja sitten viikoittaisten lenkkiesi määrällä. Kun juokset vuodessa {distance:1000}, se tekee noin {distance:19.2} viikossa, eli {distance:6.4} lenkillä, jos juokset kolmesti viikossa.',
@@ -176,7 +178,7 @@ const content: CalculatorsContent = {
     faq: [
       { q: 'Paljonko {distance:1000} vuodessa on viikossa?', a: 'Noin {distance:19.2} viikossa tai {distance:2.7} päivässä. Kolme lenkkiä viikossa, kukin noin {distance:6.4}, vie sinut perille.' },
       { q: 'Kuinka nopeasti viikkomatkaa voi kasvattaa?', a: 'Yleinen ohje on enintään noin 10 % viikossa ja muutaman viikon välein kevyempi viikko. Kasvata määrää hitaasti ja kuuntele kehoasi.' },
-      { q: 'Lasketaanko kävelyt juoksutavoitteeseen?', a: 'Se on sinun tavoitteesi, joten sinä päätät. Kävelyt, vaellukset ja juoksumattolenkit voivat kaikki olla mukana. Päätä etukäteen, mitä lasket, ja kirjaa ne samaan seurantaan.' },
+      { q: 'Lasketaanko kävelyt juoksutavoitteeseen?', a: 'Se on sinun tavoitteesi, joten sinä päätät. Kävelyt, vaellukset ja juoksumattolenkit voivat kaikki olla mukana. Päätä etukäteen, mitä lasket, ja kirjaa ne samaan mittariin.' },
     ],
     fields: {
       goal: 'Matkatavoite',
@@ -199,15 +201,15 @@ const content: CalculatorsContent = {
 
   water: {
     meta: {
-      title: 'Vesilaskuri: paljonko vettä pitää juoda päivässä? | Progress',
-      description: 'Arvioi painosi ja liikunnan perusteella, paljonko vettä sinun kannattaa juoda päivässä ja montako lasia se on. Seuraa sitten juomista Progressissa.',
+      title: 'Vesilaskuri: paljonko vettä pitää juoda päivässä? | Edistys',
+      description: 'Arvioi painosi ja liikunnan perusteella, paljonko vettä sinun kannattaa juoda päivässä ja montako lasia se on. Seuraa sitten juomista Edistys-apissa.',
     },
     name: 'Vesilaskuri',
     card: 'Paljonko vettä juoda päivässä',
     h1: 'Vesilaskuri',
     intro: 'Syötä painosi ja se, paljonko liikut. Näet suunnilleen, paljonko vettä kannattaa juoda päivässä ja montako lasia se on.',
     templateCta: 'Löydä päivätavoitteesi vesilaskurilla',
-    trackBody: 'Lisää seuranta näillä arvoilla. Se alkaa joka aamu alusta, ja pikatoiminto tai widgetti kirjaa jokaisen lasin yhdellä napautuksella.',
+    trackBody: 'Lisää mittari näillä arvoilla. Se alkaa joka aamu alusta, ja pikatoiminto tai widgetti kirjaa jokaisen lasin yhdellä napautuksella.',
     howTitle: 'Näin laskuri toimii',
     how: [
       'Laskuri lähtee yleisestä nyrkkisäännöstä: noin 33 ml vettä painokiloa kohden. Se lisää {volume:12|350} jokaista puolta tuntia liikuntaa kohden ja {volume:17|500}, jos on kuuma tai hikoilet paljon.',
@@ -217,7 +219,7 @@ const content: CalculatorsContent = {
     faq: [
       { q: 'Paljonko vettä pitäisi juoda päivässä?', a: 'Se riippuu koostasi, siitä, kuinka paljon liikut, ja säästä. Yleinen arvio on noin 33 ml painokiloa kohden: {weight:160|70} painavalle noin {volume:80|2300} ja enemmän, kun liikut.' },
       { q: 'Lasketaanko kahvi ja tee?', a: 'Kyllä. Vesi, maito, tee ja kahvi lasketaan kaikki tarvitsemaasi nesteeseen, kuten myös ruoan sisältämä vesi esimerkiksi hedelmissä, vihanneksissa ja keitoissa.' },
-      { q: 'Miten juon enemmän vettä?', a: 'Pidä pullo näkyvillä, juo lasi jokaisen aterian kanssa ja kirjaa jokainen lasi Progressiin. Kun näet, montako lasia päivälle on vielä jäljellä, seuraava tulee juotua helpommin.' },
+      { q: 'Miten juon enemmän vettä?', a: 'Pidä pullo näkyvillä, juo lasi jokaisen aterian kanssa ja kirjaa jokainen lasi Edistys-appiin. Kun näet, montako lasia päivälle on vielä jäljellä, seuraava tulee juotua helpommin.' },
     ],
     fields: {
       weight: 'Painosi',
@@ -239,15 +241,15 @@ const content: CalculatorsContent = {
 
   weight: {
     meta: {
-      title: 'Laihdutuslaskuri: milloin saavutan tavoitepainon? | Progress',
-      description: 'Laske päivä, jona saavutat tavoitepainosi tasaisella tahdilla. Syötä painosi, tavoitteesi ja viikkotahti ja seuraa sitten edistymistäsi Progressissa.',
+      title: 'Laihdutuslaskuri: milloin saavutan tavoitepainon? | Edistys',
+      description: 'Laske päivä, jona saavutat tavoitepainosi tasaisella tahdilla. Syötä painosi, tavoitteesi ja viikkotahti ja seuraa sitten edistymistäsi Edistys-apissa.',
     },
     name: 'Tavoitepainolaskuri',
     card: 'Päivä, jona saavutat tavoitepainosi',
     h1: 'Milloin saavutan tavoitepainoni?',
-    intro: 'Syötä nykyinen painosi, tavoitteesi ja viikkotahti. Näet päivän, jona olet perillä, ja voit ottaa käyttöön seurannan, jolla seuraat edistymistäsi.',
+    intro: 'Syötä nykyinen painosi, tavoitteesi ja viikkotahti. Näet päivän, jona olet perillä, ja voit ottaa käyttöön mittarin, jolla seuraat edistymistäsi.',
     templateCta: 'Laske tavoitepäiväsi tavoitepainolaskurilla',
-    trackBody: 'Lisää seuranta näillä arvoilla ja kirjaa painosi kerran viikossa. Progress näyttää, kuinka pitkälle olet päässyt ja oletko aikataulussa tavoitepäivääsi nähden.',
+    trackBody: 'Lisää mittari näillä arvoilla ja kirjaa painosi kerran viikossa. Edistys-appi näyttää, kuinka pitkälle olet päässyt ja oletko aikataulussa tavoitepäivääsi nähden.',
     howTitle: 'Näin laskuri toimii',
     how: [
       'Laskuri jakaa pudotettavan painon viikkotahdillasi, jolloin saadaan viikkojen määrä, ja laskee viikot aloituspäivästäsi. Kun pudotat {weight:20|10} tahdilla {weight:1|0.5} viikossa, siihen menee 20 viikkoa eli noin neljä ja puoli kuukautta.',
@@ -257,7 +259,7 @@ const content: CalculatorsContent = {
     faq: [
       { q: 'Kauanko kestää pudottaa {weight:20|10}?', a: 'Tahdilla {weight:1|0.5} viikossa noin 20 viikkoa eli neljä ja puoli kuukautta. Tahdilla {weight:2|1} viikossa noin 10 viikkoa.' },
       { q: 'Voinko käyttää laskuria painon nostamiseen?', a: 'Kyllä. Syötä tavoite, joka on nykyistä painoasi suurempi, niin laskuri näyttää, milloin olet perillä viikkotahdillasi.' },
-      { q: 'Miksi painoni ei laske joka viikko?', a: 'Päivittäiset vaihtelut nesteessä, suolassa ja ruoassa voivat peittää edistymisesi viikoksi tai kahdeksi. Katso kuukauden suuntaa; Progressin kaavio näyttää, mihin suuntaan olet menossa.' },
+      { q: 'Miksi painoni ei laske joka viikko?', a: 'Päivittäiset vaihtelut nesteessä, suolassa ja ruoassa voivat peittää edistymisesi viikoksi tai kahdeksi. Katso kuukauden suuntaa; Edistys-apin kaavio näyttää, mihin suuntaan olet menossa.' },
     ],
     fields: {
       current: 'Nykyinen paino',
@@ -282,7 +284,7 @@ const content: CalculatorsContent = {
     unit: 'Yksikkö',
     optional: '(valinnainen)',
     resultTitle: 'Suunnitelmasi',
-    trackTitle: 'Seuraa sitä Progressissa',
+    trackTitle: 'Seuraa sitä Edistys-apissa',
     templateLink: 'Lupauspohja: {name}',
     moreTitle: 'Lisää ilmaisia laskureita',
     faqTitle: 'Kysymyksiä',

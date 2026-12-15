@@ -1,33 +1,32 @@
 // Nytårsforsætter, Danish. Voice "du" and Apple's comma style, as on Apple's
-// Danish pages. The app runs in English on Danish devices, so the Add Tracker
-// card keeps the app's English words and units (Books, Pages, Glasses,
-// Workouts, Update Value); only the tracker names someone would type are
-// Danish. Terms: tracker, mål/målværdi, deadline, hurtige handlinger, skabelon.
+// Danish pages. The app is in Danish as Fremskridt ("appen Fremskridt" in
+// running text), so the Add Tracker card and the units named in the copy are
+// the app's own strings (Bøger, Sider, Glas, Træningspas, Opdater værdi).
+// Terms: tracker, mål/målværdi, deadline, hurtige handlinger, skabelon.
 // Weight guidance names the NHS and the CDC. Search terms: nytårsforsætter,
 // holde nytårsforsætter, spare op, opsparingsmål, 52-ugers-spareudfordringen,
 // gældsafvikling, læsemål, løbemål, vægttab, vanetracker.
 
 import type { ResolutionsContent } from '../types';
-import en from './en-US';
 
 const content: ResolutionsContent = {
   hub: {
     meta: {
-      title: 'Hold dine nytårsforsætter i {year} med en tracker | Progress',
+      title: 'Hold dine nytårsforsætter i {year} med en tracker | Fremskridt',
       description: 'Gør dine nytårsforsætter for {year} til mål, du kan se: en målværdi, en deadline og tempoet derhen. Med skabeloner til opsparing, læsning, løb og meget mere.',
     },
     name: 'Nytårsforsætter',
     h1: 'En tracker til nytårsforsætter, der holder dig i gang hele året',
-    intro: 'Giv hvert forsæt et tal og en dato. Progress viser, hvor langt du er nået, hvor meget du skal nå hver dag, og om du er på rette spor til at nå i mål senest {date:12-31}.',
+    intro: 'Giv hvert forsæt et tal og en dato. Appen Fremskridt viser, hvor langt du er nået, hvor meget du skal nå hver dag, og om du er på rette spor til at nå i mål senest {date:12-31}.',
     whyTitle: 'Hvorfor forsætter fiser ud, og hvordan en tracker hjælper',
     whyBody: 'De fleste forsætter ender ikke med en beslutning om at stoppe. De fiser ud, et par oversprungne dage ad gangen, fordi intet viser dig, at du sakker bagud, før det føles for sent at indhente det. Med en tracker har du dine fremskridt for øje hver dag.',
     benefits: [
       { title: 'Et tal, ikke et ønske', body: '»Læse mere« bliver til 24 bøger inden {date:12-31}. En klar målværdi fortæller dig præcis, hvornår du er i mål.' },
-      { title: 'Dagens tempo', body: 'Progress regner ud, hvor meget du skal nå hver dag for at blive færdig til tiden, og opdaterer det, hver gang du registrerer.' },
+      { title: 'Dagens tempo', body: 'Appen Fremskridt regner ud, hvor meget du skal nå hver dag for at blive færdig til tiden, og opdaterer det, hver gang du registrerer.' },
       { title: 'Altid i syne', body: 'Widgets på hjemmeskærmen og låseskærmen holder dine forsætter der, hvor du ser dem hver dag.' },
     ],
     templatesTitle: 'Skabeloner til nytårsforsætter',
-    templatesIntro: 'Start med et færdigt mål: de værdier, du skal indtaste i Progress, og hvad det kræver hver måned, uge og dag.',
+    templatesIntro: 'Start med et færdigt mål: de værdier, du skal indtaste i appen Fremskridt, og hvad det kræver hver måned, uge og dag.',
     stepsTitle: 'Sæt dine forsætter op i tre trin',
     steps: [
       { title: 'Vælg et til tre forsætter', body: 'Færre mål får mere af din opmærksomhed. Start med dem, der betyder mest for dig i år.' },
@@ -40,19 +39,19 @@ const content: ResolutionsContent = {
     guideLink: 'Læs vejledningen',
     faqTitle: 'Spørgsmål',
     faq: [
-      { q: 'Hvordan holder jeg styr på mine nytårsforsætter?', a: 'Tilføj en tracker i Progress for hvert forsæt. Giv den en målværdi, f.eks. 24 bøger eller {money:5000}, og en deadline ved årets udgang. Registrer dine fremskridt, efterhånden som du gør dem, så viser Progress, hvor langt du er nået, og hvor meget der mangler hver dag.' },
+      { q: 'Hvordan holder jeg styr på mine nytårsforsætter?', a: 'Tilføj en tracker i appen Fremskridt for hvert forsæt. Giv den en målværdi, f.eks. 24 bøger eller {money:5000}, og en deadline ved årets udgang. Registrer dine fremskridt, efterhånden som du gør dem, så viser appen, hvor langt du er nået, og hvor meget der mangler hver dag.' },
       { q: 'Hvad er et godt nytårsforsæt?', a: 'Et, du kan måle. I stedet for »spare mere op« skal du vælge et beløb og en dato. Et stort studie af nytårsforsætter viste også, at mål om at begynde på noget virker bedre end mål om at holde op med noget. »Gå en tur hver dag« slår altså »sidde mindre stille«.' },
       { q: 'Hvad hvis jeg kommer bagud?', a: 'Bliv ved. Dit daglige tempo opdateres, hver gang du registrerer, så du altid ved, hvad der skal til for at indhente det. Hvis målet ikke længere passer til dit år, så ret målværdien, eller flyt deadlinen. Et mindre mål, du når, er bedre end et stort, du opgiver.' },
       { q: 'Kan jeg følge et forsæt, der gentages hver dag eller uge?', a: 'Ja. Indstil trackeren til at starte forfra hver dag, uge eller måned, f.eks. til 8 glas vand om dagen eller 3 træningspas om ugen. Den starter forfra af sig selv og gemmer alle tidligere perioder i sin historik.' },
       { q: 'Skal jeg starte den {date:01-01}?', a: 'Nej. En tracker kan starte på en hvilken som helst dag, og tempoet beregnes ud fra de dage, du har tilbage. At starte midt i januar eller i marts fungerer lige så godt.' },
     ],
     ctaTitle: 'Kom i gang med dine forsætter for {year}',
-    ctaBody: 'Progress til iPhone, iPad og Mac.',
+    ctaBody: 'Fremskridt til iPhone, iPad og Mac.',
   },
 
   guide: {
     meta: {
-      title: 'Sådan holder du dine nytårsforsætter i {year} | Progress',
+      title: 'Sådan holder du dine nytårsforsætter i {year} | Fremskridt',
       description: 'Otte forskningsbaserede råd til at holde dine nytårsforsætter efter januar: Gør dem målbare, planlæg tempoet, følg dine fremskridt, og kom igen efter et svigt.',
     },
     name: 'Sådan holder du dem',
@@ -73,7 +72,7 @@ const content: ResolutionsContent = {
       },
       {
         title: 'Regn tempoet ud',
-        body: ['Divider målværdien med de uger eller dage, du har. At spare {money:5000} op på et år er ca. {money:96} om ugen, og at læse 24 bøger er ca. 20 sider om dagen. Et dagligt eller ugentligt tal er langt lettere at handle på end et årligt. Progress regner det ud for dig og opdaterer det, hver gang du registrerer.'],
+        body: ['Divider målværdien med de uger eller dage, du har. At spare {money:5000} op på et år er ca. {money:96} om ugen, og at læse 24 bøger er ca. 20 sider om dagen. Et dagligt eller ugentligt tal er langt lettere at handle på end et årligt. Appen Fremskridt regner det ud for dig og opdaterer det, hver gang du registrerer.'],
       },
       {
         title: 'Følg dine fremskridt',
@@ -98,22 +97,22 @@ const content: ResolutionsContent = {
   templates: {
     savings: {
       meta: {
-        title: 'Opsparingsmål: spar {money:5000} op i {year} | Progress',
-        description: 'Skabelon til dit opsparingsforsæt: spar {money:5000} op i {year} med ca. {money:96} om ugen. Se planen, sæt den op i Progress, og se din opsparing vokse.',
+        title: 'Opsparingsmål: spar {money:5000} op i {year} | Fremskridt',
+        description: 'Skabelon til dit opsparingsforsæt: spar {money:5000} op i {year} med ca. {money:96} om ugen. Se planen, sæt den op i appen Fremskridt, og se din opsparing vokse.',
       },
       name: 'Spar penge op',
       card: 'Spar {money:5000} op inden årets udgang',
       h1: 'Spar {money:5000} op i {year}',
       intro: 'Et opsparingsmål er et af de letteste forsætter at følge, for hver indbetaling er et tal. Her kan du se, hvordan du sætter det op, og hvad det kræver hver måned, uge og dag.',
-      setup: 'Tilføj en tracker i din valuta med {money:5000} som målværdi og {date:12-31} som deadline. Progress viser så, hvor meget du skal lægge til side hver dag for at nå det, og to hurtige handlinger registrerer en indbetaling med ét tryk.',
+      setup: 'Tilføj en tracker i din valuta med {money:5000} som målværdi og {date:12-31} som deadline. Appen Fremskridt viser så, hvor meget du skal lægge til side hver dag for at nå det, og to hurtige handlinger registrerer en indbetaling med ét tryk.',
       pace: [
         { label: 'Om måneden', value: '{money:417}' },
         { label: 'Om ugen', value: '{money:96}' },
         { label: 'Om dagen', value: '{money:14}' },
       ],
-      paceNote: 'Starter du senere end {date:01-01}? Progress beregner tempoet ud fra de dage, du har tilbage.',
+      paceNote: 'Starter du senere end {date:01-01}? Appen Fremskridt beregner tempoet ud fra de dage, du har tilbage.',
       tips: [
-        { title: 'Betal dig selv først', body: 'Opret en automatisk overførsel på lønningsdagen, og registrer den i Progress samme dag.' },
+        { title: 'Betal dig selv først', body: 'Opret en automatisk overførsel på lønningsdagen, og registrer den i appen Fremskridt samme dag.' },
         { title: 'Registrer de små sejre', body: 'Penge, du sparer ved at droppe et impulskøb, tæller med. Overfør dem til opsparingen, og registrer dem.' },
         { title: 'Navngiv den efter formålet', body: 'Kald trackeren det, pengene er til, f.eks. Nødopsparing eller Sommerferie. Et mål med et formål er lettere at holde fast i.' },
       ],
@@ -121,7 +120,7 @@ const content: ResolutionsContent = {
     },
     debt: {
       meta: {
-        title: 'Gældsafvikling: betal {money:6000} af i {year} | Progress',
+        title: 'Gældsafvikling: betal {money:6000} af i {year} | Fremskridt',
         description: 'Skabelon til dit forsæt om at afvikle gæld: betal {money:6000} af i {year} med {money:500} om måneden. Følg hver betaling, og se, hvornår du er gældfri.',
       },
       name: 'Betal gæld af',
@@ -140,18 +139,18 @@ const content: ResolutionsContent = {
         { title: 'Én tracker pr. gæld', body: 'Følg hvert kort eller lån for sig, og saml dem i en kategori, så du kan se dem alle sammen.' },
         { title: 'Registrer betalinger på lønningsdagen', body: 'En månedlig påmindelse på lønningsdagen holder vanen i gang.' },
       ],
-      variant: { title: 'Gældfri inden en bestemt dato', body: 'Har du en dato i tankerne, f.eks. inden en flytning eller et bryllup? Gør den til deadline, så viser Progress, hvor meget du skal betale af hver dag for at nå det.' },
+      variant: { title: 'Gældfri inden en bestemt dato', body: 'Har du en dato i tankerne, f.eks. inden en flytning eller et bryllup? Gør den til deadline, så viser appen Fremskridt, hvor meget du skal betale af hver dag for at nå det.' },
     },
     reading: {
       meta: {
-        title: 'Læsemål: læs 24 bøger i {year} | Progress',
+        title: 'Læsemål: læs 24 bøger i {year} | Fremskridt',
         description: 'Skabelon til dit læseforsæt: læs 24 bøger i {year}, to om måneden. Registrer hver bog, se dit tempo, og se, om du er på rette spor mod dit læsemål.',
       },
       name: 'Læs flere bøger',
       card: 'Læs 24 bøger i år',
       h1: 'Læs 24 bøger i {year}',
       intro: 'To bøger om måneden bliver til 24 ved årets udgang. Registrer hver bog, du læser færdig, og se, om du er foran med dit læsemål eller skal sætte tempoet op.',
-      setup: 'Tilføj en tracker med Books som enhed, 24 som målværdi og {date:12-31} som deadline. Tryk på den hurtige handling, hver gang du har læst en bog færdig. Vil du hellere tælle sider? Så vælg Pages som enhed i stedet.',
+      setup: 'Tilføj en tracker med Bøger som enhed, 24 som målværdi og {date:12-31} som deadline. Tryk på den hurtige handling, hver gang du har læst en bog færdig. Vil du hellere tælle sider? Så vælg Sider som enhed i stedet.',
       pace: [
         { label: 'Om måneden', value: '2 bøger' },
         { label: 'Om ugen', value: 'Ca. 140 sider' },
@@ -163,11 +162,11 @@ const content: ResolutionsContent = {
         { title: 'Hav den næste bog klar', body: 'Vælg din næste bog, før du er færdig med den, du læser nu, så der ikke opstår et hul mellem bøgerne.' },
         { title: 'Tæl lydbøger med', body: 'Lytning tæller. Det gør en kort bog, der får dig i gang igen, også.' },
       ],
-      variant: { title: 'Gør det til en daglig vane', body: 'Vælg Pages som enhed, sæt målværdien til 20, og lad trackeren starte forfra hver dag. Så begynder den på ny hver morgen.' },
+      variant: { title: 'Gør det til en daglig vane', body: 'Vælg Sider som enhed, sæt målværdien til 20, og lad trackeren starte forfra hver dag. Så begynder den på ny hver morgen.' },
     },
     running: {
       meta: {
-        title: 'Løb {distance:1000} i {year}: tracker til dit løbemål | Progress',
+        title: 'Løb {distance:1000} i {year}: tracker til dit løbemål | Fremskridt',
         description: 'Skabelon til dit løbeforsæt: løb {distance:1000} i {year}, ca. {distance:19.2} om ugen. Registrer hver løbetur, se dit tempo, og se, hvornår du er i mål.',
       },
       name: 'Løb mere',
@@ -186,18 +185,18 @@ const content: ResolutionsContent = {
         { title: 'Beslut, hvad der tæller', body: 'Gåture, vandreture og løb på løbebånd kan alle tælle med i et distancemål. Beslut på forhånd, hvad du vil tage med.' },
         { title: 'Planlæg for de dårlige uger', body: 'Ferier og forkølelser sker. Lidt ekstra i de gode uger holder dig foran, når du har brug for en pause.' },
       ],
-      variant: { title: 'Tæl løbeture i stedet', body: 'Er du lige begyndt? Så tæl løbeture i stedet for distance: Vælg Workouts som enhed med en målværdi på 150, ca. tre om ugen.' },
+      variant: { title: 'Tæl løbeture i stedet', body: 'Er du lige begyndt? Så tæl løbeture i stedet for distance: Vælg Træningspas som enhed med en målværdi på 150, ca. tre om ugen.' },
     },
     water: {
       meta: {
-        title: 'Drik mere vand: 8 glas vand om dagen | Progress',
+        title: 'Drik mere vand: 8 glas vand om dagen | Fremskridt',
         description: 'Skabelon til dit vandforsæt: drik 8 glas om dagen med en tracker, der starter forfra hver morgen. Registrer et glas med ét tryk fra en widget eller appen.',
       },
       name: 'Drik mere vand',
       card: '8 glas om dagen, hver dag',
       h1: 'Drik 8 glas vand om dagen',
       intro: 'At drikke mere vand er et forsæt, du kan vinde hver eneste dag. En tracker, der starter forfra hver morgen, giver dig et nyt mål, og ét tryk registrerer hvert glas.',
-      setup: 'Tilføj en tracker med Glasses som enhed og 8 som målværdi, og indstil den til at starte forfra hver dag. Med hurtige handlinger til et og to glas og en widget på hjemmeskærmen registrerer du hvert glas med ét tryk.',
+      setup: 'Tilføj en tracker med Glas som enhed og 8 som målværdi, og indstil den til at starte forfra hver dag. Med hurtige handlinger til et og to glas og en widget på hjemmeskærmen registrerer du hvert glas med ét tryk.',
       pace: [
         { label: 'Om dagen', value: '8 glas' },
         { label: 'Om ugen', value: '56 glas' },
@@ -213,14 +212,14 @@ const content: ResolutionsContent = {
     },
     weight: {
       meta: {
-        title: 'Vægttab: tab {weight:15|7} på seks måneder | Progress',
+        title: 'Vægttab: tab {weight:15|7} på seks måneder | Fremskridt',
         description: 'Skabelon til dit vægttabsforsæt: tab {weight:15|7} inden {date:06-30} i et roligt tempo. Registrer din vægt, og se, om du er på rette spor mod dit mål.',
       },
       name: 'Tab dig',
       card: 'Tab {weight:15|7} på seks måneder',
       h1: 'Tab {weight:15|7} på seks måneder',
-      intro: 'Et vægtmål fungerer bedst i et roligt tempo. Registrer din vægt en gang om ugen, så viser Progress, hvor langt du er nået, og om du er på rette spor til din måldato.',
-      setup: 'Sæt startværdien til din vægt i dag og målværdien til din målvægt. Målværdien er lavere, så trackeren tæller ned. Giv den {date:06-30} som deadline, og registrer hver vejning med Update Value.',
+      intro: 'Et vægtmål fungerer bedst i et roligt tempo. Registrer din vægt en gang om ugen, så viser appen Fremskridt, hvor langt du er nået, og om du er på rette spor til din måldato.',
+      setup: 'Sæt startværdien til din vægt i dag og målværdien til din målvægt. Målværdien er lavere, så trackeren tæller ned. Giv den {date:06-30} som deadline, og registrer hver vejning med Opdater værdi.',
       pace: [
         { label: 'På seks måneder', value: '{weight:15|7}' },
         { label: 'Om måneden', value: '{weight:2.5|1.2}' },
@@ -232,18 +231,18 @@ const content: ResolutionsContent = {
         { title: 'Se på tendensen, ikke på dagen', body: 'Diagrammet på trackerens side viser, hvilken retning du bevæger dig i, og det betyder mere end en enkelt registrering.' },
         { title: 'Følg også vanerne', body: 'Tilføj trackere for det, der bringer dig i mål, f.eks. træningspas om ugen eller skridt om dagen.' },
       ],
-      variant: { title: 'Følg det, du gør, i stedet', body: 'Hvis vægten ikke motiverer dig, så følg dine vaner: træningspas om ugen, skridt om dagen eller hjemmelavede måltider om ugen, hver med sin egen nulstilling.' },
+      variant: { title: 'Følg det, du gør, i stedet', body: 'Hvis vægten ikke motiverer dig, så følg dine vaner: træningspas om ugen, skridt om dagen eller hjemmelavede måltider om ugen, hver med sin egen genstart.' },
     },
     habits: {
       meta: {
-        title: 'Vanetracker: træn 3 gange om ugen i {year} | Progress',
+        title: 'Vanetracker: træn 3 gange om ugen i {year} | Fremskridt',
         description: 'Skabelon til et vaneforsæt: træn tre gange om ugen med en tracker, der starter forfra hver uge. Den virker til enhver vane, fra meditation til klaver.',
       },
       name: 'Skab en vane',
       card: 'Træn tre gange om ugen',
       h1: 'Træn tre gange om ugen',
       intro: 'Vaner bygges op uge for uge. En tracker, der starter forfra hver uge, giver dig et lille, klart mål, og dens historik viser hver uge, hvor du nåede det.',
-      setup: 'Tilføj en tracker med Workouts som enhed og 3 som målværdi, og indstil den til at starte forfra hver uge. Med en hurtig handling, der lægger én til, registrerer du et træningspas med ét tryk.',
+      setup: 'Tilføj en tracker med Træningspas som enhed og 3 som målværdi, og indstil den til at starte forfra hver uge. Med en hurtig handling, der lægger én til, registrerer du et træningspas med ét tryk.',
       pace: [
         { label: 'Om ugen', value: '3 træningspas' },
         { label: 'Om måneden', value: 'Ca. 13 træningspas' },
@@ -261,17 +260,29 @@ const content: ResolutionsContent = {
 
   labels: {
     kicker: 'Skabelon til nytårsforsæt',
-    setupTitle: 'Sæt det op i Progress',
+    setupTitle: 'Sæt det op i appen Fremskridt',
     paceTitle: 'Det skal der til',
     tipsTitle: 'Tips til at holde fast',
     moreTitle: 'Flere skabeloner til nytårsforsætter',
     guideLink: 'Sådan holder du dine forsætter',
   },
 
-  // The app shows these screens in English; only the tracker names are typed in Danish.
+  // The Add Tracker screen, in the app's own Danish strings.
   app: {
-    ...en.app,
-    trackers: { savings: 'Opsparing', debt: 'Betalt gæld', books: 'Læste bøger', water: 'Vand', workouts: 'Træning' },
+    addTracker: 'Tilføj tracker',
+    name: 'Navn',
+    unit: 'Enhed',
+    initialValue: 'Startværdi',
+    targetValue: 'Målværdi',
+    dueDate: 'Frist',
+    start: 'Start',
+    resets: 'Genstart',
+    daily: 'Dagligt',
+    weekly: 'Ugentligt',
+    quickActions: 'Hurtige handlinger',
+    addAmount: 'Tilføj {amount}',
+    units: { books: 'Bøger', glasses: 'Glas', workouts: 'Træningspas', mile: 'mi', kilometer: 'km', pound: 'lb', kilogram: 'kg' },
+    trackers: { savings: 'Opsparing', debt: 'Afbetalt gæld', books: 'Læste bøger', water: 'Vand', workouts: 'Træningspas' },
   },
 };
 

@@ -1,7 +1,7 @@
 // Gratis calculators, Dutch. Voice "je", as on Apple's Dutch pages; tracker words
 // (doelwaarde, deadline, snelle actie) match the rest of the Dutch site, and the
-// Add Tracker card keeps the app's English labels. Health notes point to the
-// huisarts. Search terms: spaarcalculator, hoeveel per maand sparen, schulden
+// Add Tracker card uses the app's own Dutch labels; running text names the app
+// "de app Vooruitgang". Health notes point to the huisarts. Search terms: spaarcalculator, hoeveel per maand sparen, schulden
 // aflossen, sneeuwbalmethode, lawinemethode, leesdoel, pagina's per dag,
 // hardloopdoel, hoeveel water per dag drinken, streefgewicht berekenen.
 
@@ -10,17 +10,17 @@ import type { CalculatorsContent } from '../types';
 const content: CalculatorsContent = {
   hub: {
     meta: {
-      title: 'Gratis calculators: sparen, schulden, lezen en meer | Progress',
+      title: 'Gratis calculators: sparen, schulden, lezen en meer | Vooruitgang',
       description: 'Gratis calculators voor je doelen: hoeveel je moet sparen, wanneer je schuldenvrij bent, pagina’s per dag, kilometers per week, water per dag en je streefgewicht.',
     },
     name: 'Calculators',
     h1: 'Gratis calculators voor je doelen',
-    intro: 'Maak van een doel een plan. Elke calculator berekent wat het per maand, week of dag vraagt, en laat zien hoe je het bijhoudt in Progress.',
+    intro: 'Maak van een doel een plan. Elke calculator berekent wat het per maand, week of dag vraagt, en laat zien hoe je het bijhoudt in de app Vooruitgang.',
     resolutionsTitle: 'Ben je je goede voornemens aan het plannen?',
-    resolutionsBody: 'Bij elke calculator hoort een sjabloon voor goede voornemens, met de waarden die je in Progress invult en tips om het vol te houden.',
+    resolutionsBody: 'Bij elke calculator hoort een sjabloon voor goede voornemens, met de waarden die je in de app Vooruitgang invult en tips om het vol te houden.',
     resolutionsLink: 'Bekijk de sjablonen',
-    ctaTitle: 'Haal je doelen met Progress',
-    ctaBody: 'Progress voor iPhone, iPad en Mac.',
+    ctaTitle: 'Haal je doelen met de app Vooruitgang',
+    ctaBody: 'Vooruitgang voor iPhone, iPad en Mac.',
   },
 
   fromResolutions: {
@@ -30,15 +30,15 @@ const content: CalculatorsContent = {
 
   savings: {
     meta: {
-      title: 'Spaarcalculator: hoeveel per maand sparen? | Progress',
-      description: 'Bereken hoeveel je per maand, week en dag moet sparen om je spaardoel op tijd te halen, met of zonder rente. Houd het daarna bij in Progress.',
+      title: 'Spaarcalculator: hoeveel per maand sparen? | Vooruitgang',
+      description: 'Bereken hoeveel je per maand, week en dag moet sparen om je spaardoel op tijd te halen, met of zonder rente. Houd het daarna bij in de app Vooruitgang.',
     },
     name: 'Spaarcalculator',
     card: 'Hoeveel je per maand moet sparen om je doel op tijd te halen',
     h1: 'Spaarcalculator: hoeveel moet ik sparen?',
     intro: 'Vul in hoeveel je wilt sparen en wanneer je het nodig hebt. Zie wat het per maand, week en dag vraagt, en stel een tracker in om er te komen.',
     templateCta: 'Reken je eigen spaarplan uit met de spaarcalculator',
-    trackBody: 'Voeg een tracker toe met deze waarden. Progress laat zien hoeveel je elke dag opzij moet zetten, werkt dat bij met elke storting die je vastlegt en vertelt je of je op schema ligt.',
+    trackBody: 'Voeg een tracker toe met deze waarden. De app Vooruitgang laat zien hoeveel je elke dag opzij moet zetten, werkt dat bij met elke storting die je vastlegt en vertelt je of je op schema ligt.',
     howTitle: 'Zo werkt de calculator',
     how: [
       'Hij neemt wat je nog moet sparen, je doel min wat je al hebt gespaard, en verdeelt dat over de tijd tot je streefdatum. {money:5000} sparen van {date:01-01} tot {date:12-31} komt neer op ongeveer {money:417} per maand, {money:96} per week of {money:14} per dag.',
@@ -46,8 +46,8 @@ const content: CalculatorsContent = {
     ],
     faq: [
       { q: 'Hoeveel moet ik per maand sparen?', a: 'Neem je doel, trek af wat je al hebt gespaard en deel de rest door het aantal maanden dat je nog hebt. De calculator doet dit voor je en laat ook de bedragen per week en per dag zien, die vaak beter te behappen voelen.' },
-      { q: 'Hoe spaar ik {money:5000} in een jaar?', a: 'Zet ongeveer {money:417} per maand, {money:96} per week of {money:14} per dag opzij. Met een automatische overboeking op de dag dat je salaris binnenkomt, wordt sparen vanzelfsprekend, en een tracker in Progress laat zien of je voor- of achterloopt.' },
-      { q: 'Wat als ik later begin of een maand oversla?', a: 'Pas de startdatum aan, en de calculator berekent het nieuwe bedrag op basis van de tijd die je nog hebt. In Progress wordt het dagtempo bij elke invoer bijgewerkt, zodat je altijd weet wat er nodig is om bij te komen.' },
+      { q: 'Hoe spaar ik {money:5000} in een jaar?', a: 'Zet ongeveer {money:417} per maand, {money:96} per week of {money:14} per dag opzij. Met een automatische overboeking op de dag dat je salaris binnenkomt, wordt sparen vanzelfsprekend, en een tracker in de app Vooruitgang laat zien of je voor- of achterloopt.' },
+      { q: 'Wat als ik later begin of een maand oversla?', a: 'Pas de startdatum aan, en de calculator berekent het nieuwe bedrag op basis van de tijd die je nog hebt. In de app Vooruitgang wordt het dagtempo bij elke invoer bijgewerkt, zodat je altijd weet wat er nodig is om bij te komen.' },
     ],
     fields: {
       goal: 'Spaardoel',
@@ -65,7 +65,7 @@ const content: CalculatorsContent = {
 
   debt: {
     meta: {
-      title: 'Aflossingscalculator: sneeuwbal- of lawinemethode | Progress',
+      title: 'Aflossingscalculator: sneeuwbal- of lawinemethode | Vooruitgang',
       description: 'Vergelijk de sneeuwbal- en de lawinemethode: zie wanneer je schuldenvrij bent, hoeveel rente je betaalt en welke schuld je het eerst aflost.',
     },
     name: 'Aflossingscalculator',
@@ -73,7 +73,7 @@ const content: CalculatorsContent = {
     h1: 'Schulden aflossen: sneeuwbal- of lawinemethode?',
     intro: 'Zet je schulden op een rij en vul in hoeveel je per maand kunt betalen. Zie wanneer je met elke methode schuldenvrij bent, hoeveel rente je betaalt en welke schuld je het eerst aanpakt.',
     templateCta: 'Vergelijk sneeuwbal en lawine met de aflossingscalculator',
-    trackBody: 'Voeg een tracker toe met deze waarden en leg elke betaling vast zodra je die doet. Progress laat zien hoe ver je bent en of je op schema ligt om op tijd schuldenvrij te zijn. Volg je liever elke schuld apart? Voeg dan per schuld een tracker toe en groepeer ze in een categorie.',
+    trackBody: 'Voeg een tracker toe met deze waarden en leg elke betaling vast zodra je die doet. De app Vooruitgang laat zien hoe ver je bent en of je op schema ligt om op tijd schuldenvrij te zijn. Volg je liever elke schuld apart? Voeg dan per schuld een tracker toe en groepeer ze in een categorie.',
     howTitle: 'Sneeuwbal of lawine?',
     how: [
       'Bij beide methoden betaal je op elke schuld het minimum en zet je de rest van je maandbudget in op één schuld tegelijk. Is die afgelost, dan schuift dat bedrag door naar de volgende, zodat je elke maand hetzelfde bedrag betaalt tot je schuldenvrij bent.',
@@ -120,7 +120,7 @@ const content: CalculatorsContent = {
 
   reading: {
     meta: {
-      title: 'Leesdoel berekenen: hoeveel pagina’s per dag? | Progress',
+      title: 'Leesdoel berekenen: hoeveel pagina’s per dag? | Vooruitgang',
       description: 'Bereken hoeveel pagina’s per dag je nodig hebt voor je leesdoel, of dat nu 12, 24 of 52 boeken per jaar is, en hoeveel tijd dat per dag kost.',
     },
     name: 'Leesdoelcalculator',
@@ -128,7 +128,7 @@ const content: CalculatorsContent = {
     h1: 'Leesdoel berekenen',
     intro: 'Vul in hoeveel boeken je wilt lezen en wanneer. Zie hoeveel pagina’s per dag dat is, hoeveel tijd het kost en hoe vaak je een boek uitleest.',
     templateCta: 'Bereken je pagina’s per dag met de leesdoelcalculator',
-    trackBody: 'Voeg een tracker toe met deze waarden en tik op de snelle actie telkens als je een boek uit hebt. Progress laat zien of je voorloopt op je leesdoel of een tandje bij moet zetten.',
+    trackBody: 'Voeg een tracker toe met deze waarden en tik op de snelle actie telkens als je een boek uit hebt. De app Vooruitgang laat zien of je voorloopt op je leesdoel of een tandje bij moet zetten.',
     howTitle: 'Zo werkt de calculator',
     how: [
       'Hij vermenigvuldigt de boeken die je nog wilt lezen met hun gemiddelde lengte en deelt het aantal pagina’s door de dagen tot je streefdatum. 24 boeken van 300 pagina’s in een jaar is {n:7200} pagina’s, oftewel ongeveer 20 pagina’s per dag.',
@@ -158,7 +158,7 @@ const content: CalculatorsContent = {
 
   running: {
     meta: {
-      title: 'Hardloopdoel berekenen: kilometers per week | Progress',
+      title: 'Hardloopdoel berekenen: kilometers per week | Vooruitgang',
       description: 'Maak van een hardloopdoel voor het jaar, zoals {distance:1000}, een afstand per week en per training, met een plan om veilig op te bouwen.',
     },
     name: 'Hardloopcalculator',
@@ -166,7 +166,7 @@ const content: CalculatorsContent = {
     h1: 'Hardloopdoel berekenen',
     intro: 'Vul je afstandsdoel in en hoe vaak je loopt. Zie hoe ver je per week en per training moet lopen, en hoe je daar naartoe opbouwt.',
     templateCta: 'Plan je kilometers per week met de hardloopcalculator',
-    trackBody: 'Voeg een tracker toe met deze waarden en leg elke training vast met een snelle actie. Progress laat je tempo zien en of je op schema ligt om op tijd klaar te zijn.',
+    trackBody: 'Voeg een tracker toe met deze waarden en leg elke training vast met een snelle actie. De app Vooruitgang laat je tempo zien en of je op schema ligt om op tijd klaar te zijn.',
     howTitle: 'Zo werkt de calculator',
     how: [
       'Hij deelt de afstand die je nog moet lopen door de weken tot je streefdatum, en daarna door het aantal trainingen per week. {distance:1000} in een jaar is ongeveer {distance:19.2} per week, oftewel {distance:6.4} per training bij drie trainingen per week.',
@@ -198,8 +198,8 @@ const content: CalculatorsContent = {
 
   water: {
     meta: {
-      title: 'Hoeveel water per dag drinken? Bereken het | Progress',
-      description: 'Schat hoeveel water je per dag moet drinken op basis van je gewicht en hoeveel je sport, en hoeveel glazen dat zijn. Houd het daarna bij in Progress.',
+      title: 'Hoeveel water per dag drinken? Bereken het | Vooruitgang',
+      description: 'Schat hoeveel water je per dag moet drinken op basis van je gewicht en hoeveel je sport, en hoeveel glazen dat zijn. Houd het daarna bij in de app Vooruitgang.',
     },
     name: 'Watercalculator',
     card: 'Hoeveel water je per dag moet drinken',
@@ -216,7 +216,7 @@ const content: CalculatorsContent = {
     faq: [
       { q: 'Hoeveel water moet ik per dag drinken?', a: 'Dat hangt af van hoe groot je bent, hoe actief je bent en het weer. Een veelgebruikte schatting is ongeveer 33 ml per kilo lichaamsgewicht: zo’n {volume:80|2300} voor iemand van {weight:160|70}, plus meer als je sport.' },
       { q: 'Tellen koffie en thee mee?', a: 'Ja. Water, melk, thee en koffie tellen allemaal mee voor het vocht dat je nodig hebt, en het water in eten zoals fruit, groente en soep ook.' },
-      { q: 'Hoe drink ik meer water?', a: 'Houd een fles in zicht, drink een glas bij elke maaltijd en leg elk glas vast in Progress. Als je ziet hoeveel glazen er vandaag nog over zijn, neem je sneller het volgende.' },
+      { q: 'Hoe drink ik meer water?', a: 'Houd een fles in zicht, drink een glas bij elke maaltijd en leg elk glas vast in de app Vooruitgang. Als je ziet hoeveel glazen er vandaag nog over zijn, neem je sneller het volgende.' },
     ],
     fields: {
       weight: 'Je gewicht',
@@ -238,15 +238,15 @@ const content: CalculatorsContent = {
 
   weight: {
     meta: {
-      title: 'Streefgewicht berekenen: wanneer bereik ik het? | Progress',
-      description: 'Bereken op welke datum je je streefgewicht bereikt in een rustig tempo. Vul je gewicht, je doel en een tempo per week in, en houd je voortgang bij in Progress.',
+      title: 'Streefgewicht berekenen: wanneer bereik ik het? | Vooruitgang',
+      description: 'Bereken wanneer je je streefgewicht bereikt in een rustig tempo. Vul je gewicht, je doel en een tempo per week in, en houd je voortgang bij in de app Vooruitgang.',
     },
     name: 'Streefgewichtcalculator',
     card: 'De datum waarop je je streefgewicht bereikt',
     h1: 'Wanneer bereik ik mijn streefgewicht?',
     intro: 'Vul je huidige gewicht, je doel en een tempo per week in. Zie op welke datum je er bent, en stel een tracker in om je voortgang te volgen.',
     templateCta: 'Vind je streefdatum met de streefgewichtcalculator',
-    trackBody: 'Voeg een tracker toe met deze waarden en leg je gewicht één keer per week vast. Progress laat zien hoe ver je bent en of je op schema ligt voor je streefdatum.',
+    trackBody: 'Voeg een tracker toe met deze waarden en leg je gewicht één keer per week vast. De app Vooruitgang laat zien hoe ver je bent en of je op schema ligt voor je streefdatum.',
     howTitle: 'Zo werkt de calculator',
     how: [
       'Hij deelt het gewicht dat je wilt verliezen door je tempo per week om het aantal weken te vinden, en telt die vanaf je startdatum. {weight:20|10} afvallen met {weight:1|0.5} per week duurt 20 weken, ongeveer vierenhalve maand.',
@@ -256,7 +256,7 @@ const content: CalculatorsContent = {
     faq: [
       { q: 'Hoelang duurt het om {weight:20|10} af te vallen?', a: 'Met {weight:1|0.5} per week ongeveer 20 weken, oftewel vierenhalve maand. Met {weight:2|1} per week ongeveer 10 weken.' },
       { q: 'Kan ik hem ook gebruiken om aan te komen?', a: 'Ja. Vul een doel in dat boven je huidige gewicht ligt, en de calculator laat zien wanneer je er met je tempo per week bent.' },
-      { q: 'Waarom gaat mijn gewicht niet elke week omlaag?', a: 'Schommelingen in vocht, zout en eten kunnen je voortgang een week of twee verbergen. Kijk naar de trend over een maand; de grafiek in Progress laat zien welke kant je op gaat.' },
+      { q: 'Waarom gaat mijn gewicht niet elke week omlaag?', a: 'Schommelingen in vocht, zout en eten kunnen je voortgang een week of twee verbergen. Kijk naar de trend over een maand; de grafiek in de app Vooruitgang laat zien welke kant je op gaat.' },
     ],
     fields: {
       current: 'Huidig gewicht',
@@ -281,7 +281,7 @@ const content: CalculatorsContent = {
     unit: 'Eenheid',
     optional: '(optioneel)',
     resultTitle: 'Je plan',
-    trackTitle: 'Houd het bij in Progress',
+    trackTitle: 'Houd het bij in de app Vooruitgang',
     templateLink: 'Sjabloon voor goede voornemens: {name}',
     moreTitle: 'Meer gratis calculators',
     faqTitle: 'Vragen',

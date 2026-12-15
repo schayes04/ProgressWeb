@@ -1,33 +1,32 @@
-// Goede voornemens, Dutch. Voice "je", as on Apple's Dutch pages. The app runs in
-// English on Dutch devices, so the Add Tracker card keeps the app's English words
-// and units (‘Books’, ‘Pages’, ‘Glasses’, ‘Workouts’, ‘Update Value’); only the
-// tracker names someone would type are Dutch. Terms: tracker, doel/doelwaarde,
+// Goede voornemens, Dutch. Voice "je", as on Apple's Dutch pages. The app is in
+// Dutch as Vooruitgang ("de app Vooruitgang" in running text), so the Add Tracker
+// card and the quoted units are the app's own strings (‘Boeken’, ‘Pagina’s’,
+// ‘Glazen’, ‘Trainingen’, ‘Werk waarde bij’). Terms: tracker, doel/doelwaarde,
 // deadline, snelle acties, sjabloon. Weight guidance names the NHS and the CDC
 // and points to the huisarts. Search terms: goede voornemens, voornemens
 // volhouden, spaardoel, 52-weken-spaarchallenge, leesdoel, hardlopen, afvallen,
 // habittracker.
 
 import type { ResolutionsContent } from '../types';
-import en from './en-US';
 
 const content: ResolutionsContent = {
   hub: {
     meta: {
-      title: 'Goede voornemens {year} bijhouden en volhouden | Progress',
+      title: 'Goede voornemens {year} bijhouden en volhouden | Vooruitgang',
       description: 'Maak van je goede voornemens voor {year} doelen die je ziet: een doel, een deadline en het tempo om er te komen. Met sjablonen voor sparen, lezen, hardlopen en meer.',
     },
     name: 'Goede voornemens',
     h1: 'Goede voornemens bijhouden en het hele jaar volhouden',
-    intro: 'Geef elk voornemen een getal en een datum. Progress laat zien hoe ver je al bent, hoeveel je elke dag moet doen en of je op schema ligt om uiterlijk {date:12-31} klaar te zijn.',
+    intro: 'Geef elk voornemen een getal en een datum. De app Vooruitgang laat zien hoe ver je al bent, hoeveel je elke dag moet doen en of je op schema ligt om uiterlijk {date:12-31} klaar te zijn.',
     whyTitle: 'Waarom goede voornemens stranden, en hoe bijhouden helpt',
     whyBody: 'De meeste voornemens eindigen niet met een besluit om te stoppen. Ze verwateren, een paar gemiste dagen per keer, omdat niets je laat zien dat je achterraakt, tot het te laat voelt om het nog in te halen. Als je je voortgang bijhoudt, heb je die elke dag voor ogen.',
     benefits: [
       { title: 'Een getal, geen wens', body: '“Meer lezen” wordt 24 boeken vóór {date:12-31}. Een duidelijk doel laat precies zien wanneer je klaar bent.' },
-      { title: 'Het tempo van vandaag', body: 'Progress berekent hoeveel je elke dag nodig hebt om op tijd klaar te zijn, en werkt dat bij elke invoer bij.' },
+      { title: 'Het tempo van vandaag', body: 'De app Vooruitgang berekent hoeveel je elke dag nodig hebt om op tijd klaar te zijn, en werkt dat bij elke invoer bij.' },
       { title: 'Altijd in zicht', body: 'Widgets op je beginscherm en toegangsscherm houden je voornemens in beeld, elke dag weer.' },
     ],
     templatesTitle: 'Sjablonen voor goede voornemens',
-    templatesIntro: 'Begin met een kant-en-klaar doel, met de waarden die je in Progress invult en wat het per maand, week en dag vraagt.',
+    templatesIntro: 'Begin met een kant-en-klaar doel, met de waarden die je in de app Vooruitgang invult en wat het per maand, week en dag vraagt.',
     stepsTitle: 'Je voornemens instellen in drie stappen',
     steps: [
       { title: 'Kies één tot drie voornemens', body: 'Hoe minder doelen, hoe meer aandacht ze krijgen. Begin met de voornemens die dit jaar het belangrijkst zijn.' },
@@ -40,19 +39,19 @@ const content: ResolutionsContent = {
     guideLink: 'Lees de gids',
     faqTitle: 'Vragen',
     faq: [
-      { q: 'Hoe houd ik mijn goede voornemens bij?', a: 'Voeg in Progress voor elk voornemen een tracker toe. Geef hem een doelwaarde, zoals 24 boeken of {money:5000}, en een deadline aan het eind van het jaar. Leg je voortgang vast zodra je die boekt, en Progress laat zien hoe ver je bent en hoeveel er elke dag nog te doen is.' },
+      { q: 'Hoe houd ik mijn goede voornemens bij?', a: 'Voeg in de app Vooruitgang voor elk voornemen een tracker toe. Geef hem een doelwaarde, zoals 24 boeken of {money:5000}, en een deadline aan het eind van het jaar. Leg je voortgang vast zodra je die boekt, en de app laat zien hoe ver je bent en hoeveel er elke dag nog te doen is.' },
       { q: 'Wat is een goed voornemen?', a: 'Een voornemen dat je kunt meten. Kies in plaats van “meer sparen” een bedrag en een datum. Een groot onderzoek naar goede voornemens liet ook zien dat doelen om ergens mee te beginnen beter werken dan doelen om ergens mee te stoppen. “Elke dag een wandeling maken” werkt dus beter dan “minder stilzitten”.' },
       { q: 'Wat als ik achterraak?', a: 'Gewoon doorgaan. Je dagtempo wordt bij elke invoer bijgewerkt, dus je weet altijd wat er nodig is om bij te komen. Past het doel niet meer bij je jaar, verander het dan of verschuif de deadline. Een kleiner doel dat je haalt, is beter dan een groot doel dat je opgeeft.' },
       { q: 'Kan ik een voornemen bijhouden dat elke dag of week terugkomt?', a: 'Ja. Laat de tracker elke dag, week of maand opnieuw beginnen, zoals bij 8 glazen water per dag of 3 workouts per week. Hij begint vanzelf opnieuw en bewaart elke vorige periode in zijn geschiedenis.' },
       { q: 'Moet ik op {date:01-01} beginnen?', a: 'Nee. Een tracker kan op elke dag beginnen, en het tempo wordt berekend op basis van de dagen die je nog hebt. Half januari of in maart beginnen werkt net zo goed.' },
     ],
     ctaTitle: 'Begin aan je voornemens voor {year}',
-    ctaBody: 'Progress voor iPhone, iPad en Mac.',
+    ctaBody: 'Vooruitgang voor iPhone, iPad en Mac.',
   },
 
   guide: {
     meta: {
-      title: 'Goede voornemens volhouden in {year}: 8 tips | Progress',
+      title: 'Goede voornemens volhouden in {year}: 8 tips | Vooruitgang',
       description: 'Acht manieren, onderbouwd met onderzoek, om je goede voornemens na januari vol te houden: maak ze meetbaar, plan je tempo, houd je voortgang bij en herpak je.',
     },
     name: 'Zo houd je ze vol',
@@ -73,7 +72,7 @@ const content: ResolutionsContent = {
       },
       {
         title: 'Reken het tempo uit',
-        body: ['Deel je doel door de weken of dagen die je hebt. {money:5000} sparen in een jaar is ongeveer {money:96} per week, en 24 boeken lezen is ongeveer 20 pagina’s per dag. Met een getal per dag of per week kun je veel makkelijker aan de slag dan met een getal voor het hele jaar. Progress rekent het voor je uit en werkt het bij elke invoer bij.'],
+        body: ['Deel je doel door de weken of dagen die je hebt. {money:5000} sparen in een jaar is ongeveer {money:96} per week, en 24 boeken lezen is ongeveer 20 pagina’s per dag. Met een getal per dag of per week kun je veel makkelijker aan de slag dan met een getal voor het hele jaar. De app Vooruitgang rekent het voor je uit en werkt het bij elke invoer bij.'],
       },
       {
         title: 'Houd je voortgang bij',
@@ -98,22 +97,22 @@ const content: ResolutionsContent = {
   templates: {
     savings: {
       meta: {
-        title: 'Spaardoel bijhouden: {money:5000} sparen in {year} | Progress',
-        description: 'Sjabloon voor je spaarvoornemen: spaar {money:5000} in {year}, ongeveer {money:96} per week. Bekijk het plan, stel het in Progress in en zie je spaargeld groeien.',
+        title: 'Spaardoel bijhouden: {money:5000} sparen in {year} | Vooruitgang',
+        description: 'Sjabloon voor je spaarvoornemen: spaar {money:5000} in {year}, ongeveer {money:96} per week. Bekijk het plan, stel het in de app Vooruitgang in en zie je spaargeld groeien.',
       },
       name: 'Geld sparen',
       card: '{money:5000} sparen vóór het eind van het jaar',
       h1: '{money:5000} sparen in {year}',
       intro: 'Een spaardoel is een van de makkelijkste voornemens om bij te houden, want elke storting is een getal. Zo stel je het in, en dit vraagt het per maand, week en dag.',
-      setup: 'Voeg een tracker toe in je eigen valuta met {money:5000} als doelwaarde en {date:12-31} als deadline. Progress laat dan zien hoeveel je elke dag opzij moet zetten om er te komen, en met twee snelle acties leg je een storting in één tik vast.',
+      setup: 'Voeg een tracker toe in je eigen valuta met {money:5000} als doelwaarde en {date:12-31} als deadline. De app Vooruitgang laat dan zien hoeveel je elke dag opzij moet zetten om er te komen, en met twee snelle acties leg je een storting in één tik vast.',
       pace: [
         { label: 'Per maand', value: '{money:417}' },
         { label: 'Per week', value: '{money:96}' },
         { label: 'Per dag', value: '{money:14}' },
       ],
-      paceNote: 'Begin je later dan {date:01-01}? Progress berekent het tempo op basis van de dagen die je nog hebt.',
+      paceNote: 'Begin je later dan {date:01-01}? De app Vooruitgang berekent het tempo op basis van de dagen die je nog hebt.',
       tips: [
-        { title: 'Betaal jezelf eerst', body: 'Stel een automatische overboeking in op de dag dat je salaris binnenkomt, en leg die dezelfde dag vast in Progress.' },
+        { title: 'Betaal jezelf eerst', body: 'Stel een automatische overboeking in op de dag dat je salaris binnenkomt, en leg die dezelfde dag vast in de app Vooruitgang.' },
         { title: 'Tel de kleine overwinningen mee', body: 'Geld dat je overhoudt door een impulsaankoop over te slaan, telt ook. Zet het op je spaarrekening en leg het vast.' },
         { title: 'Noem het naar het doel', body: 'Noem de tracker naar waar het geld voor is, zoals Noodfonds of Zomervakantie. Een doel met een reden houd je makkelijker vol.' },
       ],
@@ -121,7 +120,7 @@ const content: ResolutionsContent = {
     },
     debt: {
       meta: {
-        title: 'Schulden aflossen: {money:6000} afbetalen in {year} | Progress',
+        title: 'Schulden aflossen: {money:6000} afbetalen in {year} | Vooruitgang',
         description: 'Sjabloon voor je voornemen om schulden af te lossen: {money:6000} in {year}, {money:500} per maand. Houd elke betaling bij en zie wanneer je schuldenvrij bent.',
       },
       name: 'Schulden aflossen',
@@ -140,18 +139,18 @@ const content: ResolutionsContent = {
         { title: 'Eén tracker per schuld', body: 'Houd elke creditcard of lening apart bij en groepeer ze in een categorie om ze allemaal samen te zien.' },
         { title: 'Leg betalingen vast als je salaris binnenkomt', body: 'Een maandelijkse herinnering op die dag houdt de gewoonte erin.' },
       ],
-      variant: { title: 'Schuldenvrij op een vaste datum', body: 'Heb je een datum in gedachten, zoals voor een verhuizing of een bruiloft? Maak er de deadline van, en Progress laat zien hoeveel je per dag moet aflossen om het te halen.' },
+      variant: { title: 'Schuldenvrij op een vaste datum', body: 'Heb je een datum in gedachten, zoals voor een verhuizing of een bruiloft? Maak er de deadline van, en de app Vooruitgang laat zien hoeveel je per dag moet aflossen om het te halen.' },
     },
     reading: {
       meta: {
-        title: 'Leesdoel bijhouden: 24 boeken lezen in {year} | Progress',
+        title: 'Leesdoel bijhouden: 24 boeken lezen in {year} | Vooruitgang',
         description: 'Sjabloon voor je leesvoornemen: 24 boeken lezen in {year}, twee per maand. Houd elk boek bij, zie je tempo en weet of je op schema ligt voor je leesdoel.',
       },
       name: 'Meer lezen',
       card: 'Dit jaar 24 boeken lezen',
       h1: '24 boeken lezen in {year}',
       intro: 'Twee boeken per maand zijn er aan het eind van het jaar 24. Houd elk boek bij dat je uitleest, en zie of je voorloopt op je leesdoel of een tandje bij moet zetten.',
-      setup: 'Voeg een tracker toe met ‘Books’ als eenheid, 24 als doelwaarde en {date:12-31} als deadline. Tik op de snelle actie telkens als je een boek uit hebt. Tel je liever pagina’s? Kies dan ‘Pages’ als eenheid.',
+      setup: 'Voeg een tracker toe met ‘Boeken’ als eenheid, 24 als doelwaarde en {date:12-31} als deadline. Tik op de snelle actie telkens als je een boek uit hebt. Tel je liever pagina’s? Kies dan ‘Pagina’s’ als eenheid.',
       pace: [
         { label: 'Per maand', value: '2 boeken' },
         { label: 'Per week', value: 'Ongeveer 140 pagina’s' },
@@ -163,11 +162,11 @@ const content: ResolutionsContent = {
         { title: 'Houd het volgende boek klaar', body: 'Kies je volgende boek voordat je het huidige uit hebt, zodat er geen gat tussen twee boeken valt.' },
         { title: 'Tel luisterboeken mee', body: 'Luisteren telt ook. Net als een dun boek dat je weer in de leesgewoonte brengt.' },
       ],
-      variant: { title: 'Maak er een dagelijkse gewoonte van', body: 'Kies ‘Pages’ als eenheid, stel 20 in als doelwaarde en laat de tracker elke dag opnieuw beginnen. Zo begin je elke ochtend weer bij nul.' },
+      variant: { title: 'Maak er een dagelijkse gewoonte van', body: 'Kies ‘Pagina’s’ als eenheid, stel 20 in als doelwaarde en laat de tracker elke dag opnieuw beginnen. Zo begin je elke ochtend weer bij nul.' },
     },
     running: {
       meta: {
-        title: '{distance:1000} hardlopen in {year}: je hardloopdoel | Progress',
+        title: '{distance:1000} hardlopen in {year}: je hardloopdoel | Vooruitgang',
         description: 'Sjabloon voor je hardloopvoornemen: {distance:1000} lopen in {year}, ongeveer {distance:19.2} per week. Leg elke training vast en zie wanneer je klaar bent.',
       },
       name: 'Meer hardlopen',
@@ -186,18 +185,18 @@ const content: ResolutionsContent = {
         { title: 'Bepaal wat meetelt', body: 'Wandelingen, trektochten en rondjes op de loopband kunnen allemaal meetellen voor een afstandsdoel. Kies vooraf wat je meetelt.' },
         { title: 'Houd rekening met mindere weken', body: 'Vakanties en verkoudheden horen erbij. Een beetje extra in de goede weken houdt je voor als je even rust nodig hebt.' },
       ],
-      variant: { title: 'Tel trainingen in plaats van kilometers', body: 'Begin je net? Tel trainingen, geen afstand: kies ‘Workouts’ als eenheid met 150 als doelwaarde, ongeveer drie per week.' },
+      variant: { title: 'Tel trainingen in plaats van kilometers', body: 'Begin je net? Tel trainingen, geen afstand: kies ‘Trainingen’ als eenheid met 150 als doelwaarde, ongeveer drie per week.' },
     },
     water: {
       meta: {
-        title: 'Water drinken: 8 glazen per dag bijhouden | Progress',
+        title: 'Water drinken: 8 glazen per dag bijhouden | Vooruitgang',
         description: 'Sjabloon voor je watervoornemen: drink 8 glazen per dag met een tracker die elke ochtend opnieuw begint. Leg een glas in één tik vast met een widget of de app.',
       },
       name: 'Meer water drinken',
       card: '8 glazen per dag, elke dag',
       h1: 'Drink 8 glazen water per dag',
       intro: 'Meer water drinken is een voornemen dat je elke dag opnieuw kunt halen. Een tracker die elke ochtend opnieuw begint, geeft je een fris doel, en met één tik leg je elk glas vast.',
-      setup: 'Voeg een tracker toe met ‘Glasses’ als eenheid en 8 als doelwaarde, en laat hem elke dag opnieuw beginnen. Met snelle acties voor één en twee glazen en een widget op je beginscherm leg je elk glas in één tik vast.',
+      setup: 'Voeg een tracker toe met ‘Glazen’ als eenheid en 8 als doelwaarde, en laat hem elke dag opnieuw beginnen. Met snelle acties voor één en twee glazen en een widget op je beginscherm leg je elk glas in één tik vast.',
       pace: [
         { label: 'Per dag', value: '8 glazen' },
         { label: 'Per week', value: '56 glazen' },
@@ -213,14 +212,14 @@ const content: ResolutionsContent = {
     },
     weight: {
       meta: {
-        title: 'Afvallen bijhouden: {weight:15|7} kwijt in zes maanden | Progress',
+        title: 'Afvallen bijhouden: {weight:15|7} kwijt in zes maanden | Vooruitgang',
         description: 'Sjabloon voor je afvalvoornemen: {weight:15|7} afvallen vóór {date:06-30}, in een rustig tempo. Houd je gewicht bij en zie of je op schema ligt voor je doel.',
       },
       name: 'Afvallen',
       card: '{weight:15|7} afvallen in zes maanden',
       h1: '{weight:15|7} afvallen in zes maanden',
-      intro: 'Een gewichtsdoel werkt het best in een rustig tempo. Leg je gewicht één keer per week vast, en Progress laat zien hoe ver je al bent en of je op schema ligt voor je streefdatum.',
-      setup: 'Stel de beginwaarde in op je gewicht van vandaag en de doelwaarde op je streefgewicht. De doelwaarde is lager, dus de tracker telt af. Geef hem {date:06-30} als deadline en leg elke weging vast met ‘Update Value’.',
+      intro: 'Een gewichtsdoel werkt het best in een rustig tempo. Leg je gewicht één keer per week vast, en de app Vooruitgang laat zien hoe ver je al bent en of je op schema ligt voor je streefdatum.',
+      setup: 'Stel de beginwaarde in op je gewicht van vandaag en de doelwaarde op je streefgewicht. De doelwaarde is lager, dus de tracker telt af. Geef hem {date:06-30} als deadline en leg elke weging vast met ‘Werk waarde bij’.',
       pace: [
         { label: 'In zes maanden', value: '{weight:15|7}' },
         { label: 'Per maand', value: '{weight:2.5|1.2}' },
@@ -236,14 +235,14 @@ const content: ResolutionsContent = {
     },
     habits: {
       meta: {
-        title: 'Habittracker: 3 keer per week sporten in {year} | Progress',
+        title: 'Habittracker: 3 keer per week sporten in {year} | Vooruitgang',
         description: 'Sjabloon voor een nieuwe gewoonte: drie keer per week sporten met een tracker die elke week opnieuw begint. Werkt voor elke gewoonte, van mediteren tot piano.',
       },
       name: 'Een gewoonte opbouwen',
       card: 'Drie keer per week sporten',
       h1: 'Drie keer per week sporten',
       intro: 'Gewoontes bouw je week voor week op. Een tracker die elke week opnieuw begint, geeft je een klein, duidelijk doel, en de geschiedenis laat elke week zien waarin je het haalde.',
-      setup: 'Voeg een tracker toe met ‘Workouts’ als eenheid en 3 als doelwaarde, en laat hem elke week opnieuw beginnen. Met een snelle actie die er één bij telt, leg je een workout in één tik vast.',
+      setup: 'Voeg een tracker toe met ‘Trainingen’ als eenheid en 3 als doelwaarde, en laat hem elke week opnieuw beginnen. Met een snelle actie die er één bij telt, leg je een workout in één tik vast.',
       pace: [
         { label: 'Per week', value: '3 keer sporten' },
         { label: 'Per maand', value: 'Ongeveer 13 keer' },
@@ -261,17 +260,29 @@ const content: ResolutionsContent = {
 
   labels: {
     kicker: 'Sjabloon voor goede voornemens',
-    setupTitle: 'Instellen in Progress',
+    setupTitle: 'Instellen in de app Vooruitgang',
     paceTitle: 'Wat het vraagt',
     tipsTitle: 'Tips om het vol te houden',
     moreTitle: 'Meer sjablonen voor goede voornemens',
     guideLink: 'Zo houd je je voornemens vol',
   },
 
-  // The app shows these screens in English; only the tracker names are typed in Dutch.
+  // The Add Tracker screen, in the app's own Dutch strings.
   app: {
-    ...en.app,
-    trackers: { savings: 'Spaargeld', debt: 'Afgeloste schuld', books: 'Gelezen boeken', water: 'Water', workouts: 'Workouts' },
+    addTracker: 'Voeg tracker toe',
+    name: 'Naam',
+    unit: 'Eenheid',
+    initialValue: 'Beginwaarde',
+    targetValue: 'Doelwaarde',
+    dueDate: 'Streefdatum',
+    start: 'Begin',
+    resets: 'Reset',
+    daily: 'Dagelijks',
+    weekly: 'Wekelijks',
+    quickActions: 'Snelle acties',
+    addAmount: 'Voeg {amount} toe',
+    units: { books: 'Boeken', glasses: 'Glazen', workouts: 'Trainingen', mile: 'mi', kilometer: 'km', pound: 'lb', kilogram: 'kg' },
+    trackers: { savings: 'Spaargeld', debt: 'Afgeloste schuld', books: 'Gelezen boeken', water: 'Water', workouts: 'Trainingen' },
   },
 };
 

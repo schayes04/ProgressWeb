@@ -1,5 +1,6 @@
-// Free calculators, Filipino. Voice ("ka/mo", no "po") and terms match
-// src/content/fil.ts; the app's own labels stay in English, as the app shows them.
+// Free calculators, Filipino. Voice ("ka/mo", no "po"), terms and the app's name
+// ("app na Pag-unlad" in sentences) match src/content/fil.ts; the drawn Add Tracker
+// card uses the app's own Filipino labels.
 // Snowball and avalanche keep their English names, as Filipino personal finance
 // writing does. Counts take the "na" linker after numbers that end in 4, 6 or 9
 // (the "other" plural category): "24 na libro", "20 pahina".
@@ -13,17 +14,17 @@ import type { CalculatorsContent } from '../types';
 const content: CalculatorsContent = {
   hub: {
     meta: {
-      title: 'Libreng Calculator para sa Ipon, Utang at Iba Pa | Progress',
+      title: 'Libreng Calculator para sa Ipon, Utang at Iba Pa | Pag-unlad',
       description: 'Mga libreng calculator: magkano ang iipunin, kailan ka magiging debt-free, ilang pahina bawat araw, lingguhang takbo, tubig bawat araw at target na timbang.',
     },
     name: 'Mga calculator',
     h1: 'Mga libreng goal calculator',
-    intro: 'Gawing plano ang goal mo. Kinakalkula ng bawat calculator ang kailangan bawat buwan, linggo o araw, at ipinapakita kung paano ito i-track sa Progress.',
+    intro: 'Gawing plano ang goal mo. Kinakalkula ng bawat calculator ang kailangan bawat buwan, linggo o araw, at ipinapakita kung paano ito i-track sa app na Pag-unlad.',
     resolutionsTitle: 'Nagpaplano ka ba ng mga New Year’s resolution mo?',
-    resolutionsBody: 'May katapat na template ng resolution ang bawat calculator, kasama ang mga value na ilalagay sa Progress at mga tip para manindigan.',
+    resolutionsBody: 'May katapat na template ng resolution ang bawat calculator, kasama ang mga halagang ilalagay sa app na Pag-unlad at mga tip para manindigan.',
     resolutionsLink: 'Tingnan ang mga template ng resolution',
-    ctaTitle: 'Abutin ang mga goal mo gamit ang Progress',
-    ctaBody: 'Progress para sa iPhone, iPad at Mac.',
+    ctaTitle: 'Abutin ang mga goal mo gamit ang app na Pag-unlad',
+    ctaBody: 'Available ang app na Pag-unlad sa iPhone, iPad at Mac.',
   },
 
   fromResolutions: {
@@ -33,15 +34,15 @@ const content: CalculatorsContent = {
 
   savings: {
     meta: {
-      title: 'Savings Calculator: Magkano ang Iipunin Bawat Buwan? | Progress',
-      description: 'Alamin kung magkano ang iipunin bawat buwan, linggo at araw para maabot ang savings goal mo sa takdang petsa, may interes man o wala. Saka i-track ito sa Progress.',
+      title: 'Savings Calculator: Magkano ang Iipunin Bawat Buwan? | Pag-unlad',
+      description: 'Alamin kung magkano ang iipunin bawat buwan, linggo at araw para sa savings goal mo sa takdang petsa, may interes man o wala. Saka i-track sa app na Pag-unlad.',
     },
     name: 'Calculator ng ipon',
     card: 'Magkano ang iipunin bawat buwan para maabot ang goal sa takdang petsa',
     h1: 'Calculator ng savings goal',
     intro: 'Ilagay kung magkano ang gusto mong ipunin at kung kailan mo ito kailangan. Tingnan ang kailangan bawat buwan, linggo at araw, at mag-set up ng tracker para maabot ito.',
     templateCta: 'Gumawa ng sarili mong plano sa pag-iipon gamit ang calculator',
-    trackBody: 'Magdagdag ng tracker na may mga value na ito. Ipinapakita ng Progress kung magkano ang itatabi bawat araw, ina-update ito tuwing magla-log ka ng hulog, at sinasabi kung on track ka.',
+    trackBody: 'Magdagdag ng tracker na may mga halagang ito. Ipinapakita ng app na Pag-unlad kung magkano ang itatabi bawat araw, ina-update ito tuwing magla-log ka ng hulog, at sinasabi kung nasa iskedyul ka.',
     howTitle: 'Paano gumagana ang calculator',
     how: [
       'Kinukuha nito ang natitira pang iipunin, ang goal mo bawas ang naipon mo na, at hinahati ito sa panahon hanggang sa petsa ng goal mo. Ang pag-iipon ng {money:5000} mula {date:01-01} hanggang {date:12-31} ay mga {money:417} bawat buwan, {money:96} bawat linggo o {money:14} bawat araw.',
@@ -49,8 +50,8 @@ const content: CalculatorsContent = {
     ],
     faq: [
       { q: 'Magkano ang dapat kong ipunin bawat buwan?', a: 'Kunin ang goal mo, ibawas ang naipon mo na, at hatiin sa bilang ng buwang natitira. Ginagawa ito ng calculator para sa iyo, at ipinapakita rin ang lingguhan at araw-araw na halaga, na puwedeng mas madaling sundin.' },
-      { q: 'Paano mag-ipon ng {money:5000} sa isang taon?', a: 'Magtabi ng mga {money:417} bawat buwan, {money:96} bawat linggo o {money:14} bawat araw. Sa automatic transfer tuwing sweldo, kusang nangyayari ang pag-iipon, at ipinapakita ng tracker sa Progress kung nauuna ka o nahuhuli.' },
-      { q: 'Paano kung huli akong nagsimula o may nalaktawang buwan?', a: 'Baguhin ang petsa ng simula, at kakalkulahin ng calculator ang bagong halaga mula sa natitirang panahon. Sa Progress, nag-a-update ang daily pace tuwing magla-log ka, kaya lagi mong alam ang kailangan para makahabol.' },
+      { q: 'Paano mag-ipon ng {money:5000} sa isang taon?', a: 'Magtabi ng mga {money:417} bawat buwan, {money:96} bawat linggo o {money:14} bawat araw. Sa automatic transfer tuwing sweldo, kusang nangyayari ang pag-iipon, at ipinapakita ng tracker sa app na Pag-unlad kung nauuna ka o nahuhuli.' },
+      { q: 'Paano kung huli akong nagsimula o may nalaktawang buwan?', a: 'Baguhin ang petsa ng simula, at kakalkulahin ng calculator ang bagong halaga mula sa natitirang panahon. Sa app na Pag-unlad, nag-a-update ang bilis bawat araw tuwing magla-log ka, kaya lagi mong alam ang kailangan para makahabol.' },
     ],
     fields: {
       goal: 'Goal sa ipon',
@@ -68,7 +69,7 @@ const content: CalculatorsContent = {
 
   debt: {
     meta: {
-      title: 'Calculator ng Utang: Snowball o Avalanche? | Progress',
+      title: 'Calculator ng Utang: Snowball o Avalanche? | Pag-unlad',
       description: 'Ikumpara ang snowball at avalanche method sa pagbabayad ng utang: alamin kung kailan ka magiging debt-free, magkano ang interes at aling utang ang uunahin.',
     },
     name: 'Calculator sa pagbabayad ng utang',
@@ -76,7 +77,7 @@ const content: CalculatorsContent = {
     h1: 'Calculator sa pagbabayad ng utang: snowball o avalanche',
     intro: 'Ilista ang mga utang mo at kung magkano ang kaya mong ibayad bawat buwan. Tingnan kung kailan ka magiging debt-free sa bawat paraan, magkano ang babayaran mong interes, at aling utang ang uunahin.',
     templateCta: 'Ikumpara ang snowball at avalanche gamit ang calculator sa pagbabayad ng utang',
-    trackBody: 'Magdagdag ng tracker na may mga value na ito at i-log ang bawat bayad habang nagbabayad ka. Ipinapakita ng Progress kung gaano ka na kalayo at kung on track ka para sa petsa ng pagiging debt-free mo. Mas gusto mong sundan nang hiwalay ang bawat utang? Magdagdag ng isang tracker bawat utang at i-grupo ang mga ito sa isang category.',
+    trackBody: 'Magdagdag ng tracker na may mga halagang ito at i-log ang bawat bayad habang nagbabayad ka. Ipinapakita ng app na Pag-unlad kung gaano ka na kalayo at kung nasa iskedyul ka para sa petsa ng pagiging debt-free mo. Mas gusto mong sundan nang hiwalay ang bawat utang? Magdagdag ng isang tracker bawat utang at i-grupo ang mga ito sa isang kategorya.',
     howTitle: 'Snowball o avalanche?',
     how: [
       'Parehong binabayaran ng dalawang paraan ang minimum ng bawat utang at inilalaan ang natitira sa buwanang budget mo sa iisang utang sa bawat pagkakataon. Kapag bayad na ang utang na iyon, napupunta ang bayad nito sa susunod, kaya pareho ang halagang binabayaran mo bawat buwan hanggang maging debt-free ka.',
@@ -123,7 +124,7 @@ const content: CalculatorsContent = {
 
   reading: {
     meta: {
-      title: 'Reading Goal Calculator: Ilang Pahina Bawat Araw? | Progress',
+      title: 'Reading Goal Calculator: Ilang Pahina Bawat Araw? | Pag-unlad',
       description: 'Alamin kung ilang pahina bawat araw ang kailangan para maabot ang reading goal mo, 12, 24 o 52 libro man ngayong taon, at gaano katagal iyon bawat araw.',
     },
     name: 'Calculator ng reading goal',
@@ -131,7 +132,7 @@ const content: CalculatorsContent = {
     h1: 'Calculator ng reading goal',
     intro: 'Ilagay kung ilang libro ang gusto mong basahin at hanggang kailan. Tingnan kung ilang pahina bawat araw ang kailangan, gaano katagal iyon, at gaano kadalas kang makakatapos ng libro.',
     templateCta: 'Kalkulahin ang pahina mo bawat araw gamit ang calculator ng reading goal',
-    trackBody: 'Magdagdag ng tracker na may mga value na ito at i-tap ang quick action tuwing may natatapos kang libro. Ipinapakita ng Progress kung nauuna ka sa reading goal mo o kailangan mong bilisan.',
+    trackBody: 'Magdagdag ng tracker na may mga halagang ito at i-tap ang quick action tuwing may natatapos kang libro. Ipinapakita ng app na Pag-unlad kung nauuna ka sa reading goal mo o kailangan mong bilisan.',
     howTitle: 'Paano gumagana ang calculator',
     how: [
       'Pinararami nito ang bilang ng librong natitira sa karaniwang dami ng pahina ng mga ito, saka hinahati ang kabuuang pahina sa bilang ng araw hanggang sa petsa ng goal mo. Ang pagbabasa ng 24 na libro na tig-300 pahina sa isang taon ay {n:7200} pahina, o mga 20 pahina bawat araw.',
@@ -161,7 +162,7 @@ const content: CalculatorsContent = {
 
   running: {
     meta: {
-      title: 'Running Goal Calculator: Planuhin ang Distansya Mo | Progress',
+      title: 'Running Goal Calculator: Planuhin ang Distansya Mo | Pag-unlad',
       description: 'Gawing lingguhang distansya at distansya bawat takbo ang running goal mo sa isang taon, gaya ng {distance:1000}, kasama ang planong ligtas na pagdagdag.',
     },
     name: 'Calculator ng running goal',
@@ -169,7 +170,7 @@ const content: CalculatorsContent = {
     h1: 'Calculator ng running goal',
     intro: 'Ilagay ang distance goal mo at kung gaano ka kadalas tumakbo. Tingnan kung gaano kalayo ang kailangan bawat linggo at bawat takbo, at kung paano ka unti-unting aabot doon.',
     templateCta: 'Planuhin ang lingguhang distansya mo gamit ang calculator ng running goal',
-    trackBody: 'Magdagdag ng tracker na may mga value na ito at i-log ang bawat takbo gamit ang quick action. Ipinapakita ng Progress ang pace mo at kung on track kang matapos sa oras.',
+    trackBody: 'Magdagdag ng tracker na may mga halagang ito at i-log ang bawat takbo gamit ang quick action. Ipinapakita ng app na Pag-unlad ang bilis mo at kung nasa iskedyul ka para matapos sa oras.',
     howTitle: 'Paano gumagana ang calculator',
     how: [
       'Hinahati nito ang natitirang distansya sa bilang ng linggo hanggang sa petsa ng goal mo, saka sa bilang ng takbo mo bawat linggo. Ang pagtakbo ng {distance:1000} sa isang taon ay mga {distance:19.2} bawat linggo, o {distance:6.4} bawat takbo kung tatlong beses kang tumatakbo bawat linggo.',
@@ -196,20 +197,20 @@ const content: CalculatorsContent = {
       already: 'Sa {now} bawat linggo, sapat na ang tinatakbo mo para matapos sa oras.',
       done: 'Natakbo mo na ang {goal}. Panahon na ba para sa mas malaking goal?',
     },
-    tracker: { mile: 'Milyang Natakbo', kilometer: 'Kilometrong Natakbo' },
+    tracker: { mile: 'Milyang Tinakbo', kilometer: 'Kilometrong Tinakbo' },
   },
 
   water: {
     meta: {
-      title: 'Ilang Baso ng Tubig sa Isang Araw? Water Calculator | Progress',
-      description: 'Tantiyahin kung gaano karaming tubig ang iinumin bawat araw batay sa timbang mo at sa ehersisyo mo, at kung ilang baso iyon. Saka i-track ito sa Progress.',
+      title: 'Ilang Baso ng Tubig sa Isang Araw? Water Calculator | Pag-unlad',
+      description: 'Tantiyahin kung gaano karaming tubig ang iinumin bawat araw batay sa timbang mo at sa ehersisyo mo, at kung ilang baso iyon. Saka i-track ito sa app na Pag-unlad.',
     },
     name: 'Calculator ng tubig',
     card: 'Gaano karaming tubig ang iinumin bawat araw',
     h1: 'Calculator ng iinuming tubig',
     intro: 'Ilagay ang timbang mo at kung gaano katagal ka nag-eehersisyo. Tingnan ang tantiyang dami ng tubig na iinumin bawat araw, at kung ilang baso iyon.',
     templateCta: 'Alamin ang target mo bawat araw gamit ang calculator ng tubig',
-    trackBody: 'Magdagdag ng tracker na may mga value na ito. Nagsisimula ito ulit tuwing umaga, at isang tap lang ang pag-log ng bawat baso gamit ang quick action o widget.',
+    trackBody: 'Magdagdag ng tracker na may mga halagang ito. Nagsisimula ito ulit tuwing umaga, at isang tap lang ang pag-log ng bawat baso gamit ang quick action o widget.',
     howTitle: 'Paano gumagana ang calculator',
     how: [
       'Nagsisimula ito sa isang karaniwang tantiya: mga 33 mL ng tubig sa bawat kilo ng timbang mo. Nagdadagdag ito ng {volume:12|350} sa bawat 30 minutong ehersisyo, at {volume:17|500} kung mainit o madalas kang pagpawisan.',
@@ -219,7 +220,7 @@ const content: CalculatorsContent = {
     faq: [
       { q: 'Gaano karaming tubig ang dapat kong inumin bawat araw?', a: 'Depende ito sa laki ng katawan mo, kung gaano ka kaaktibo at sa panahon. Karaniwang tantiya ang mga 33 mL bawat kilo ng timbang: mga {volume:80|2300} para sa taong {weight:160|70} ang timbang, at dagdag pa kapag nag-eehersisyo.' },
       { q: 'Kasama ba ang kape at tsaa?', a: 'Oo. Ibinibilang ang tubig, gatas, tsaa at kape sa likidong kailangan mo, pati na ang tubig sa pagkain gaya ng prutas, gulay at sabaw.' },
-      { q: 'Paano ako makakainom ng mas maraming tubig?', a: 'Panatilihing nakikita ang bote, uminom ng isang baso sa bawat kain, at i-log ang bawat isa sa Progress. Kapag nakita mo kung ilang baso pa ang natitira sa araw, mahihikayat kang inumin ang susunod.' },
+      { q: 'Paano ako makakainom ng mas maraming tubig?', a: 'Panatilihing nakikita ang bote, uminom ng isang baso sa bawat kain, at i-log ang bawat isa sa app na Pag-unlad. Kapag nakita mo kung ilang baso pa ang natitira sa araw, mahihikayat kang inumin ang susunod.' },
     ],
     fields: {
       weight: 'Timbang mo',
@@ -241,25 +242,25 @@ const content: CalculatorsContent = {
 
   weight: {
     meta: {
-      title: 'Target na Timbang: Kailan Mo Ito Maaabot? | Progress',
-      description: 'Alamin ang petsa na maaabot mo ang target na timbang mo sa tuloy-tuloy na pace. Ilagay ang timbang mo, ang goal mo at lingguhang pace, saka i-track ito sa Progress.',
+      title: 'Target na Timbang: Kailan Mo Ito Maaabot? | Pag-unlad',
+      description: 'Alamin ang petsa na maaabot mo ang target na timbang mo sa tuloy-tuloy na bilis. Ilagay ang timbang, goal at lingguhang bilis mo, saka i-track sa app na Pag-unlad.',
     },
     name: 'Calculator ng target na timbang',
     card: 'Ang petsa na maaabot mo ang target na timbang mo',
     h1: 'Kailan ko maaabot ang target na timbang ko?',
-    intro: 'Ilagay ang kasalukuyan mong timbang, ang goal mo at lingguhang pace. Tingnan ang petsa na maaabot mo ito, at mag-set up ng tracker para masundan ang progress mo.',
+    intro: 'Ilagay ang kasalukuyan mong timbang, ang goal mo at lingguhang bilis. Tingnan ang petsa na maaabot mo ito, at mag-set up ng tracker para masundan ang progreso mo.',
     templateCta: 'Alamin ang petsa ng goal mo gamit ang calculator ng target na timbang',
-    trackBody: 'Magdagdag ng tracker na may mga value na ito at i-log ang timbang mo minsan sa isang linggo. Ipinapakita ng Progress kung gaano ka na kalayo at kung on track ka para sa petsa ng goal mo.',
+    trackBody: 'Magdagdag ng tracker na may mga halagang ito at i-log ang timbang mo minsan sa isang linggo. Ipinapakita ng app na Pag-unlad kung gaano ka na kalayo at kung nasa iskedyul ka para sa petsa ng goal mo.',
     howTitle: 'Paano gumagana ang calculator',
     how: [
-      'Hinahati nito ang timbang na gusto mong ibawas sa lingguhang pace mo para makuha ang bilang ng linggo, saka binibilang ang mga ito mula sa petsa ng simula mo. Ang pagbawas ng {weight:20|10} sa {weight:1|0.5} bawat linggo ay aabutin ng 20 linggo, mga apat at kalahating buwan.',
-      'Hindi tuwid na linya ang totoong progress. Tumataas at bumababa ang timbang araw-araw, kaya magtimbang minsan sa isang linggo, sa parehong oras ng araw, at bantayan ang trend.',
-      'Inirerekomenda ng mga health service gaya ng NHS (UK) at CDC (US) ang pagbawas ng mga 0.5 hanggang 1 kg bawat linggo. Hindi payong medikal ang calculator na ito; kausapin ang doktor mo tungkol sa goal at pace na tama para sa iyo.',
+      'Hinahati nito ang timbang na gusto mong ibawas sa lingguhang bilis mo para makuha ang bilang ng linggo, saka binibilang ang mga ito mula sa petsa ng simula mo. Ang pagbawas ng {weight:20|10} sa {weight:1|0.5} bawat linggo ay aabutin ng 20 linggo, mga apat at kalahating buwan.',
+      'Hindi tuwid na linya ang totoong progreso. Tumataas at bumababa ang timbang araw-araw, kaya magtimbang minsan sa isang linggo, sa parehong oras ng araw, at bantayan ang trend.',
+      'Inirerekomenda ng mga health service gaya ng NHS (UK) at CDC (US) ang pagbawas ng mga 0.5 hanggang 1 kg bawat linggo. Hindi payong medikal ang calculator na ito; kausapin ang doktor mo tungkol sa goal at bilis na tama para sa iyo.',
     ],
     faq: [
       { q: 'Gaano katagal bago ako makapagbawas ng {weight:20|10}?', a: 'Sa {weight:1|0.5} bawat linggo, mga 20 linggo, o apat at kalahating buwan. Sa {weight:2|1} bawat linggo, mga 10 linggo.' },
-      { q: 'Puwede ko ba itong gamitin para magdagdag ng timbang?', a: 'Oo. Maglagay ng goal na mas mataas sa kasalukuyan mong timbang, at ipapakita ng calculator kung kailan mo ito maaabot sa lingguhang pace mo.' },
-      { q: 'Bakit hindi bumababa ang timbang ko linggo-linggo?', a: 'Puwedeng matakpan ng araw-araw na pagbabago sa tubig, asin at pagkain ang progress mo nang isa o dalawang linggo. Tingnan ang trend sa loob ng isang buwan; ipinapakita ng chart sa Progress ang direksyong tinatahak mo.' },
+      { q: 'Puwede ko ba itong gamitin para magdagdag ng timbang?', a: 'Oo. Maglagay ng goal na mas mataas sa kasalukuyan mong timbang, at ipapakita ng calculator kung kailan mo ito maaabot sa lingguhang bilis mo.' },
+      { q: 'Bakit hindi bumababa ang timbang ko linggo-linggo?', a: 'Puwedeng matakpan ng araw-araw na pagbabago sa tubig, asin at pagkain ang progreso mo nang isa o dalawang linggo. Tingnan ang trend sa loob ng isang buwan; ipinapakita ng chart sa app na Pag-unlad ang direksyong tinatahak mo.' },
     ],
     fields: {
       current: 'Kasalukuyang timbang',
@@ -284,7 +285,7 @@ const content: CalculatorsContent = {
     unit: 'Yunit',
     optional: '(opsyonal)',
     resultTitle: 'Ang plano mo',
-    trackTitle: 'I-track ito sa Progress',
+    trackTitle: 'I-track ito sa app na Pag-unlad',
     templateLink: 'Template ng resolution: {name}',
     moreTitle: 'Iba pang libreng calculator',
     faqTitle: 'Mga tanong',

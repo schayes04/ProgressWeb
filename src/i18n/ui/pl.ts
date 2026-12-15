@@ -1,9 +1,9 @@
 // Interface strings, Polish. Informal "ty", as on Apple’s Polish pages. The app
-// runs in English here, so its name stays Progress.
+// is Postęp, as the Polish app calls itself ("aplikacja Postęp" in a sentence).
 import type { UiStrings } from '../ui';
 
 const ui: UiStrings = {
-  appName: 'Progress',
+  appName: 'Postęp',
   skipToContent: 'Przejdź do treści',
   landmarks: { main: 'Menu główne', breadcrumb: 'Ścieżka nawigacji' },
   nav: { features: 'Funkcje', resolutions: 'Postanowienia', support: 'Centrum pomocy', pressKit: 'Materiały prasowe' },
@@ -15,7 +15,7 @@ const ui: UiStrings = {
   footer: { freeTools: 'Darmowe narzędzia', helpSocial: 'Pomoc i media społecznościowe', policies: 'Prywatność i warunki', madeBy: 'Stworzone przez Shayes Apps' },
   notFound: { title: 'Nie znaleziono strony', body: 'Strona, której szukasz, została przeniesiona albo nigdy nie istniała.', home: 'Przejdź na stronę główną' },
   breadcrumbHome: 'Strona główna',
-  opening: 'Otwieranie aplikacji Progress…',
+  opening: 'Otwieranie aplikacji Postęp…',
 };
 
 export default ui;

@@ -11,17 +11,17 @@ import type { CalculatorsContent } from '../types';
 const content: CalculatorsContent = {
   hub: {
     meta: {
-      title: 'Darmowe kalkulatory: oszczędzanie, długi, czytanie | Progress',
+      title: 'Darmowe kalkulatory: oszczędzanie, długi, czytanie | Postęp',
       description: 'Darmowe kalkulatory celów: ile odkładać, kiedy spłacisz długi, ile stron czytać dziennie, ile biegać w tygodniu, ile pić wody i kiedy osiągniesz wagę docelową.',
     },
     name: 'Kalkulatory',
     h1: 'Darmowe kalkulatory celów',
-    intro: 'Zamień cel w plan. Każdy kalkulator oblicza, czego wymaga każdy miesiąc, tydzień lub dzień, i pokazuje, jak śledzić to w aplikacji Progress.',
+    intro: 'Zamień cel w plan. Każdy kalkulator oblicza, czego wymaga każdy miesiąc, tydzień lub dzień, i pokazuje, jak śledzić to w aplikacji Postęp.',
     resolutionsTitle: 'Planujesz postanowienia noworoczne?',
-    resolutionsBody: 'Każdy kalkulator ma swój szablon postanowienia z wartościami do wpisania w aplikacji Progress i wskazówkami, jak wytrwać.',
+    resolutionsBody: 'Każdy kalkulator ma swój szablon postanowienia z wartościami do wpisania w aplikacji Postęp i wskazówkami, jak wytrwać.',
     resolutionsLink: 'Zobacz szablony postanowień',
-    ctaTitle: 'Osiągaj cele z aplikacją Progress',
-    ctaBody: 'Progress na iPhone’a, iPada i Maca.',
+    ctaTitle: 'Osiągaj cele z aplikacją Postęp',
+    ctaBody: 'Aplikacja Postęp na iPhone’a, iPada i Maca.',
   },
 
   fromResolutions: {
@@ -31,15 +31,15 @@ const content: CalculatorsContent = {
 
   savings: {
     meta: {
-      title: 'Kalkulator oszczędzania: ile odkładać miesięcznie? | Progress',
-      description: 'Oblicz, ile odkładać co miesiąc, co tydzień i codziennie, żeby osiągnąć cel oszczędnościowy w wybranym terminie, z odsetkami lub bez. Potem śledź go w Progress.',
+      title: 'Kalkulator oszczędzania: ile odkładać miesięcznie? | Postęp',
+      description: 'Oblicz, ile odkładać miesięcznie, tygodniowo i dziennie, żeby osiągnąć cel oszczędnościowy do wybranej daty, z odsetkami lub bez. Potem śledź go w aplikacji Postęp.',
     },
     name: 'Kalkulator oszczędzania',
     card: 'Ile odkładać miesięcznie, żeby osiągnąć cel w terminie',
     h1: 'Kalkulator oszczędzania',
     intro: 'Wpisz, ile chcesz odłożyć i na kiedy. Zobacz, czego wymaga każdy miesiąc, tydzień i dzień, i ustaw tracker, który doprowadzi cię do celu.',
     templateCta: 'Oblicz własny plan oszczędzania w kalkulatorze',
-    trackBody: 'Dodaj tracker z tymi wartościami. Progress pokaże, ile odkładać każdego dnia, zaktualizuje kwotę przy każdej zapisanej wpłacie i powie ci, czy idziesz zgodnie z planem.',
+    trackBody: 'Dodaj tracker z tymi wartościami. Aplikacja Postęp pokaże, ile odkładać każdego dnia, zaktualizuje kwotę przy każdej zapisanej wpłacie i powie ci, czy idziesz zgodnie z planem.',
     howTitle: 'Jak działa kalkulator',
     how: [
       'Bierze kwotę, która została do odłożenia (cel minus to, co już masz), i rozkłada ją na czas do wybranej daty. Odłożenie {money:5000} od {date:01-01} do {date:12-31} to około {money:417} miesięcznie, {money:96} tygodniowo lub {money:14} dziennie.',
@@ -47,8 +47,8 @@ const content: CalculatorsContent = {
     ],
     faq: [
       { q: 'Ile odkładać co miesiąc?', a: 'Od celu odejmij to, co już masz, i podziel resztę przez liczbę pozostałych miesięcy. Kalkulator zrobi to za ciebie i pokaże też kwoty tygodniowe i dzienne, które często wydają się łatwiejsze do udźwignięcia.' },
-      { q: 'Jak zaoszczędzić {money:5000} w rok?', a: 'Odkładaj około {money:417} miesięcznie, {money:96} tygodniowo lub {money:14} dziennie. Automatyczny przelew w dniu wypłaty sprawia, że oszczędzanie dzieje się samo, a tracker w aplikacji Progress pokazuje, czy jesteś przed planem, czy za nim.' },
-      { q: 'Co, jeśli zacznę później albo opuszczę miesiąc?', a: 'Zmień datę rozpoczęcia, a kalkulator przeliczy nową kwotę na podstawie pozostałego czasu. W aplikacji Progress dzienne tempo aktualizuje się przy każdym wpisie, więc zawsze wiesz, czego trzeba, żeby nadrobić.' },
+      { q: 'Jak zaoszczędzić {money:5000} w rok?', a: 'Odkładaj około {money:417} miesięcznie, {money:96} tygodniowo lub {money:14} dziennie. Automatyczny przelew w dniu wypłaty sprawia, że oszczędzanie dzieje się samo, a tracker w aplikacji Postęp pokazuje, czy jesteś przed planem, czy za nim.' },
+      { q: 'Co, jeśli zacznę później albo opuszczę miesiąc?', a: 'Zmień datę rozpoczęcia, a kalkulator przeliczy nową kwotę na podstawie pozostałego czasu. W aplikacji Postęp dzienne tempo aktualizuje się przy każdym wpisie, więc zawsze wiesz, czego trzeba, żeby nadrobić.' },
     ],
     fields: {
       goal: 'Cel oszczędnościowy',
@@ -66,7 +66,7 @@ const content: CalculatorsContent = {
 
   debt: {
     meta: {
-      title: 'Kalkulator spłaty długów: kula śnieżna czy lawina | Progress',
+      title: 'Kalkulator spłaty długów: kula śnieżna czy lawina | Postęp',
       description: 'Porównaj metodę kuli śnieżnej i metodę lawiny: zobacz, kiedy uwolnisz się od długów, ile zapłacisz odsetek i który dług spłacić najpierw.',
     },
     name: 'Kalkulator spłaty długów',
@@ -74,7 +74,7 @@ const content: CalculatorsContent = {
     h1: 'Kalkulator spłaty długów: kula śnieżna czy lawina',
     intro: 'Wpisz swoje długi i kwotę, którą możesz spłacać co miesiąc. Zobacz, kiedy uwolnisz się od długów każdą z metod, ile zapłacisz odsetek i od którego długu zacząć.',
     templateCta: 'Porównaj kulę śnieżną i lawinę w kalkulatorze spłaty długów',
-    trackBody: 'Dodaj tracker z tymi wartościami i zapisuj każdą wpłatę, gdy ją zrobisz. Progress pokaże, jak daleko już jesteś i czy zdążysz spłacić wszystko w planowanym terminie. Wolisz śledzić każdy dług osobno? Dodaj osobny tracker dla każdego i zgrupuj je w kategorii.',
+    trackBody: 'Dodaj tracker z tymi wartościami i zapisuj każdą wpłatę, gdy ją zrobisz. Aplikacja Postęp pokaże, jak daleko już jesteś i czy zdążysz spłacić wszystko w planowanym terminie. Wolisz śledzić każdy dług osobno? Dodaj osobny tracker dla każdego i zgrupuj je w kategorii.',
     howTitle: 'Kula śnieżna czy lawina?',
     how: [
       'W obu metodach płacisz minimalną ratę każdego długu, a resztę miesięcznego budżetu przeznaczasz na jeden dług naraz. Gdy ten dług zniknie, jego rata przechodzi na następny, więc co miesiąc płacisz tyle samo, aż pozbędziesz się wszystkich długów.',
@@ -121,7 +121,7 @@ const content: CalculatorsContent = {
 
   reading: {
     meta: {
-      title: 'Kalkulator czytania: ile stron dziennie czytać? | Progress',
+      title: 'Kalkulator czytania: ile stron dziennie czytać? | Postęp',
       description: 'Sprawdź, ile stron dziennie musisz czytać, żeby osiągnąć cel czytelniczy, czy to 12, 24 czy 52 książki w roku, i ile czasu zajmie ci to każdego dnia.',
     },
     name: 'Kalkulator celu czytelniczego',
@@ -129,7 +129,7 @@ const content: CalculatorsContent = {
     h1: 'Kalkulator celu czytelniczego',
     intro: 'Wpisz, ile książek chcesz przeczytać i do kiedy. Zobacz, ile stron dziennie to oznacza, ile czasu to zajmie i jak często skończysz książkę.',
     templateCta: 'Oblicz dzienną liczbę stron w kalkulatorze celu czytelniczego',
-    trackBody: 'Dodaj tracker z tymi wartościami i stuknij szybką akcję za każdym razem, gdy skończysz książkę. Progress pokaże, czy wyprzedzasz swój cel czytelniczy, czy musisz przyspieszyć.',
+    trackBody: 'Dodaj tracker z tymi wartościami i stuknij szybką akcję za każdym razem, gdy skończysz książkę. Aplikacja Postęp pokaże, czy wyprzedzasz swój cel czytelniczy, czy musisz przyspieszyć.',
     howTitle: 'Jak działa kalkulator',
     how: [
       'Mnoży liczbę książek, które zostały ci do przeczytania, przez ich średnią objętość, a potem dzieli liczbę stron przez liczbę dni do wybranej daty. 24 książki po 300 stron w rok to {n:7200} stron, czyli około 20 stron dziennie.',
@@ -159,7 +159,7 @@ const content: CalculatorsContent = {
 
   running: {
     meta: {
-      title: 'Kalkulator biegowy: ile kilometrów tygodniowo? | Progress',
+      title: 'Kalkulator biegowy: ile kilometrów tygodniowo? | Postęp',
       description: 'Zamień roczny cel biegowy, np. {distance:1000}, na tygodniowy dystans i dystans na jeden bieg, z planem bezpiecznego zwiększania kilometrażu.',
     },
     name: 'Kalkulator celu biegowego',
@@ -167,7 +167,7 @@ const content: CalculatorsContent = {
     h1: 'Kalkulator celu biegowego',
     intro: 'Wpisz cel dystansowy i to, jak często biegasz. Zobacz, ile musisz przebiec w każdym tygodniu i podczas każdego biegu oraz jak do tego dojść.',
     templateCta: 'Zaplanuj tygodniowy dystans w kalkulatorze celu biegowego',
-    trackBody: 'Dodaj tracker z tymi wartościami i zapisuj każdy bieg szybką akcją. Progress pokaże twoje tempo i to, czy zdążysz na czas.',
+    trackBody: 'Dodaj tracker z tymi wartościami i zapisuj każdy bieg szybką akcją. Aplikacja Postęp pokaże twoje tempo i to, czy zdążysz na czas.',
     howTitle: 'Jak działa kalkulator',
     how: [
       'Dzieli dystans, który został ci do przebiegnięcia, przez liczbę tygodni do wybranej daty, a potem przez liczbę biegów w tygodniu. {distance:1000} w rok to około {distance:19.2} tygodniowo, czyli {distance:6.4} na bieg przy trzech biegach w tygodniu.',
@@ -194,13 +194,13 @@ const content: CalculatorsContent = {
       already: 'Przy {now} tygodniowo biegasz już wystarczająco dużo, żeby zdążyć na czas.',
       done: 'Masz już za sobą {goal}. Czas na większy cel?',
     },
-    tracker: { mile: 'Przebiegnięte mile', kilometer: 'Przebiegnięte kilometry' },
+    tracker: { mile: 'Przebiegnięte mile', kilometer: 'Przebiegnięte km' },
   },
 
   water: {
     meta: {
-      title: 'Kalkulator wody: ile wody pić dziennie? | Progress',
-      description: 'Oblicz, ile wody pić dziennie, na podstawie wagi i aktywności fizycznej, i sprawdź, ile to szklanek. Potem śledź to w aplikacji Progress.',
+      title: 'Kalkulator wody: ile wody pić dziennie? | Postęp',
+      description: 'Oblicz, ile wody pić dziennie, na podstawie wagi i aktywności fizycznej, i sprawdź, ile to szklanek. Potem śledź to w aplikacji Postęp.',
     },
     name: 'Kalkulator wody',
     card: 'Ile wody pić dziennie',
@@ -217,7 +217,7 @@ const content: CalculatorsContent = {
     faq: [
       { q: 'Ile wody pić dziennie?', a: 'To zależy od twojej budowy ciała, aktywności i pogody. Popularny szacunek to około 33 ml na kilogram masy ciała: około {volume:80|2300} dla osoby ważącej {weight:160|70}, a więcej, gdy ćwiczysz.' },
       { q: 'Czy kawa i herbata się liczą?', a: 'Tak. Woda, mleko, herbata i kawa liczą się do potrzebnych płynów, tak samo jak woda w jedzeniu, np. w owocach, warzywach i zupach.' },
-      { q: 'Jak pić więcej wody?', a: 'Trzymaj butelkę na widoku, wypijaj szklankę do każdego posiłku i zapisuj każdą w aplikacji Progress. Widok tego, ile szklanek zostało na dziś, zachęca do następnej.' },
+      { q: 'Jak pić więcej wody?', a: 'Trzymaj butelkę na widoku, wypijaj szklankę do każdego posiłku i zapisuj każdą w aplikacji Postęp. Widok tego, ile szklanek zostało na dziś, zachęca do następnej.' },
     ],
     fields: {
       weight: 'Twoja waga',
@@ -239,15 +239,15 @@ const content: CalculatorsContent = {
 
   weight: {
     meta: {
-      title: 'Kalkulator odchudzania: kiedy osiągnę wagę docelową? | Progress',
-      description: 'Sprawdź, kiedy osiągniesz wagę docelową w równym tempie. Wpisz obecną wagę, cel i tygodniowe tempo, a potem śledź postępy w aplikacji Progress.',
+      title: 'Kalkulator odchudzania: kiedy osiągnę wagę docelową? | Postęp',
+      description: 'Sprawdź, kiedy osiągniesz wagę docelową w równym tempie. Wpisz obecną wagę, cel i tygodniowe tempo, a potem śledź postępy w aplikacji Postęp.',
     },
     name: 'Kalkulator wagi docelowej',
     card: 'Kiedy osiągniesz wagę docelową',
     h1: 'Kiedy osiągnę wagę docelową?',
     intro: 'Wpisz obecną wagę, cel i tygodniowe tempo. Zobacz, kiedy osiągniesz cel, i ustaw tracker, żeby śledzić postępy.',
     templateCta: 'Sprawdź datę osiągnięcia celu w kalkulatorze wagi docelowej',
-    trackBody: 'Dodaj tracker z tymi wartościami i zapisuj wagę raz w tygodniu. Progress pokaże, jak daleko już jesteś i czy zdążysz do wyznaczonej daty.',
+    trackBody: 'Dodaj tracker z tymi wartościami i zapisuj wagę raz w tygodniu. Aplikacja Postęp pokaże, jak daleko już jesteś i czy zdążysz do wyznaczonej daty.',
     howTitle: 'Jak działa kalkulator',
     how: [
       'Dzieli wagę, którą chcesz zrzucić, przez tygodniowe tempo, żeby obliczyć liczbę tygodni, a potem odlicza je od daty rozpoczęcia. Zrzucenie {weight:20|10} w tempie {weight:1|0.5} tygodniowo zajmuje 20 tygodni, czyli około czterech i pół miesiąca.',
@@ -257,7 +257,7 @@ const content: CalculatorsContent = {
     faq: [
       { q: 'Ile trwa zrzucenie {weight:20|10}?', a: 'Przy {weight:1|0.5} tygodniowo około 20 tygodni, czyli cztery i pół miesiąca. Przy {weight:2|1} tygodniowo około 10 tygodni.' },
       { q: 'Czy mogę go użyć, żeby przytyć?', a: 'Tak. Wpisz cel wyższy niż obecna waga, a kalkulator pokaże, kiedy go osiągniesz w swoim tygodniowym tempie.' },
-      { q: 'Dlaczego nie chudnę co tydzień?', a: 'Codzienne wahania ilości wody, soli i jedzenia mogą przez tydzień lub dwa ukrywać twoje postępy. Patrz na trend w skali miesiąca; wykres w aplikacji Progress pokazuje, w którą stronę zmierzasz.' },
+      { q: 'Dlaczego nie chudnę co tydzień?', a: 'Codzienne wahania ilości wody, soli i jedzenia mogą przez tydzień lub dwa ukrywać twoje postępy. Patrz na trend w skali miesiąca; wykres w aplikacji Postęp pokazuje, w którą stronę zmierzasz.' },
     ],
     fields: {
       current: 'Obecna waga',
@@ -282,7 +282,7 @@ const content: CalculatorsContent = {
     unit: 'Jednostka',
     optional: '(opcjonalnie)',
     resultTitle: 'Twój plan',
-    trackTitle: 'Śledź to w aplikacji Progress',
+    trackTitle: 'Śledź to w aplikacji Postęp',
     templateLink: 'Szablon postanowienia: {name}',
     moreTitle: 'Więcej darmowych kalkulatorów',
     faqTitle: 'Pytania',

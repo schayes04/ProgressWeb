@@ -21,14 +21,13 @@ import sharp from 'sharp';
 const { chromium } = createRequire(import.meta.url)('playwright');
 
 // Site locale, its URL prefix and its screenshot folder (see src/lib/screens.ts).
-// The languages the app isn't translated into show its English screens (Portugal: Brazilian Portuguese).
 const LOCALES = [
   ['en-US', '', 'en'], ['en-GB', 'en-gb', 'en-GB'], ['en-AU', 'en-au', 'en-AU'], ['en-CA', 'en-ca', 'en-CA'],
   ['de', 'de', 'de'], ['es', 'es', 'es'], ['es-MX', 'es-mx', 'es-MX'], ['fr', 'fr', 'fr'], ['fr-CA', 'fr-ca', 'fr-CA'],
   ['ja', 'ja', 'ja'], ['ko', 'ko', 'ko'], ['pt-BR', 'pt-br', 'pt-BR'], ['ru', 'ru', 'ru'],
-  ['zh-Hans', 'zh-hans', 'zh-Hans'], ['zh-Hant', 'zh-hant', 'zh-Hant'],
-  ['pt-PT', 'pt', 'pt-BR'],
-  ...['ar', 'ca', 'cs', 'da', 'el', 'fi', 'fil', 'he', 'hi', 'hu', 'id', 'it', 'ms', 'nb', 'nl', 'pl', 'ro', 'sk', 'sv', 'th', 'tr', 'uk', 'vi'].map((code) => [code, code, 'en']),
+  ['zh-Hans', 'zh-hans', 'zh-Hans'], ['zh-Hant', 'zh-hant', 'zh-Hant'], ['zh-HK', 'zh-hk', 'zh-HK'],
+  ['pt-PT', 'pt', 'pt-PT'],
+  ...['ar', 'ca', 'cs', 'da', 'el', 'fi', 'fil', 'he', 'hi', 'hu', 'id', 'it', 'ms', 'nb', 'nl', 'pl', 'ro', 'sk', 'sv', 'th', 'tr', 'uk', 'vi'].map((code) => [code, code, code]),
 ];
 // Only locales whose home page is translated (not a noindex English stand-in) get an image.
 const ONLY = process.argv.slice(2);
@@ -49,6 +48,7 @@ const page = (lang, dir, appName, headline, screen) => `<!doctype html>
   }
   :lang(zh-Hans) body, body:lang(zh-Hans) { font-family: -apple-system, 'PingFang SC', 'Noto Sans SC', Inter, sans-serif; }
   :lang(zh-Hant) body, body:lang(zh-Hant) { font-family: -apple-system, 'PingFang TC', 'Noto Sans TC', Inter, sans-serif; }
+  :lang(zh-HK) body, body:lang(zh-HK) { font-family: -apple-system, 'PingFang HK', 'PingFang TC', 'Noto Sans HK', 'Noto Sans TC', Inter, sans-serif; }
   :lang(ko) body, body:lang(ko) { font-family: -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', Inter, sans-serif; }
   :lang(ar) body { font-family: -apple-system, 'SF Arabic', 'Geeza Pro', 'Noto Sans Arabic', Inter, sans-serif; }
   :lang(he) body { font-family: -apple-system, 'SF Hebrew', 'Arial Hebrew', 'Noto Sans Hebrew', Inter, sans-serif; }
@@ -65,7 +65,7 @@ const page = (lang, dir, appName, headline, screen) => `<!doctype html>
   .brand span { font-size: 46px; font-weight: 700; letter-spacing: -.01em; }
   h1 { margin: 0; font-size: 50px; line-height: 1.12; font-weight: 800; letter-spacing: -.02em; text-wrap: balance; }
   h1 em { font-style: normal; color: #A8D5FF; }
-  :lang(ja) h1, :lang(ko) h1, :lang(zh-Hans) h1, :lang(zh-Hant) h1 { letter-spacing: 0; line-height: 1.25; }
+  :lang(ja) h1, :lang(ko) h1, :lang(zh-Hans) h1, :lang(zh-Hant) h1, :lang(zh-HK) h1 { letter-spacing: 0; line-height: 1.25; }
   :lang(ja) h1 { word-break: auto-phrase; }
   :lang(ko) h1 { word-break: keep-all; }
   .phone { position: absolute; left: 690px; top: 54px; width: 450px; height: 920px; filter: drop-shadow(0 30px 50px rgba(0, 0, 0, .35)); }

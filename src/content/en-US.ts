@@ -60,7 +60,7 @@ const content: SiteContent = {
       { q: 'What can I track with Progress?', a: 'Anything you can count: money saved or paid off, books or pages read, miles run, workouts, glasses of water, weight, hours practiced or a unit you name yourself. Each tracker has a current value and a target, and it can have a due date or reset every day, week, month, quarter or year.' },
       { q: 'How do goal forecasts work?', a: 'Progress works out your recent pace from the entries you log. From that it shows whether you’re ahead or behind, and the day you’ll reach your target if you keep going. Give the goal a due date and it also shows how much you need each day to finish on time.' },
       { q: 'Does Progress work on iPad and Mac?', a: 'Yes. Progress runs on iPhone and iPad with iOS 17 or later and on Macs with macOS 14 Sonoma or later, and your trackers sync between them through iCloud.' },
-      { q: 'Which languages is Progress available in?', a: 'English, German, French, Spanish, Portuguese, Russian, Japanese, Korean, and Simplified and Traditional Chinese.' },
+      { q: 'Which languages is Progress available in?', a: 'In 33 languages: English, Arabic, Catalan, Chinese (Simplified and Traditional), Czech, Danish, Dutch, Filipino, Finnish, French, German, Greek, Hebrew, Hindi, Hungarian, Indonesian, Italian, Japanese, Korean, Malay, Norwegian, Polish, Portuguese, Romanian, Russian, Slovak, Spanish, Swedish, Thai, Turkish, Ukrainian and Vietnamese.' },
     ],
     ctaTitle: 'Start tracking your goals',
     ctaBody: 'Progress for iPhone, iPad and Mac.',

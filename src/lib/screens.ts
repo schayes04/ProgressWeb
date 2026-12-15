@@ -1,8 +1,7 @@
 // App screenshots by key: raw iPhone 6.3" captures (1206x2622) halved to
 // 603x1311 and framed at render time with the same iPhone bezel as Recurrence.
 // Captures live in src/assets/screens/<site locale>/<key>.png, with `en` for
-// en-US. A locale without a capture uses its base language's, then English's,
-// which is what the app itself shows in the languages it isn't translated into.
+// en-US. A locale without a capture uses its base language's, then English's.
 // A screen nobody has captured yet returns undefined, and the page draws a
 // sample tracker instead.
 //
@@ -21,8 +20,8 @@ const FALLBACKS: Partial<Record<Locale, string[]>> = {
   'fr-CA': ['fr-CA', 'fr'],
   'es-MX': ['es-MX', 'es'],
   es: ['es', 'es-MX'],
-  // The app has no European Portuguese: iOS shows its Brazilian Portuguese.
   'pt-PT': ['pt-PT', 'pt-BR'],
+  'zh-HK': ['zh-HK', 'zh-Hant'],
 };
 
 const folders = (locale: Locale): string[] => {

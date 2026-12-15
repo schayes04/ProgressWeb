@@ -41,9 +41,10 @@ body { margin: 0; font-family: var(--font); color: var(--text); background: var(
 body { display: flex; flex-direction: column; min-height: 100vh; }
 body > main { flex: 1; }
 body.script-cjk { font-family: var(--font-cjk); }
-/* Chinese: pick the matching regional fonts (PingFang SC/TC on Apple, YaHei/JhengHei on Windows). */
+/* Chinese: pick the matching regional fonts (PingFang SC/TC/HK on Apple, YaHei/JhengHei on Windows). */
 body.script-cjk:lang(zh-Hans) { font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', 'Noto Sans CJK SC', system-ui, sans-serif; }
 body.script-cjk:lang(zh-Hant) { font-family: -apple-system, BlinkMacSystemFont, 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans TC', 'Noto Sans CJK TC', system-ui, sans-serif; }
+body.script-cjk:lang(zh-HK) { font-family: -apple-system, BlinkMacSystemFont, 'PingFang HK', 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans HK', 'Noto Sans TC', 'Noto Sans CJK HK', 'Noto Sans CJK TC', system-ui, sans-serif; }
 body.script-arabic { font-family: var(--font-arabic); }
 body.script-hebrew { font-family: var(--font-hebrew); }
 body.script-thai { font-family: var(--font-thai); }

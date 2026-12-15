@@ -59,7 +59,7 @@ const content: SiteContent = {
       { q: '¿Qué puedo seguir con Progreso?', a: 'Todo lo que se pueda contar: dinero ahorrado o deudas pagadas, libros o páginas leídas, kilómetros corridos, entrenamientos, vasos de agua, tu peso, horas de práctica o una unidad con el nombre que quieras. Cada seguimiento tiene un valor actual y un valor meta, y puede tener fecha límite o reiniciarse cada día, semana, mes, trimestre o año.' },
       { q: '¿Cómo funcionan los pronósticos de metas?', a: 'Progreso calcula tu ritmo reciente con base en tus registros. Con él te muestra si llevas adelanto o atraso y el día en que alcanzarás tu meta si sigues así. Si la meta tiene fecha límite, también te dice cuánto necesitas cada día para terminar a tiempo.' },
       { q: '¿Progreso funciona en iPad y Mac?', a: 'Sí. Progreso funciona en iPhone y iPad con iOS 17 o posterior y en Mac con macOS 14 Sonoma o posterior, y tus seguimientos se sincronizan entre ellos con iCloud.' },
-      { q: '¿En qué idiomas está Progreso?', a: 'En español, inglés, alemán, francés, portugués, ruso, japonés, coreano y chino simplificado y tradicional.' },
+      { q: '¿En qué idiomas está Progreso?', a: 'En 33 idiomas: español, inglés, alemán, árabe, catalán, checo, chino (simplificado y tradicional), coreano, danés, eslovaco, filipino, finlandés, francés, griego, hebreo, hindi, húngaro, indonesio, italiano, japonés, malayo, neerlandés, noruego, polaco, portugués, rumano, ruso, sueco, tailandés, turco, ucraniano y vietnamita.' },
     ],
     ctaTitle: 'Empieza a cumplir tus metas',
     ctaBody: 'Progreso para iPhone, iPad y Mac.',

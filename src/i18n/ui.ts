@@ -223,6 +223,9 @@ const zhHant: UiStrings = {
   opening: '正在打開「進度」…',
 };
 
+// Hong Kong: Taiwan's Traditional Chinese with Hong Kong wording (私隱, not 隱私權).
+const zhHK: UiStrings = { ...zhHant, footer: { ...zhHant.footer, policies: '私隱與條款' } };
+
 /** Strings for every locale; a language still being translated shows the English ones. */
 export const UI: Record<Locale, UiStrings> = {
   'en-US': en,
@@ -264,4 +267,5 @@ export const UI: Record<Locale, UiStrings> = {
   vi: vi ?? en,
   'zh-Hans': zhHans,
   'zh-Hant': zhHant,
+  'zh-HK': zhHK,
 };

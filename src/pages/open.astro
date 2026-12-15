@@ -41,12 +41,13 @@ const en = strings[DEFAULT_LOCALE];
       const t = tag.toLowerCase();
       // Site code 'es' is Spain's Spanish; a browser's plain 'es' is matched below like Latin America's.
       if (strings[tag] && t !== 'es') return tag;
-      if (t.startsWith('zh')) return /hant|tw|hk|mo/.test(t) ? 'zh-Hant' : 'zh-Hans';
+      if (t.startsWith('zh')) return /hk|mo/.test(t) ? 'zh-HK' : /hant|tw/.test(t) ? 'zh-Hant' : 'zh-Hans';
       if (t.startsWith('pt')) return 'pt-BR';
       if (t === 'es-es') return 'es';
       if (t.startsWith('es')) return 'es-MX';
       if (t === 'fr-ca') return 'fr-CA';
       if (t.startsWith('fr')) return 'fr';
+      if (t === 'en-in') return 'en-GB';
       if (['en-gb', 'en-au', 'en-ca'].includes(t)) return 'en-' + t.slice(3).toUpperCase();
       return Object.keys(strings).find((k) => k.toLowerCase() === t.split('-')[0]);
     };

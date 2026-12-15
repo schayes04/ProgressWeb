@@ -206,7 +206,7 @@ const SLUGS: Record<Locale, Slugs> = {
   ca: CA, cs: CS, da: DA, de: DE, es: ES, 'es-MX': ES_MX, fi: FI, fil: FIL, fr: FR, 'fr-CA': FR,
   hu: HU, id: ID, it: IT, ms: MS, nb: NB, nl: NL, pl: PL, 'pt-BR': PT_BR, 'pt-PT': PT_PT,
   ro: RO, sk: SK, sv: SV, tr: TR, vi: VI,
-  ar: EN, el: EN, he: EN, hi: EN, ja: EN, ko: EN, ru: EN, th: EN, uk: EN, 'zh-Hans': EN, 'zh-Hant': EN,
+  ar: EN, el: EN, he: EN, hi: EN, ja: EN, ko: EN, ru: EN, th: EN, uk: EN, 'zh-Hans': EN, 'zh-Hant': EN, 'zh-HK': EN,
 };
 
 /** Path segments (no locale prefix) for a page in a locale. */

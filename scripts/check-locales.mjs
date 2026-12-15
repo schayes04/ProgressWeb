@@ -67,9 +67,8 @@ function compare(en, tr, path, code, englishStrings) {
       // Optional plural forms (one, few, many…) differ by language; `other` is required.
       if (path.includes('.counts.') && k !== 'other') continue;
       if (!(k in tr)) { err(code, `${path}.${k} is missing`); continue; }
-      // Identifiers, the app's own words (which stay as the app shows them where
-      // it runs in English) and the sample trackers' app strings may match English.
-      const keepsEnglish = englishStrings || IDS.has(k) || (path.endsWith('resolutions') && k === 'app') || (path === 'content' && k === 'demo');
+      // Identifiers may match English.
+      const keepsEnglish = englishStrings || IDS.has(k);
       compare(en[k], tr[k], `${path}.${k}`, code, keepsEnglish);
     }
     for (const k of Object.keys(tr)) if (!(k in en) && !path.includes('.counts.')) err(code, `${path}.${k} isn't in English`);

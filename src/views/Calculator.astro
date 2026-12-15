@@ -9,7 +9,7 @@ import CalcField from '../components/CalcField.astro';
 import CalculatorCards from '../components/CalculatorCards.astro';
 import Faq from '../components/Faq.astro';
 import RichText from '../components/RichText.astro';
-import { localeInfo, intlLocale, appLocale, forwardArrow, type Locale } from '../i18n/locales';
+import { localeInfo, intlLocale, forwardArrow, type Locale } from '../i18n/locales';
 import { calculatorPage, pathFor, templatePage } from '../i18n/routes';
 import { formatterFor } from '../lib/resolutions';
 import { fillIn } from '../lib/format';
@@ -39,7 +39,7 @@ const symbol = parts.find((p) => p.type === 'currency')?.value ?? currency;
 const symbolAt = parts.findIndex((p) => p.type === 'currency') < parts.findIndex((p) => p.type === 'integer') ? 'start' : 'end';
 const moneyField = { affix: symbol, affixAt: symbolAt } as const;
 // The card's Unit row names the currency in the app's language, like the rest of the card.
-const currencyName = new Intl.DisplayNames(appLocale(locale), { type: 'currency' }).of(currency) ?? currency;
+const currencyName = new Intl.DisplayNames(intlLocale(locale), { type: 'currency' }).of(currency) ?? currency;
 
 const distance = info.measures.distance;
 const weightUnit = info.measures.weight;

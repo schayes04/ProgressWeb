@@ -1,5 +1,6 @@
 // Calcolatori gratuiti, Italian. Voice ("tu") and terms (tracker, valore
-// obiettivo, scadenza, azioni rapide) match the rest of the Italian copy.
+// obiettivo, scadenza, azioni rapide) match the rest of the Italian copy; the
+// app is "l’app Progresso" in running text, bare Progresso in titles.
 // Result sentences put "il giorno" before dates the page script fills in, so the
 // article never needs eliding ("il giorno 8 marzo", not "il 8 marzo").
 // Search terms: calcolo risparmio, quanto risparmiare al mese, metodo palla di
@@ -10,17 +11,17 @@ import type { CalculatorsContent } from '../types';
 const content: CalculatorsContent = {
   hub: {
     meta: {
-      title: 'Calcolatori gratuiti: risparmio, debiti, lettura | Progress',
+      title: 'Calcolatori gratuiti: risparmio, debiti, lettura | Progresso',
       description: 'Calcolatori gratuiti per i tuoi obiettivi: quanto risparmiare, quando sarai senza debiti, pagine al giorno, chilometri a settimana, acqua e peso.',
     },
     name: 'Calcolatori',
     h1: 'Calcolatori gratuiti per i tuoi obiettivi',
-    intro: 'Trasforma un obiettivo in un piano. Ogni calcolatore ti dice cosa serve ogni mese, ogni settimana o ogni giorno e ti mostra come monitorarlo in Progress.',
+    intro: 'Trasforma un obiettivo in un piano. Ogni calcolatore ti dice cosa serve ogni mese, ogni settimana o ogni giorno e ti mostra come monitorarlo nell’app Progresso.',
     resolutionsTitle: 'Stai pianificando i buoni propositi per l’anno nuovo?',
-    resolutionsBody: 'Ogni calcolatore è abbinato a un modello di buon proposito, con i valori da inserire in Progress e consigli per non mollare.',
+    resolutionsBody: 'Ogni calcolatore è abbinato a un modello di buon proposito, con i valori da inserire nell’app Progresso e consigli per non mollare.',
     resolutionsLink: 'Vedi i modelli di buoni propositi',
-    ctaTitle: 'Raggiungi i tuoi obiettivi con Progress',
-    ctaBody: 'Progress per iPhone, iPad e Mac.',
+    ctaTitle: 'Raggiungi i tuoi obiettivi con l’app Progresso',
+    ctaBody: 'Progresso per iPhone, iPad e Mac.',
   },
 
   fromResolutions: {
@@ -30,7 +31,7 @@ const content: CalculatorsContent = {
 
   savings: {
     meta: {
-      title: 'Calcolo risparmio: quanto mettere da parte al mese | Progress',
+      title: 'Calcolo risparmio: quanto mettere da parte al mese | Progresso',
       description: 'Calcola quanto risparmiare ogni mese, ogni settimana e ogni giorno per raggiungere il tuo obiettivo di risparmio entro una data, con o senza interessi.',
     },
     name: 'Calcolatore di risparmio',
@@ -38,7 +39,7 @@ const content: CalculatorsContent = {
     h1: 'Calcolatore dell’obiettivo di risparmio',
     intro: 'Inserisci quanto vuoi risparmiare e per quando ti serve. Scopri cosa serve ogni mese, ogni settimana e ogni giorno, e imposta un tracker per arrivarci.',
     templateCta: 'Calcola il tuo piano di risparmio con il calcolatore',
-    trackBody: 'Aggiungi un tracker con questi valori. Progress ti mostra quanto mettere da parte ogni giorno, lo aggiorna a ogni versamento che registri e ti dice se sei in linea.',
+    trackBody: 'Aggiungi un tracker con questi valori. L’app Progresso ti mostra quanto mettere da parte ogni giorno, lo aggiorna a ogni versamento che registri e ti dice se sei in linea.',
     howTitle: 'Come funziona il calcolatore',
     how: [
       'Prende quanto ti resta da risparmiare, cioè l’obiettivo meno quanto hai già messo da parte, e lo distribuisce sul tempo che manca alla data obiettivo. Risparmiare {money:5000} dal {date:01-01} al {date:12-31} significa circa {money:417} al mese, {money:96} a settimana o {money:14} al giorno.',
@@ -46,8 +47,8 @@ const content: CalculatorsContent = {
     ],
     faq: [
       { q: 'Quanto dovrei risparmiare ogni mese?', a: 'Prendi il tuo obiettivo, togli quanto hai già risparmiato e dividi per i mesi che restano. Il calcolatore lo fa per te e mostra anche gli importi settimanali e giornalieri, che possono sembrare più facili da gestire.' },
-      { q: 'Come risparmio {money:5000} in un anno?', a: 'Metti da parte circa {money:417} al mese, {money:96} a settimana o {money:14} al giorno. Un bonifico automatico il giorno dello stipendio fa del risparmio un’abitudine, e un tracker in Progress ti mostra se sei in anticipo o in ritardo.' },
-      { q: 'E se inizio tardi o salto un mese?', a: 'Cambia la data di inizio e il calcolatore ricalcola l’importo sul tempo che ti resta. In Progress il ritmo giornaliero si aggiorna a ogni registrazione, così sai sempre cosa serve per recuperare.' },
+      { q: 'Come risparmio {money:5000} in un anno?', a: 'Metti da parte circa {money:417} al mese, {money:96} a settimana o {money:14} al giorno. Un bonifico automatico il giorno dello stipendio fa del risparmio un’abitudine, e un tracker nell’app Progresso ti mostra se sei in anticipo o in ritardo.' },
+      { q: 'E se inizio tardi o salto un mese?', a: 'Cambia la data di inizio e il calcolatore ricalcola l’importo sul tempo che ti resta. Nell’app Progresso il ritmo giornaliero si aggiorna a ogni registrazione, così sai sempre cosa serve per recuperare.' },
     ],
     fields: {
       goal: 'Obiettivo di risparmio',
@@ -65,7 +66,7 @@ const content: CalculatorsContent = {
 
   debt: {
     meta: {
-      title: 'Calcolatore debiti: metodo palla di neve o valanga | Progress',
+      title: 'Calcolatore debiti: metodo palla di neve o valanga | Progresso',
       description: 'Confronta il metodo palla di neve e il metodo valanga: scopri quando sarai senza debiti, quanti interessi pagherai e quale debito saldare per primo.',
     },
     name: 'Calcolatore per saldare i debiti',
@@ -73,7 +74,7 @@ const content: CalculatorsContent = {
     h1: 'Calcolatore debiti: palla di neve o valanga?',
     intro: 'Elenca i tuoi debiti e quanto puoi pagare ogni mese. Scopri quando sarai senza debiti con ciascun metodo, quanti interessi pagherai e quale debito affrontare per primo.',
     templateCta: 'Confronta palla di neve e valanga con il calcolatore debiti',
-    trackBody: 'Aggiungi un tracker con questi valori e registra ogni pagamento quando lo fai. Progress ti mostra quanta strada hai fatto e se sei in linea per la data in cui sarai senza debiti. Preferisci seguire ogni debito separatamente? Aggiungi un tracker per ogni debito e raggruppali in una categoria.',
+    trackBody: 'Aggiungi un tracker con questi valori e registra ogni pagamento quando lo fai. L’app Progresso ti mostra quanta strada hai fatto e se sei in linea per la data in cui sarai senza debiti. Preferisci seguire ogni debito separatamente? Aggiungi un tracker per ogni debito e raggruppali in una categoria.',
     howTitle: 'Palla di neve o valanga?',
     how: [
       'Entrambi i metodi pagano la rata minima di ogni debito e destinano il resto del budget mensile a un debito alla volta. Quando quel debito è estinto, la sua rata passa al successivo, così paghi la stessa cifra ogni mese finché non sei senza debiti.',
@@ -120,7 +121,7 @@ const content: CalculatorsContent = {
 
   reading: {
     meta: {
-      title: 'Obiettivo di lettura: quante pagine al giorno? | Progress',
+      title: 'Obiettivo di lettura: quante pagine al giorno? | Progresso',
       description: 'Scopri quante pagine al giorno servono per raggiungere il tuo obiettivo di lettura, che sia di 12, 24 o 52 libri quest’anno, e quanto tempo richiedono.',
     },
     name: 'Calcolatore di lettura',
@@ -128,7 +129,7 @@ const content: CalculatorsContent = {
     h1: 'Calcolatore dell’obiettivo di lettura',
     intro: 'Inserisci quanti libri vuoi leggere ed entro quando. Scopri quante pagine al giorno servono, quanto tempo richiedono e ogni quanto finirai un libro.',
     templateCta: 'Calcola le tue pagine al giorno con il calcolatore di lettura',
-    trackBody: 'Aggiungi un tracker con questi valori e tocca l’azione rapida ogni volta che finisci un libro. Progress ti mostra se sei in anticipo sul tuo obiettivo di lettura o se devi accelerare.',
+    trackBody: 'Aggiungi un tracker con questi valori e tocca l’azione rapida ogni volta che finisci un libro. L’app Progresso ti mostra se sei in anticipo sul tuo obiettivo di lettura o se devi accelerare.',
     howTitle: 'Come funziona il calcolatore',
     how: [
       'Moltiplica i libri che ti restano per la loro lunghezza media, poi divide le pagine per i giorni che mancano alla data obiettivo. Leggere 24 libri da 300 pagine in un anno significa {n:7200} pagine, cioè circa 20 pagine al giorno.',
@@ -158,7 +159,7 @@ const content: CalculatorsContent = {
 
   running: {
     meta: {
-      title: 'Obiettivo di corsa: quanti km a settimana? | Progress',
+      title: 'Obiettivo di corsa: quanti km a settimana? | Progresso',
       description: 'Trasforma un obiettivo di corsa annuale, come {distance:1000}, in una distanza a settimana e per uscita, con un piano per arrivarci senza rischi.',
     },
     name: 'Calcolatore di corsa',
@@ -166,7 +167,7 @@ const content: CalculatorsContent = {
     h1: 'Calcolatore dell’obiettivo di corsa',
     intro: 'Inserisci il tuo obiettivo di distanza e quante volte corri. Scopri quanta strada fare ogni settimana e a ogni uscita, e come arrivarci gradualmente.',
     templateCta: 'Pianifica la distanza settimanale con il calcolatore di corsa',
-    trackBody: 'Aggiungi un tracker con questi valori e registra ogni corsa con un’azione rapida. Progress ti mostra il tuo ritmo e se sei in linea per finire in tempo.',
+    trackBody: 'Aggiungi un tracker con questi valori e registra ogni corsa con un’azione rapida. L’app Progresso ti mostra il tuo ritmo e se sei in linea per finire in tempo.',
     howTitle: 'Come funziona il calcolatore',
     how: [
       'Divide la distanza che ti resta per le settimane che mancano alla data obiettivo, poi per le uscite che fai ogni settimana. Correre {distance:1000} in un anno significa circa {distance:19.2} a settimana, cioè {distance:6.4} a uscita con tre uscite a settimana.',
@@ -198,8 +199,8 @@ const content: CalculatorsContent = {
 
   water: {
     meta: {
-      title: 'Quanta acqua bere al giorno? Calcolatore | Progress',
-      description: 'Stima quanta acqua bere al giorno in base al tuo peso e a quanto ti alleni, e a quanti bicchieri corrisponde. Poi monitorala in Progress.',
+      title: 'Quanta acqua bere al giorno? Calcolatore | Progresso',
+      description: 'Stima quanta acqua bere al giorno in base al tuo peso e a quanto ti alleni, e a quanti bicchieri corrisponde. Poi monitorala nell’app Progresso.',
     },
     name: 'Calcolatore dell’acqua',
     card: 'Quanta acqua bere al giorno',
@@ -216,7 +217,7 @@ const content: CalculatorsContent = {
     faq: [
       { q: 'Quanta acqua devo bere al giorno?', a: 'Dipende dalla tua corporatura, dal tuo livello di attività e dal clima. Una stima diffusa è di circa 33 ml per chilo di peso corporeo: circa {volume:80|2300} per chi pesa {weight:160|70}, e di più quando ti alleni.' },
       { q: 'Caffè e tè contano?', a: 'Sì. Acqua, latte, tè e caffè contano tutti per i liquidi di cui hai bisogno, così come l’acqua contenuta in alimenti come frutta, verdura e minestre.' },
-      { q: 'Come faccio a bere più acqua?', a: 'Tieni una bottiglia in vista, bevi un bicchiere a ogni pasto e registra ciascuno in Progress. Vedere quanti bicchieri mancano per la giornata ti spinge a bere il prossimo.' },
+      { q: 'Come faccio a bere più acqua?', a: 'Tieni una bottiglia in vista, bevi un bicchiere a ogni pasto e registra ciascuno nell’app Progresso. Vedere quanti bicchieri mancano per la giornata ti spinge a bere il prossimo.' },
     ],
     fields: {
       weight: 'Il tuo peso',
@@ -238,7 +239,7 @@ const content: CalculatorsContent = {
 
   weight: {
     meta: {
-      title: 'Quando raggiungerò il mio peso forma? Calcolatore | Progress',
+      title: 'Quando raggiungerò il mio peso forma? Calcolatore | Progresso',
       description: 'Scopri in che data raggiungerai il tuo peso obiettivo a un ritmo costante. Inserisci il tuo peso, l’obiettivo e un ritmo settimanale, poi segui i progressi.',
     },
     name: 'Calcolatore del peso obiettivo',
@@ -246,7 +247,7 @@ const content: CalculatorsContent = {
     h1: 'Quando raggiungerò il mio peso obiettivo?',
     intro: 'Inserisci il tuo peso attuale, l’obiettivo e un ritmo settimanale. Scopri la data in cui ci arriverai e imposta un tracker per seguire i progressi.',
     templateCta: 'Trova la tua data con il calcolatore del peso obiettivo',
-    trackBody: 'Aggiungi un tracker con questi valori e registra il tuo peso una volta a settimana. Progress ti mostra quanta strada hai fatto e se sei in linea per la data che hai scelto.',
+    trackBody: 'Aggiungi un tracker con questi valori e registra il tuo peso una volta a settimana. L’app Progresso ti mostra quanta strada hai fatto e se sei in linea per la data che hai scelto.',
     howTitle: 'Come funziona il calcolatore',
     how: [
       'Divide il peso che vuoi perdere per il ritmo settimanale per trovare il numero di settimane, poi le conta dalla data di inizio. Perdere {weight:20|10} a {weight:1|0.5} a settimana richiede 20 settimane, circa quattro mesi e mezzo.',
@@ -256,7 +257,7 @@ const content: CalculatorsContent = {
     faq: [
       { q: 'Quanto tempo ci vuole per perdere {weight:20|10}?', a: 'A {weight:1|0.5} a settimana, circa 20 settimane, cioè quattro mesi e mezzo. A {weight:2|1} a settimana, circa 10 settimane.' },
       { q: 'Posso usarlo per aumentare di peso?', a: 'Sì. Inserisci un obiettivo superiore al tuo peso attuale e il calcolatore ti mostra quando ci arriverai al tuo ritmo settimanale.' },
-      { q: 'Perché il mio peso non scende ogni settimana?', a: 'Le variazioni quotidiane di acqua, sale e cibo possono nascondere i tuoi progressi per una o due settimane. Guarda l’andamento su un mese: il grafico in Progress mostra la direzione in cui stai andando.' },
+      { q: 'Perché il mio peso non scende ogni settimana?', a: 'Le variazioni quotidiane di acqua, sale e cibo possono nascondere i tuoi progressi per una o due settimane. Guarda l’andamento su un mese: il grafico nell’app Progresso mostra la direzione in cui stai andando.' },
     ],
     fields: {
       current: 'Peso attuale',
@@ -281,7 +282,7 @@ const content: CalculatorsContent = {
     unit: 'Unità',
     optional: '(facoltativo)',
     resultTitle: 'Il tuo piano',
-    trackTitle: 'Monitoralo in Progress',
+    trackTitle: 'Monitoralo nell’app Progresso',
     templateLink: 'Modello di buon proposito: {name}',
     moreTitle: 'Altri calcolatori gratuiti',
     faqTitle: 'Domande',

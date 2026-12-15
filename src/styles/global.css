@@ -224,9 +224,6 @@ ul.cards > li > .card { flex: 1; }
 /* Drawn app screens: the sample trackers, styled like the app (light mode) */
 .drawn { width: min(var(--phone-w), 86vw); }
 .hero-shot .drawn { margin-bottom: -72px; }
-/* The drawn app screens copy the app, which runs in English (left to right) for
-   the Arabic and Hebrew pages; text inside still follows its own direction. */
-[dir='rtl'] .app-card { direction: ltr; }
 .app-card { background: #F2F2F7; border-radius: 28px; padding: 22px 16px; box-shadow: 0 24px 48px rgba(10, 20, 30, .28); color: #000; font-family: -apple-system, BlinkMacSystemFont, 'Inter Variable', system-ui, sans-serif; }
 .app-title { font-size: 30px; font-weight: 800; letter-spacing: -0.02em; margin: 4px 6px 14px; }
 .bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
@@ -283,10 +280,8 @@ body.script-cjk .pace dd { letter-spacing: 0; }
 .setup-group { margin: 0 0 14px; background: #fff; border-radius: 12px; padding: 0 16px; }
 .setup-group div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 11px 0; font-size: 16px; }
 .setup-group div + div { border-top: .5px solid #C6C6C8; }
-.setup-group dt { color: #000; }
+.setup-group dt { color: #000; flex: none; }
 .setup-group dd { margin: 0; color: #6C6C70; text-align: end; font-variant-numeric: tabular-nums; }
-/* Values take their own direction (dir="auto"); on right-to-left pages the card itself stays left to right. */
-[dir='rtl'] .app-card .setup-group dd { text-align: right; }
 
 /* Free calculators: the form on white beside a dark results panel */
 .calc-section { padding-top: clamp(32px, 5vw, 56px); }

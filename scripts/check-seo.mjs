@@ -118,7 +118,14 @@ if (!existsSync(join(DIST, 'app-ads.txt'))) errors.push('app-ads.txt missing fro
 // Decisions (Dec 2026): the site never mentions the Productivity Bundle, and
 // marketing pages never label features as Premium. The Help Center and the
 // policies page may name Premium, for restoring purchases and subscription terms.
-const BUNDLE = ['Productivity Bundle', 'Produktivitätspaket', 'Pack Productivité', 'Paquete de productividad', 'Pacote de Produtividade', '生産性バンドル', '생산성 번들', 'Набор для продуктивности', '效率套装', '效率組合'];
+const BUNDLE = [
+  'Productivity Bundle', 'Produktivitätspaket', 'Pack Productivité', 'Paquete de productividad', 'Pacote de Produtividade', '生産性バンドル', '생산성 번들', 'Набор для продуктивности', '效率套装', '效率組合',
+  // The app's names for it in the languages added in 9.1 (upgradeBundleTitle).
+  'حزمة الإنتاجية', 'Paquet de productivitat', 'Balíček produktivity', 'Produktivitetspakke', 'Πακέτο Παραγωγικότητας', 'Tuottavuuspaketti',
+  'חבילת פרודוקטיביות', 'प्रोडक्टिविटी बंडल', 'Produktivitási csomag', 'Paket Produktivitas', 'Pacchetto Produttività', 'Pakej Produktiviti',
+  'Productiviteitsbundel', 'Pakiet produktywności', 'Pachetul Productivitate', 'Balík produktivity', 'Produktivitetspaket', 'แพ็กเกจเพิ่มประสิทธิภาพ',
+  'Verimlilik Paketi', 'Пакет «Продуктивність»', 'Gói Năng suất', '效率套裝',
+];
 const PREMIUM = /Premium|プレミアム|프리미엄|Премиум|Преміум|Πρίμιουμ|高级版|高級版|بريميوم|פרימיום|พรีเมียม|प्रीमियम/;
 // Help Center pages are recognised by their section (src/views/Support.astro), so every language's slug counts.
 const isHelpOrPolicies = (url, html) => new URL(url).pathname === '/policies/' || html.includes('<section class="section help"');

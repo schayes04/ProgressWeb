@@ -135,7 +135,7 @@ function start(root: HTMLElement, config: CalculatorConfig) {
       return dl;
     }));
   };
-  // On right-to-left pages the card stays left to right, so each amount is isolated to keep its own order.
+  // On right-to-left pages each amount is isolated so its digits and symbol keep their own order.
   const isolate = (v: string) => (document.documentElement.dir === 'rtl' ? `\u2068${v}\u2069` : v);
   const addAmount = (value: string) => app.addAmount.replace('{amount}', isolate(value));
   /** Start and goal dates, or an error. */

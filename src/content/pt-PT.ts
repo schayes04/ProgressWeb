@@ -1,7 +1,7 @@
 // European Portuguese copy (Portugal). Formal address without "você" (o seu,
 // toque, escolha), as Apple Portugal and the app's pt-PT translation write;
 // "a app", ecrã principal, ecrã bloqueado, secretária do Mac, Definições,
-// Assinaturas, conta Apple and Guardado em iCloud follow Apple's pt-PT support
+// Subscrições, conta Apple and Guardado em iCloud follow Apple's pt-PT support
 // articles. The app's name and terms follow its pt-PT glossary: «a app
 // Progresso» in sentences (bare only where a title is just the name), contador
 // for a tracker, objetivo for a goal, valor-alvo, prazo, ações rápidas, registo,
@@ -185,8 +185,8 @@ const content: SiteContent = {
         title: 'Compras',
         faq: [
           { q: 'Como restauro uma compra?', a: 'Nas «Definições» da app, abra «Progresso Premium» e toque em «Restaurar». Confirme que tem sessão iniciada na App Store com a conta Apple com que fez a compra.' },
-          { q: 'Como cancelo uma assinatura?', a: 'As assinaturas são geridas pela Apple. No iPhone ou iPad, abra Definições, toque no seu nome e depois em Assinaturas. Cancele pelo menos 24 horas antes da renovação para evitar a cobrança seguinte.' },
-          { q: 'A Partilha com a família funciona?', a: 'Sim. A Partilha com a família está ativada para todas as compras e assinaturas.' },
+          { q: 'Como cancelo uma subscrição?', a: 'As subscrições são geridas pela Apple. No iPhone ou iPad, abra Definições, toque no seu nome e depois em Subscrições. Cancele pelo menos 24 horas antes da renovação para evitar a cobrança seguinte.' },
+          { q: 'A Partilha com a família funciona?', a: 'Sim. A Partilha com a família está ativada para todas as compras e subscrições.' },
           { q: 'Como peço um reembolso?', a: 'Só a Apple pode fazer reembolsos, através de [reportaproblem.apple.com](https://reportaproblem.apple.com/). Se algo não estiver a funcionar, escreva-nos primeiro e faremos os possíveis para resolver.' },
         ],
       },

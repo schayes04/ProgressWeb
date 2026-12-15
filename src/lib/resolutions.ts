@@ -135,7 +135,7 @@ export const formatterFor = (locale: Locale, now = new Date()) => {
       timeframe,
     ];
     if (spec.quickActions.length) {
-      // On right-to-left pages the card stays left to right, so each amount is isolated to keep its own order.
+      // On right-to-left pages each amount is isolated so its digits and symbol keep their own order.
       const isolate = (v: string) => (info.dir === 'rtl' ? `\u2068${v}\u2069` : v);
       groups.push([{ label: terms.quickActions, value: spec.quickActions.map((a) => terms.addAmount.replace('{amount}', isolate(valueIn(spec, a)))).join(' · ') }]);
     }

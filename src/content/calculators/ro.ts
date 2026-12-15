@@ -1,26 +1,27 @@
 // Calculatoare gratuite, Romanian. Informal "tu", as on the rest of the
-// Romanian site; tracker words (tracker, țintă, termen-limită) match the other
-// Romanian files. The debt methods use their usual Romanian names, metoda
-// bulgărelui de zăpadă and metoda avalanșei. Search terms: calculator economii,
-// cât să economisești pe lună, plata datoriilor, câte pagini pe zi, câtă apă să
-// bei pe zi, calculator slăbit.
+// Romanian site; the app's name and tracker words („aplicația Progres”,
+// tracker, ținta) follow its Romanian glossary, as in the other Romanian files.
+// The debt methods use their usual Romanian names, metoda bulgărelui de zăpadă
+// and metoda avalanșei. Search terms: calculator economii, cât să economisești
+// pe lună, plata datoriilor, câte pagini pe zi, câtă apă să bei pe zi,
+// calculator slăbit.
 
 import type { CalculatorsContent } from '../types';
 
 const content: CalculatorsContent = {
   hub: {
     meta: {
-      title: 'Calculatoare gratuite: economii, datorii, lectură | Progress',
+      title: 'Calculatoare gratuite: economii, datorii, lectură | Progres',
       description: 'Calculatoare gratuite pentru obiectivele tale: cât să economisești, când scapi de datorii, pagini pe zi, kilometri pe săptămână, apă pe zi și greutatea dorită.',
     },
     name: 'Calculatoare',
     h1: 'Calculatoare gratuite pentru obiectivele tale',
-    intro: 'Transformă un obiectiv într-un plan. Fiecare calculator îți arată ce presupune în fiecare lună, săptămână sau zi și cum îl urmărești în Progress.',
+    intro: 'Transformă un obiectiv într-un plan. Fiecare calculator îți arată ce presupune în fiecare lună, săptămână sau zi și cum îl urmărești în aplicația Progres.',
     resolutionsTitle: 'Îți plănuiești rezoluțiile de Anul Nou?',
-    resolutionsBody: 'Fiecare calculator are un model de rezoluție pereche, cu valorile de introdus în Progress și sfaturi ca să nu renunți.',
+    resolutionsBody: 'Fiecare calculator are un model de rezoluție pereche, cu valorile de introdus în aplicația Progres și sfaturi ca să nu renunți.',
     resolutionsLink: 'Vezi modelele de rezoluții',
-    ctaTitle: 'Atinge-ți obiectivele cu Progress',
-    ctaBody: 'Progress pentru iPhone, iPad și Mac.',
+    ctaTitle: 'Atinge-ți obiectivele cu aplicația Progres',
+    ctaBody: 'Aplicația Progres pentru iPhone, iPad și Mac.',
   },
 
   fromResolutions: {
@@ -30,15 +31,15 @@ const content: CalculatorsContent = {
 
   savings: {
     meta: {
-      title: 'Calculator economii: cât să pui deoparte lunar | Progress',
-      description: 'Află cât să economisești pe lună, pe săptămână și pe zi ca să-ți atingi obiectivul de economii la timp, cu sau fără dobândă. Apoi urmărește-l în Progress.',
+      title: 'Calculator economii: cât să pui deoparte lunar | Progres',
+      description: 'Află cât să economisești pe lună, pe săptămână și pe zi ca să-ți atingi obiectivul de economii la timp, cu sau fără dobândă. Apoi urmărește-l în aplicația Progres.',
     },
     name: 'Calculator de economii',
     card: 'Cât să economisești pe lună ca să atingi un obiectiv la timp',
     h1: 'Calculator de economii',
     intro: 'Introdu cât vrei să economisești și când ai nevoie de bani. Vezi ce presupune în fiecare lună, săptămână și zi și creează un tracker ca să ajungi acolo.',
     templateCta: 'Calculează-ți propriul plan de economii cu calculatorul',
-    trackBody: 'Adaugă un tracker cu aceste valori. Progress îți arată cât să pui deoparte în fiecare zi, actualizează cifra de fiecare dată când înregistrezi o depunere și îți spune dacă ești pe drumul cel bun.',
+    trackBody: 'Adaugă un tracker cu aceste valori. Aplicația Progres îți arată cât să pui deoparte în fiecare zi, actualizează cifra de fiecare dată când înregistrezi o depunere și îți spune dacă ești pe drumul cel bun.',
     howTitle: 'Cum funcționează calculatorul',
     how: [
       'Calculatorul ia suma care a mai rămas de economisit, adică obiectivul minus ce ai strâns deja, și o împarte la timpul rămas până la data-țintă. Ca să economisești {money:5000} între {date:01-01} și {date:12-31}, ai nevoie de aproximativ {money:417} pe lună, {money:96} pe săptămână sau {money:14} pe zi.',
@@ -46,8 +47,8 @@ const content: CalculatorsContent = {
     ],
     faq: [
       { q: 'Cât ar trebui să economisesc pe lună?', a: 'Pornește de la obiectiv, scade ce ai economisit deja și împarte la lunile rămase. Calculatorul face asta pentru tine și îți arată și sumele pe săptămână și pe zi, care pot părea mai ușor de gestionat.' },
-      { q: 'Cum economisesc {money:5000} într-un an?', a: 'Pune deoparte cam {money:417} pe lună, {money:96} pe săptămână sau {money:14} pe zi. Un transfer automat în ziua de salariu face din economisire o regulă, iar un tracker în Progress îți arată dacă ești înainte sau în urmă.' },
-      { q: 'Ce fac dacă încep mai târziu sau sar peste o lună?', a: 'Schimbă data de început, iar calculatorul recalculează suma din timpul rămas. În Progress, ritmul zilnic se actualizează de fiecare dată când înregistrezi, așa că știi mereu ce-ți trebuie ca să recuperezi.' },
+      { q: 'Cum economisesc {money:5000} într-un an?', a: 'Pune deoparte cam {money:417} pe lună, {money:96} pe săptămână sau {money:14} pe zi. Un transfer automat în ziua de salariu face din economisire o regulă, iar un tracker în aplicația Progres îți arată dacă ești înainte sau în urmă.' },
+      { q: 'Ce fac dacă încep mai târziu sau sar peste o lună?', a: 'Schimbă data de început, iar calculatorul recalculează suma din timpul rămas. În aplicația Progres, ritmul zilnic se actualizează de fiecare dată când înregistrezi, așa că știi mereu ce-ți trebuie ca să recuperezi.' },
     ],
     fields: {
       goal: 'Obiectiv de economii',
@@ -65,7 +66,7 @@ const content: CalculatorsContent = {
 
   debt: {
     meta: {
-      title: 'Calculator datorii: bulgăre de zăpadă sau avalanșă | Progress',
+      title: 'Calculator datorii: bulgăre de zăpadă sau avalanșă | Progres',
       description: 'Compară metoda bulgărelui de zăpadă cu metoda avalanșei: află când scapi de datorii, câtă dobândă plătești și ce datorie să achiți mai întâi.',
     },
     name: 'Calculator pentru plata datoriilor',
@@ -73,7 +74,7 @@ const content: CalculatorsContent = {
     h1: 'Calculator pentru plata datoriilor: bulgăre de zăpadă sau avalanșă',
     intro: 'Notează-ți datoriile și cât poți plăti în fiecare lună. Vezi când scapi de datorii cu fiecare metodă, câtă dobândă plătești și ce datorie să ataci mai întâi.',
     templateCta: 'Compară cele două metode cu calculatorul pentru plata datoriilor',
-    trackBody: 'Adaugă un tracker cu aceste valori și înregistrează fiecare plată pe care o faci. Progress îți arată cât ai avansat și dacă ești pe drumul cel bun pentru data la care scapi de datorii. Preferi să urmărești separat fiecare datorie? Adaugă câte un tracker pentru fiecare și grupează-le într-o categorie.',
+    trackBody: 'Adaugă un tracker cu aceste valori și înregistrează fiecare plată pe care o faci. Aplicația Progres îți arată cât ai avansat și dacă ești pe drumul cel bun pentru data la care scapi de datorii. Preferi să urmărești separat fiecare datorie? Adaugă câte un tracker pentru fiecare și grupează-le într-o categorie.',
     howTitle: 'Bulgăre de zăpadă sau avalanșă?',
     how: [
       'Ambele metode plătesc minimul la fiecare datorie și pun restul bugetului lunar, pe rând, într-o singură datorie. Când aceasta e achitată, plata ei trece la următoarea, așa că plătești aceeași sumă în fiecare lună până scapi de datorii.',
@@ -120,7 +121,7 @@ const content: CalculatorsContent = {
 
   reading: {
     meta: {
-      title: 'Calculator lectură: câte pagini să citești pe zi? | Progress',
+      title: 'Calculator lectură: câte pagini să citești pe zi? | Progres',
       description: 'Află câte pagini pe zi trebuie să citești ca să-ți atingi obiectivul de lectură, fie că e vorba de 12, 24 sau 52 de cărți anul acesta, și cât timp îți ia zilnic.',
     },
     name: 'Calculator pentru obiectivul de lectură',
@@ -128,7 +129,7 @@ const content: CalculatorsContent = {
     h1: 'Calculator pentru obiectivul de lectură',
     intro: 'Introdu câte cărți vrei să citești și până când. Vezi câte pagini pe zi îți trebuie, cât durează asta și cât de des termini o carte.',
     templateCta: 'Află câte pagini pe zi îți trebuie cu calculatorul de lectură',
-    trackBody: 'Adaugă un tracker cu aceste valori și atinge acțiunea rapidă de fiecare dată când termini o carte. Progress îți arată dacă ești înaintea obiectivului de lectură sau trebuie să accelerezi.',
+    trackBody: 'Adaugă un tracker cu aceste valori și atinge acțiunea rapidă de fiecare dată când termini o carte. Aplicația Progres îți arată dacă ești înaintea obiectivului de lectură sau trebuie să accelerezi.',
     howTitle: 'Cum funcționează calculatorul',
     how: [
       'Calculatorul înmulțește cărțile rămase cu lungimea lor medie, apoi împarte paginile la zilele rămase până la data-țintă. 24 de cărți de câte 300 de pagini într-un an înseamnă {n:7200} de pagini, adică aproximativ 20 de pagini pe zi.',
@@ -158,7 +159,7 @@ const content: CalculatorsContent = {
 
   running: {
     meta: {
-      title: 'Calculator alergare: câți kilometri pe săptămână | Progress',
+      title: 'Calculator alergare: câți kilometri pe săptămână | Progres',
       description: 'Transformă un obiectiv anual de alergare, de exemplu {distance:1000}, în distanța pe săptămână și pe alergare, cu un plan ca să crești în siguranță.',
     },
     name: 'Calculator pentru obiectivul de alergare',
@@ -166,7 +167,7 @@ const content: CalculatorsContent = {
     h1: 'Calculator pentru obiectivul de alergare',
     intro: 'Introdu distanța pe care ți-o propui și cât de des alergi. Vezi cât să alergi pe săptămână și la fiecare ieșire și cum să ajungi treptat acolo.',
     templateCta: 'Planifică-ți distanța săptămânală cu calculatorul de alergare',
-    trackBody: 'Adaugă un tracker cu aceste valori și înregistrează fiecare alergare cu o acțiune rapidă. Progress îți arată ritmul și dacă ești pe drumul cel bun ca să termini la timp.',
+    trackBody: 'Adaugă un tracker cu aceste valori și înregistrează fiecare alergare cu o acțiune rapidă. Aplicația Progres îți arată ritmul și dacă ești pe drumul cel bun ca să termini la timp.',
     howTitle: 'Cum funcționează calculatorul',
     how: [
       'Calculatorul împarte distanța rămasă la săptămânile rămase până la data-țintă, apoi la numărul de alergări pe săptămână. Ca să alergi {distance:1000} într-un an, ai nevoie de cam {distance:19.2} pe săptămână sau {distance:6.4} pe alergare, la trei alergări pe săptămână.',
@@ -198,8 +199,8 @@ const content: CalculatorsContent = {
 
   water: {
     meta: {
-      title: 'Calculator apă: câtă apă să bei pe zi | Progress',
-      description: 'Estimează câtă apă să bei pe zi în funcție de greutate și de cât sport faci și află câte pahare înseamnă asta. Apoi urmărește totul în Progress.',
+      title: 'Calculator apă: câtă apă să bei pe zi | Progres',
+      description: 'Estimează câtă apă să bei pe zi în funcție de greutate și de cât sport faci și află câte pahare înseamnă asta. Apoi urmărește totul în aplicația Progres.',
     },
     name: 'Calculator pentru consumul de apă',
     card: 'Câtă apă să bei pe zi',
@@ -216,7 +217,7 @@ const content: CalculatorsContent = {
     faq: [
       { q: 'Câtă apă ar trebui să beau pe zi?', a: 'Depinde de corpul tău, de nivelul tău de activitate și de vreme. O estimare des folosită e de aproximativ 33 ml pe kilogram de greutate: cam {volume:80|2300} pentru o persoană de {weight:160|70}, plus mai mult când faci sport.' },
       { q: 'Contează cafeaua și ceaiul?', a: 'Da. Apa, laptele, ceaiul și cafeaua contează toate la lichidele de care ai nevoie, la fel și apa din alimente precum fructele, legumele și supa.' },
-      { q: 'Cum să beau mai multă apă?', a: 'Ține o sticlă la vedere, bea un pahar la fiecare masă și înregistrează-l pe fiecare în Progress. Când vezi câte pahare mai ai de băut în ziua respectivă, ți-e mai ușor să-l bei pe următorul.' },
+      { q: 'Cum să beau mai multă apă?', a: 'Ține o sticlă la vedere, bea un pahar la fiecare masă și înregistrează-l pe fiecare în aplicația Progres. Când vezi câte pahare mai ai de băut în ziua respectivă, ți-e mai ușor să-l bei pe următorul.' },
     ],
     fields: {
       weight: 'Greutatea ta',
@@ -238,15 +239,15 @@ const content: CalculatorsContent = {
 
   weight: {
     meta: {
-      title: 'Calculator slăbit: când ajungi la greutatea dorită | Progress',
-      description: 'Află data la care ajungi la greutatea dorită într-un ritm constant. Introdu greutatea actuală, ținta și un ritm săptămânal, apoi urmărește totul în Progress.',
+      title: 'Calculator slăbit: când ajungi la greutatea dorită | Progres',
+      description: 'Află când ajungi la greutatea dorită într-un ritm constant. Introdu greutatea actuală, ținta și un ritm săptămânal, apoi urmărește totul în aplicația Progres.',
     },
     name: 'Calculator pentru greutatea dorită',
     card: 'Data la care ajungi la greutatea dorită',
     h1: 'Când ajung la greutatea dorită?',
     intro: 'Introdu greutatea actuală, ținta și un ritm săptămânal. Vezi data la care ajungi acolo și creează un tracker ca să-ți urmărești progresul.',
     templateCta: 'Află-ți data cu calculatorul pentru greutatea dorită',
-    trackBody: 'Adaugă un tracker cu aceste valori și înregistrează-ți greutatea o dată pe săptămână. Progress îți arată cât ai avansat și dacă ești pe drumul cel bun pentru data propusă.',
+    trackBody: 'Adaugă un tracker cu aceste valori și înregistrează-ți greutatea o dată pe săptămână. Aplicația Progres îți arată cât ai avansat și dacă ești pe drumul cel bun pentru data propusă.',
     howTitle: 'Cum funcționează calculatorul',
     how: [
       'Calculatorul împarte greutatea pe care vrei s-o pierzi la ritmul săptămânal ca să afle numărul de săptămâni, apoi le numără începând cu data de început. Ca să slăbești {weight:20|10} cu {weight:1|0.5} pe săptămână, îți trebuie 20 de săptămâni, adică aproximativ patru luni și jumătate.',
@@ -256,7 +257,7 @@ const content: CalculatorsContent = {
     faq: [
       { q: 'Cât durează să slăbești {weight:20|10}?', a: 'Cu {weight:1|0.5} pe săptămână, cam 20 de săptămâni, adică patru luni și jumătate. Cu {weight:2|1} pe săptămână, cam 10 săptămâni.' },
       { q: 'Îl pot folosi și ca să iau în greutate?', a: 'Da. Introdu o țintă peste greutatea actuală, iar calculatorul îți arată când ajungi acolo în ritmul tău săptămânal.' },
-      { q: 'De ce nu scade greutatea în fiecare săptămână?', a: 'Variațiile zilnice de apă, sare și mâncare îți pot ascunde progresul o săptămână sau două. Urmărește tendința pe o lună; graficul din Progress îți arată direcția în care mergi.' },
+      { q: 'De ce nu scade greutatea în fiecare săptămână?', a: 'Variațiile zilnice de apă, sare și mâncare îți pot ascunde progresul o săptămână sau două. Urmărește tendința pe o lună; graficul din aplicația Progres îți arată direcția în care mergi.' },
     ],
     fields: {
       current: 'Greutatea actuală',
@@ -281,7 +282,7 @@ const content: CalculatorsContent = {
     unit: 'Unitate',
     optional: '(opțional)',
     resultTitle: 'Planul tău',
-    trackTitle: 'Urmărește totul în Progress',
+    trackTitle: 'Urmărește totul în aplicația Progres',
     templateLink: 'Model de rezoluție: {name}',
     moreTitle: 'Alte calculatoare gratuite',
     faqTitle: 'Întrebări',

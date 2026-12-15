@@ -1,7 +1,7 @@
 // European Portuguese interface strings. Formal address without "você" (o seu,
-// toque, escolha), as Apple Portugal writes. The app isn't translated into
-// pt-PT: iOS shows its Brazilian Portuguese screens, so the name under the icon,
-// and on this site, is Progresso, as in Brazil.
+// toque, escolha), as Apple Portugal and the app's pt-PT translation write. The
+// app's pt-PT name under the icon is Progresso; in sentences it is «a app
+// Progresso», as its pt-PT glossary writes it.
 import type { UiStrings } from '../ui';
 
 const ui: UiStrings = {
@@ -17,7 +17,7 @@ const ui: UiStrings = {
   footer: { freeTools: 'Ferramentas gratuitas', helpSocial: 'Ajuda e redes sociais', policies: 'Privacidade e termos', madeBy: 'Feito pela Shayes Apps' },
   notFound: { title: 'Página não encontrada', body: 'A página que procura mudou de sítio ou nunca existiu.', home: 'Ir para a página inicial' },
   breadcrumbHome: 'Início',
-  opening: 'A abrir o Progresso…',
+  opening: 'A abrir a app Progresso…',
 };
 
 export default ui;

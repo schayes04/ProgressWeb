@@ -1,10 +1,11 @@
 // Romanian interface strings. Informal "tu", as Apple's Romanian support
-// articles and store write; the app isn't translated into Romanian, so its name
-// stays Progress.
+// articles, the store and the app's Romanian translation write. The app's
+// Romanian name under the icon is Progres; in sentences it is „aplicația
+// Progres”, as its Romanian glossary writes it.
 import type { UiStrings } from '../ui';
 
 const ui: UiStrings = {
-  appName: 'Progress',
+  appName: 'Progres',
   skipToContent: 'Salt la conținut',
   landmarks: { main: 'Meniu principal', breadcrumb: 'Traseu de navigare' },
   nav: { features: 'Funcții', resolutions: 'Rezoluții de Anul Nou', support: 'Centrul de ajutor', pressKit: 'Kit de presă' },
@@ -16,7 +17,7 @@ const ui: UiStrings = {
   footer: { freeTools: 'Instrumente gratuite', helpSocial: 'Ajutor și rețele sociale', policies: 'Confidențialitate și termeni', madeBy: 'Creat de Shayes Apps' },
   notFound: { title: 'Pagina nu a fost găsită', body: 'Pagina pe care o cauți a fost mutată sau nu a existat niciodată.', home: 'Mergi la pagina principală' },
   breadcrumbHome: 'Acasă',
-  opening: 'Se deschide Progress…',
+  opening: 'Se deschide aplicația Progres…',
 };
 
 export default ui;

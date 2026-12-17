@@ -28,6 +28,17 @@ https://:name.:subdomain.workers.dev/*
 /icon-512.png
   Cache-Control: public, max-age=604800
 
+/icon-192.png
+  Cache-Control: public, max-age=604800
+
+# Browsers, feed readers and crawlers ask for /favicon.ico without reading the page.
+/favicon.ico
+  Cache-Control: public, max-age=604800
+
+/manifest.webmanifest
+  Content-Type: application/manifest+json; charset=utf-8
+  Cache-Control: public, max-age=86400
+
 # Ad networks read this file (IAB app-ads.txt), so it stays plain text at this exact path.
 /app-ads.txt
   Content-Type: text/plain; charset=utf-8

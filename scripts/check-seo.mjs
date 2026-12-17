@@ -114,6 +114,10 @@ for (const [url, html] of pageHtml) {
 
 // Ad networks read /app-ads.txt, so it must ship at that exact path.
 if (!existsSync(join(DIST, 'app-ads.txt'))) errors.push('app-ads.txt missing from the build');
+// Standard icons: /favicon.ico is fetched without reading the page, the rest are linked from every page.
+for (const file of ['favicon.ico', 'favicon-32.png', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'manifest.webmanifest']) {
+  if (!existsSync(join(DIST, file))) errors.push(`${file} missing from the build`);
+}
 
 // Decisions (Dec 2026): the site never mentions the Productivity Bundle, and
 // marketing pages never label features as Premium. The Help Center and the
